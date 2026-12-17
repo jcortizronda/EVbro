@@ -1,0 +1,119 @@
+/* EVbro — Más → «Lectura OBD» (tabs/obd.html, features/obd.js): the adapter's buttons, the board of chosen figures, the
+   «Elegir sensores» window (modals/obd-pick.html) and the log.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+/* the page's card: a narrower edge than other cards, so three dials fit on a phone */
+@media (max-width: 600px) { #tabObd .details-card { padding: 16px 12px; } }
+.obd-intro { margin: 0 0 8px; color: var(--text-primary); font-size: var(--fs-base); line-height: 1.4; }
+.obd-muted { color: var(--text-secondary); font-size: var(--fs-md); line-height: 1.4; }
+.obd-status {
+  margin: 10px 0; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border-color);
+  background: var(--bg-glass-inset); color: var(--text-primary); font-size: var(--fs-md); line-height: 1.4; overflow-wrap: anywhere;
+}
+.obd-status[data-tone="ok"] { border-color: var(--accent-green); }
+.obd-status[data-tone="bad"] { border-color: var(--danger); color: var(--danger); }
+.obd-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.obd-actions button { min-height: 44px; min-width: 0; }
+.obd-actions button[hidden] { display: none; }
+#obdConnect, #obdDisconnect { grid-column: 1 / -1; }   /* alone on their row */
+/* the board: dials in threes, text in twos, bars and the chart across (features/obd.js, buildBoard) */
+.obd-board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 12px 0 4px; }
+.obd-board:empty { display: none; }
+.obd-board > * { grid-column: span 6; }
+.obd-board > .obd-dial { grid-column: span 2; }
+.obd-board > .obd-tile { grid-column: span 3; }
+.obd-tile, .obd-bar, .obd-dial { position: relative; }   /* each holds its «i» in the top right corner */
+.obd-tile {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px; border-radius: 12px;
+  background: var(--bg-glass-inset); border: 1px solid var(--border-color);
+}
+.obd-tile > .obd-label { padding-right: 16px; }
+.obd-label { color: var(--text-secondary); font-size: var(--fs-sm); line-height: 1.3; overflow-wrap: anywhere; hyphens: auto; }
+.obd-value { color: var(--text-primary); font-size: var(--fs-xl); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: anywhere; }
+.obd-note { color: var(--text-muted); font-size: var(--fs-xs); line-height: 1.3; overflow-wrap: anywhere; }
+.obd-note:empty { display: none; }
+.obd-log-box { margin-top: 12px; }
+.obd-log-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.obd-log-actions .btn-sm { margin: 0; }
+.obd-log {
+  max-height: 260px; overflow: auto; margin: 0; padding: 10px; border-radius: 10px; background: var(--bg-glass-inset);
+  border: 1px solid var(--border-color); color: var(--text-secondary); font-size: var(--fs-xs); line-height: 1.4;
+  white-space: pre-wrap; word-break: break-all;
+}
+.obd-log:empty { display: none; }
+.obd-awake { margin: 8px 0 0; }
+.obd-awake[hidden], .obd-chart[hidden], .obd-sign-hint[hidden] { display: none; }
+/* a dial: half a circle or three quarters, its figure under it */
+.obd-dial {
+  --dial: var(--accent); margin: 0; padding: 8px 6px 8px; border-radius: 12px; min-width: 0; text-align: center;
+  background: var(--bg-glass-inset); border: 1px solid var(--border-color);
+}
+.obd-dial svg { display: block; width: 100%; height: auto; }
+.obd-dial-dial svg { margin-bottom: -12%; }   /* the open bottom of a whole dial holds the figure */
+.obd-dial-track { fill: none; stroke: var(--line); stroke-width: 8; stroke-linecap: round; }
+.obd-dial-bar { fill: none; stroke: var(--dial); stroke-width: 8; stroke-linecap: round; }
+.obd-dial-zero { stroke: var(--text-muted); stroke-width: 1.5; }
+.obd-dial-value { display: block; margin-top: 2px; color: var(--text-primary); font-size: var(--fs-md); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: anywhere; }
+.obd-dial-label { display: block; color: var(--text-secondary); font-size: var(--fs-xs); line-height: 1.3; overflow-wrap: anywhere; }
+.obd-dial-ends { display: block; color: var(--text-muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+/* a bar across, with its scale under it */
+.obd-bar { --dial: var(--accent); padding: 10px 12px; border-radius: 12px; background: var(--bg-glass-inset); border: 1px solid var(--border-color); min-width: 0; }
+.obd-bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-right: 18px; }
+.obd-bar-head .obd-label { min-width: 0; overflow-wrap: anywhere; }
+.obd-bar-value { color: var(--text-primary); font-size: var(--fs-md); font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.obd-bar-track { position: relative; height: 10px; margin: 8px 0 4px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.obd-bar-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 5px; background: var(--dial); }
+.obd-bar-zero { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--text-muted); }
+.obd-bar-zero[hidden] { display: none; }
+.obd-bar-ends { display: flex; justify-content: space-between; gap: 8px; color: var(--text-muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.obd-bar-ends .obd-note { text-align: center; min-width: 0; }
+/* colours by what it is: the battery's power violet (green while it goes in), the battery green, the petrol engine amber */
+.obd-board [data-group="0"] { --dial: var(--accent-green); }
+.obd-board [data-group="2"] { --dial: var(--accent-amber); }
+.obd-board [data-key="power"] { --dial: var(--accent-violet); }
+.obd-board [data-key="power"].is-negative { --dial: var(--accent-green); }
+.obd-chart { margin: 0; padding: 10px 10px 8px; border-radius: 12px; background: var(--bg-glass-inset); border: 1px solid var(--border-color); min-width: 0; }
+.obd-chart canvas { display: block; width: 100%; touch-action: pan-y; }
+.obd-chart-title { margin: 0 0 6px; color: var(--text-secondary); font-size: var(--fs-sm); font-weight: 700; }
+.obd-chart-hint { margin: 6px 0 0; font-size: var(--fs-xs); }
+.obd-sign-hint { margin: 0 0 4px; font-size: var(--fs-xs); }
+.obd-log-box summary { cursor: pointer; color: var(--text-secondary); font-size: var(--fs-md); min-height: 44px; display: flex; align-items: center; }
+.obd-pick-open { display: flex; width: 100%; margin-top: 12px; min-height: 44px; }
+/* «Elegir sensores»: one line per figure, by group, under a head that names the columns (features/obd.js, buildPicker) */
+.obd-pick-intro { margin: 0 0 8px; }
+.obd-pick-reset.btn-sm { margin: 0 0 4px; }
+.obd-pick-head, .obd-pick-row { display: grid; grid-template-columns: minmax(0, 1fr) 7.25rem 2.5rem; align-items: center; column-gap: 8px; }
+.obd-pick-head {
+  position: sticky; top: 0; z-index: 1; padding: 6px 0 4px; background: var(--bg-modal, var(--surface)); border-bottom: 1px solid var(--border-color);
+  color: var(--text-muted); font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
+}
+.obd-pick-head span:last-child { text-align: center; }
+.obd-pick-group { margin: 12px 0 2px; color: var(--text-secondary); font-size: var(--fs-sm); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.obd-pick-row { min-height: 40px; padding: 2px 0; border-bottom: 1px solid var(--border-color); }
+.obd-pick-name { position: relative; min-width: 0; padding-right: 18px; }
+.obd-pick-on { display: flex; align-items: center; gap: 8px; min-height: 36px; min-width: 0; color: var(--text-primary); font-size: var(--fs-sm); line-height: 1.25; cursor: pointer; }
+.obd-pick-on span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.obd-pick-on input, .obd-pick-chart input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.obd-pick-row select { width: 100%; min-width: 0; min-height: 34px; padding-top: 2px; padding-bottom: 2px; font-size: var(--fs-sm); font-weight: 500; }
+.obd-pick-chart { display: flex; justify-content: center; align-items: center; min-height: 36px; }
+/* a figure not ticked: how and the chart are not offered, but keep their place so the columns stay in line */
+.obd-pick-row.is-off select, .obd-pick-row.is-off .obd-pick-chart input { visibility: hidden; }
+.obd-pick-chart-word { display: none; }
+/* large text (from 140 %, core/theme-boot.js): the three columns do not fit, so each figure takes two lines (its name, then how
+   and «Gráfico» in words) and a figure not ticked only its name */
+html[data-text="large"] .obd-pick-head { display: none; }
+html[data-text="large"] .obd-pick-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; padding: 4px 0 6px; }
+html[data-text="large"] .obd-pick-name { grid-column: 1 / -1; }
+html[data-text="large"] .obd-pick-row.is-off :is(select, .obd-pick-chart) { display: none; }
+html[data-text="large"] .obd-pick-chart { gap: 6px; }
+html[data-text="large"] .obd-pick-chart-word { display: inline; color: var(--text-secondary); font-size: var(--fs-sm); }
+/* «i»: what a figure means (features/obd.js, showInfo), small, in the top right corner of every figure on the page and of each
+   name in «Elegir sensores»; the touch area is bigger than the circle */
+.obd-info-btn {
+  position: absolute; top: 6px; right: 6px; display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 50%;
+  border: 1.25px solid var(--text-muted); background: transparent; color: var(--text-secondary);
+  font: italic 700 10px/1 Georgia, 'Times New Roman', serif; cursor: pointer;
+}
+.obd-info-btn::after { content: ''; position: absolute; inset: -9px; }
+.obd-info-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.obd-pick-name > .obd-info-btn { top: 2px; right: 0; }

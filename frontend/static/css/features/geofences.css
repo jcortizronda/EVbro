@@ -1,0 +1,50 @@
+/* EVbro — Geofences: buttons and popup menu.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* The cards' buttons are the common `btn-secondary btn-sm` (widgets audit, f); their own `.geofence-action-btn` is gone. */
+
+/* Geofence entries and exits */
+.gf-events-card { padding: 14px 16px; margin-top: 12px; }
+.gf-event { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border-color); }
+.gf-event-kind { flex: none; min-width: 52px; text-align: center; padding: 3px 8px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; }
+.gf-event.is-enter .gf-event-kind { color: var(--accent-green); background: rgba(48, 209, 88, 0.12); }
+.gf-event.is-exit .gf-event-kind { color: var(--accent-amber); background: color-mix(in srgb, var(--accent-amber) 14%, transparent); }
+.gf-event-main { display: flex; flex-direction: column; min-width: 0; }
+.gf-event-main strong { font-size: var(--fs-base); }
+.gf-event-main small { font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* Second line of a geofence card: alerts and tariff (the old «Info» modal) */
+.geofence-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.3rem;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.geofence-card-meta .is-silent { color: var(--text-muted); }
+.geofence-card-meta .gf-meta-tariff { color: var(--accent); font-weight: 600; }
+
+/* The geofence window (modals/geofence.html), built with the common pieces since the dialogs audit (V29): only its layout is here */
+.gf-form { grid-template-columns: 1fr; }
+.gf-search { display: flex; gap: 0.5rem; }
+.gf-search-field { position: relative; flex: 1 1 auto; min-width: 0; }
+.gf-search-field .form-control { width: 100%; box-sizing: border-box; padding-left: 2.1rem; }
+.gf-search-ico { position: absolute; left: 0.7rem; top: 50%; transform: translateY(-50%); display: inline-flex; color: var(--text-muted); pointer-events: none; }
+.gf-search .btn-secondary, .gf-shortcuts .btn-secondary { min-height: 44px; justify-content: center; }
+.gf-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem; }
+.gf-map { position: relative; height: 200px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-color); }
+#geofenceModalMap { width: 100%; height: 100%; }
+.gf-address { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf-coords { flex: none; font-variant-numeric: tabular-nums; color: var(--text-secondary); font-size: var(--fs-sm); white-space: nowrap; }
+.gf-radius-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.gf-radius-value { font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.gf-radius { display: flex; align-items: center; gap: 0.6rem; font-size: var(--fs-sm); color: var(--text-muted); white-space: nowrap; }
+.gf-radius input[type="range"] { flex: 1 1 auto; min-width: 0; min-height: 44px; accent-color: var(--accent-bright); cursor: pointer; }
+.gf-switches { gap: 0.5rem; }
+.gf-tariff { padding: 0.85rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-glass-inset); }
+.gf-tariff > * + * { margin-top: 0.75rem; }
+.gf-tariff .form-control { width: 100%; box-sizing: border-box; }
+.gf-tariff .vp-hint { margin: 0.75rem 0 0; font-size: var(--fs-base); }
+.gf-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.gf-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

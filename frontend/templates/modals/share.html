@@ -1,0 +1,29 @@
+  <div id="shareModal" class="modal-overlay" data-outside="keep" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <!-- Shared position (features/share-position.js, services/share_links.py): make a link, copy or send it, cut the ones that are on -->
+    <div class="modal-card">
+      <h3 id="shareModalTitle">Compartir la posición</h3>
+      <p class="share-intro">Quien tenga el enlace verá en un mapa dónde está el coche, y nada más, hasta que el enlace termine o lo cortes.</p>
+      <div class="share-create" id="shareCreate">
+        <div class="charge-seg charge-seg-3" role="radiogroup" aria-label="Cuánto dura el enlace">
+          <label><input type="radio" name="shareDuration" value="1h" checked><span>1 hora</span></label>
+          <label><input type="radio" name="shareDuration" value="4h"><span>4 horas</span></label>
+          <label><input type="radio" name="shareDuration" value="trip"><span>Hasta que se pare</span></label>
+        </div>
+        <label class="auth-field"><span>Para quién (opcional)</span><input type="text" id="shareLabel" maxlength="60" autocomplete="off"></label>
+        <button type="button" class="btn-primary" id="shareCreateBtn" data-on-click="SharePosition.create()">Crear enlace</button>
+      </div>
+      <div class="share-result" id="shareResult" hidden>
+        <p class="share-result-note">Enlace creado. Solo se enseña ahora: cópialo o compártelo.</p>
+        <input type="text" id="shareUrl" readonly aria-label="Enlace para compartir">
+        <div class="share-result-actions">
+          <button type="button" class="btn-secondary" data-on-click="SharePosition.copy()">Copiar</button>
+          <button type="button" class="btn-primary" id="shareSendBtn" data-on-click="SharePosition.send()">Compartir</button>
+        </div>
+      </div>
+      <h4 class="share-list-title">Enlaces activos</h4>
+      <div id="shareList" class="share-list"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="SharePosition.close()">Cerrar</button>
+      </div>
+    </div>
+  </div>

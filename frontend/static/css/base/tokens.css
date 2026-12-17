@@ -1,0 +1,270 @@
+/* EVbro — Design variables (tokens), typography and light/dark themes.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ========================================================
+   EVbro — Modern Automotive Interface Design System
+   Exact tokens, typography, dark OLED styling & mobile native aesthetics
+   ======================================================== */
+/* Installed on an iPhone, the page may start under the status bar (the notch): what is anchored at the top steps down by this
+   much. 0 everywhere else, and also on iOS with the «default» status bar style, where the page starts below the bar. */
+:root { --safe-top: env(safe-area-inset-top, 0px); }
+/* Type scale (widgets audit M12, accessibility audit item 41, 29-11-2026): EVERY font size of the app is one of these steps (the
+   screen had 35 sizes between 11 and 51 px). Eight for text and two for the hero figures (battery %, range, totals). In rem, so the
+   whole interface follows the text size the person chose in the browser or the phone (WCAG 1.4.4); nothing under 11 px.
+   Exceptions kept in px on purpose: the text inside the car figure's SVG (user units of its drawing) and the map pins (fixed boxes).
+   Body text is --fs-base; inputs are --fs-lg (16 px: iOS does not zoom into the field). */
+:root {
+  --fs-xs: 0.6875rem;   /* 11 px · tiny labels, chips, units */
+  --fs-sm: 0.75rem;     /* 12 px · captions, small labels, uppercase titles */
+  --fs-md: 0.8125rem;   /* 13 px · secondary text, notes, list details */
+  --fs-base: 0.875rem;  /* 14 px · body text, buttons */
+  --fs-lg: 1rem;        /* 16 px · prominent text, inputs */
+  --fs-xl: 1.125rem;    /* 18 px · card titles, figures in a tile */
+  --fs-2xl: 1.375rem;   /* 22 px · section and dialog headings */
+  --fs-3xl: 1.75rem;    /* 28 px · big figures of a widget, page titles */
+  --fs-4xl: 2.25rem;    /* 36 px · hero figures (range, totals) */
+  --fs-5xl: 3.25rem;    /* 52 px · the battery percentage of Carga */
+}
+
+:root,
+/* Muted text, links and danger colours reach WCAG AA contrast (4.5:1) on every surface: accessibility audit of 27-11-2026 */
+[data-theme="light"] {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-secondary: #f2f2f4;
+  --surface-card: #ffffff;
+  --surface-card-hover: #fafafc;
+  --ink: #0b0c0e;
+  --muted: #5b5b60;
+  --muted-light: #5e5e63;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-subtle: rgba(0, 0, 0, 0.04);
+  --graphite: #17181b;
+  
+  --accent: #234f70;          /* EVbro Sapphire Blue */
+  --accent-rgb: 35, 79, 112;  /* the accent as r, g, b: rgba(var(--accent-rgb), .2) for tints */
+  --accent-bright: #0064c8;   /* Apple iOS Accent Blue */
+  --accent-soft: #e9eef2;
+  --accent-glow: rgba(35, 79, 112, 0.22);
+  --success: #2d6a4f;         /* EVbro Evergreen Success */
+  --warning: #7a5620;         /* EVbro Amber Warning: 6.6:1 on white, ≥ 5:1 on its own tint (accessibility audit §3) */
+  --danger: #cf2020;
+
+  /* Backward compatibility aliases */
+  --bg-dark: var(--bg);
+  --bg-card: var(--surface);
+  --bg-card-hover: var(--surface-card-hover);
+  --bg-glass: rgba(255, 255, 255, 0.92);
+  --bg-glass-inset: #eeeeF2;
+  --bg-modal: #ffffff;
+  --bg-input: #ffffff;
+  --bg-navbar: rgba(245, 245, 247, 0.88);
+  --bg-bottom-nav: rgba(245, 245, 247, 0.94);
+  --bg-circle-track: rgba(0, 0, 0, 0.06);
+  --border-color: var(--line);
+  --border-glow: rgba(35, 79, 112, 0.2);
+  
+  --primary: #234f70;
+  --primary-glow: rgba(35, 79, 112, 0.25);
+  --primary-dark: #1a3c56;
+  
+  --accent-green: #2d6a4f;
+  --plugged: #1f7fb0;          /* charging cable in but not charging: fixed, never the theme colour (a green theme looked like charging) */
+  --accent-green-glow: rgba(45, 106, 79, 0.2);
+  --accent-amber: #7a5620;
+  --accent-violet: #6d3fe0;   /* «other expenses» in Costes and Estadísticas: it was only a fallback, the same in both themes */
+  --chart-neutral: #8e8e93;   /* a chart's «no data» series: never the accent, which is a colour the user picks (widgets audit M8) */
+  /* Series of the charts (Estadísticas, Costes, Repostajes), one meaning each and never the accent next to green or amber (widgets
+     audit M8): electric (the charge green), petrol (the fuel orange), workshop and other expenses; one-series cost charts use the accent. */
+  --chart-ev: var(--charge);
+  --chart-fuel: var(--fuel);
+  --chart-maint: #2563eb;
+  --chart-other: var(--accent-violet);
+  --chart-cost: var(--accent);
+  --chart-loan: #be185d;      /* the loan's interest and fees in Costes */
+  /* the loan's bar in Costes: capital and interest paid (strong), pending (their light tints), interest saved (green) */
+  --loan-cap: #2563eb; --loan-int: #d97706; --loan-cap-pend: #bfd2fb; --loan-int-pend: #fde3b0; --loan-save: #15803d; --loan-save-bg: #dcfce7;
+  --accent-red: #cf2020;
+  --accent-purple: #5e5ce6;
+
+  /* What a colour means, the same in every screen and accent (widgets audit M10): battery, petrol and charging, and the quiet
+     fills of chips and bar tracks. Bars and icons need 3:1 on the card (WCAG 1.4.11): 3.7, 5.2 and 5.0 on white. */
+  --battery: #0891b2;
+  --fuel: #c2410c;
+  --charge: #15803d;
+  --fill-soft: rgba(0, 0, 0, 0.06);
+  --fill-track: rgba(0, 0, 0, 0.08);
+  --shadow-dock: 0 -4px 20px rgba(0, 0, 0, 0.06);
+  /* Colour codes of the map pins (widgets audit B11), the same in both themes because they sit on the map tiles with white text:
+     petrol price from the cheapest to the dearest of the area (fuel-stations.js mixes them) and charger power (charge-stations.js).
+     White on each one: 5.0, 4.9, 6.5 · 5.5, 6.7, 7.1. */
+  --price-cheap: #15803d;
+  --price-mid: #a16207;
+  --price-dear: #b91c1c;
+  --power-slow: #0f766e;
+  --power-fast: #1d4ed8;
+  --power-ultra: #6d28d9;
+
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: #5e5e63;
+  
+  --radius-xl: 44px;
+  --radius-lg: 32px;
+  --radius-md: 22px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+  
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 4px 18px rgba(35, 79, 112, 0.15);
+  --shadow-pill: 0 2px 8px rgba(0, 0, 0, 0.061);
+  --shadow-deep: 0 24px 70px rgba(0, 0, 0, 0.08);
+  --transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #161618;
+  --surface-secondary: #1c1c1f;
+  --surface-card: #161618;
+  --surface-card-hover: #1f1f23;
+  --ink: #f5f5f7;
+  --muted: #a1a1a6;
+  --muted-light: #a1a1a6;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-subtle: rgba(255, 255, 255, 0.04);
+  --graphite: #17181b;
+  
+  --accent: #2997ff;          /* Apple iOS Dark Dynamic Blue */
+  --accent-rgb: 41, 151, 255;
+  --accent-bright: #2997ff;
+  --accent-soft: rgba(41, 151, 255, 0.16);
+  --accent-glow: rgba(41, 151, 255, 0.35);
+  --success: #30d158;
+  --warning: #ffd60a;
+  --danger: #ff453a;
+
+  /* Backward compatibility aliases */
+  --bg-dark: var(--bg);
+  --bg-card: var(--surface);
+  --bg-card-hover: var(--surface-card-hover);
+  --bg-glass: rgba(22, 22, 24, 0.88);
+  --bg-glass-inset: rgba(12, 12, 14, 0.8);
+  --bg-modal: #161618;
+  --bg-input: #121214;
+  --bg-navbar: rgba(18, 18, 20, 0.86);
+  --bg-bottom-nav: rgba(18, 18, 20, 0.95);
+  --bg-circle-track: rgba(255, 255, 255, 0.07);
+  --border-color: var(--line);
+  --border-glow: rgba(41, 151, 255, 0.25);
+  
+  --primary: #2997ff;
+  --primary-glow: rgba(41, 151, 255, 0.35);
+  --primary-dark: #0071e3;
+  
+  --accent-green: #30d158;
+  --plugged: #5ac8fa;          /* charging cable in but not charging: fixed, never the theme colour */
+  --accent-green-glow: rgba(48, 209, 88, 0.25);
+  --accent-amber: #ffd60a;
+  --accent-violet: #bf5af2;
+  --chart-neutral: #636366;
+  --chart-maint: #5e9eff;
+  --chart-loan: #ff6fae;
+  --loan-cap: #3b82f6; --loan-int: #f59e0b; --loan-cap-pend: #1e3a6b; --loan-int-pend: #5a4316; --loan-save: #22c55e; --loan-save-bg: #123222;
+  --accent-red: #ff453a;
+  --accent-purple: #bf5af2;
+
+  --battery: #00d2ff;
+  --fuel: #ff9f0a;
+  --charge: #30d158;
+  --fill-soft: rgba(255, 255, 255, 0.1);
+  --fill-track: rgba(255, 255, 255, 0.1);
+  --shadow-dock: 0 -4px 24px rgba(0, 0, 0, 0.6);
+
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: #98989d;
+  
+  --radius-xl: 44px;
+  --radius-lg: 32px;
+  --radius-md: 22px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+  
+  --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 18px 48px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 24px rgba(41, 151, 255, 0.2);
+  --shadow-pill: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-deep: 0 28px 80px rgba(0, 0, 0, 0.65);
+  --transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: dark;
+}
+
+/* The light --accent and --accent-bright of rose, green, amber and red are dark enough to be text on white and on the accent's own
+   tinted surfaces (≥ 4.5:1, measured with axe on every screen: tools/e2e/a11y.py A11Y_ACCENT=…; the greys of the light theme went
+   one step darker for the same reason). Before, in the
+   accessibility audit §3: the bright amber #d97706 gave 3.2:1 on white, green #16a34a 3.3, rose #d53f8c 4.3; the amber accent 3.6. */
+/* ───── Colour accents (Ajustes → Tema → Color). «blue» is the default above; each accent redefines the accent tokens and tints
+   the surfaces a little. Light and dark are separate because the same accent needs a darker ink on white and a lighter one on black. */
+[data-theme="light"][data-accent="rose"] {
+  --accent: #a73774; --accent-bright: #be185d; --accent-rgb: 167, 55, 116; --accent-soft: #f5eaf0; --accent-glow: rgba(184, 50, 128, 0.22);
+  --border-glow: rgba(184, 50, 128, 0.2); --primary: #a73774; --primary-glow: rgba(184, 50, 128, 0.25); --primary-dark: #8f2563;
+  --shadow-glow: 0 4px 18px rgba(184, 50, 128, 0.15);
+  --bg: #faf4f7; --surface-secondary: #f5eaf0; --bg-glass-inset: #f3e6ec; --bg-navbar: rgba(250, 244, 247, 0.88); --bg-bottom-nav: rgba(250, 244, 247, 0.94);
+}
+[data-theme="dark"][data-accent="rose"] {
+  --accent: #f472b6; --accent-bright: #f472b6; --accent-rgb: 244, 114, 182; --accent-soft: rgba(244, 114, 182, 0.16); --accent-glow: rgba(244, 114, 182, 0.35);
+  --border-glow: rgba(244, 114, 182, 0.25); --primary: #f472b6; --primary-glow: rgba(244, 114, 182, 0.35); --primary-dark: #db2777;
+  --shadow-glow: 0 0 24px rgba(244, 114, 182, 0.2);
+  --surface: #1b1418; --surface-card: #1b1418; --surface-secondary: #221a1e; --surface-card-hover: #271e23; --bg-modal: #1b1418; --bg-glass: rgba(27, 20, 24, 0.88);
+}
+[data-theme="light"][data-accent="violet"] {
+  --accent: #6b46c1; --accent-bright: #7c3aed; --accent-rgb: 107, 70, 193; --accent-soft: #efeaf8; --accent-glow: rgba(107, 70, 193, 0.22);
+  --border-glow: rgba(107, 70, 193, 0.2); --primary: #6b46c1; --primary-glow: rgba(107, 70, 193, 0.25); --primary-dark: #553c9a;
+  --shadow-glow: 0 4px 18px rgba(107, 70, 193, 0.15);
+  --bg: #f6f4fb; --surface-secondary: #efeaf8; --bg-glass-inset: #ece6f6; --bg-navbar: rgba(246, 244, 251, 0.88); --bg-bottom-nav: rgba(246, 244, 251, 0.94);
+}
+[data-theme="dark"][data-accent="violet"] {
+  --accent: #a78bfa; --accent-bright: #a78bfa; --accent-rgb: 167, 139, 250; --accent-soft: rgba(167, 139, 250, 0.16); --accent-glow: rgba(167, 139, 250, 0.35);
+  --border-glow: rgba(167, 139, 250, 0.25); --primary: #a78bfa; --primary-glow: rgba(167, 139, 250, 0.35); --primary-dark: #7c3aed;
+  --shadow-glow: 0 0 24px rgba(167, 139, 250, 0.2);
+  --surface: #171521; --surface-card: #171521; --surface-secondary: #1d1a28; --surface-card-hover: #221e2e; --bg-modal: #171521; --bg-glass: rgba(23, 21, 33, 0.88);
+}
+[data-theme="light"][data-accent="green"] {
+  --accent: #276749; --accent-bright: #146c34; --accent-rgb: 39, 103, 73; --accent-soft: #e9f2ec; --accent-glow: rgba(47, 133, 90, 0.22);
+  --border-glow: rgba(47, 133, 90, 0.2); --primary: #276749; --primary-glow: rgba(47, 133, 90, 0.25); --primary-dark: #276749;
+  --shadow-glow: 0 4px 18px rgba(47, 133, 90, 0.15);
+  --bg: #f3f8f4; --surface-secondary: #e9f2ec; --bg-glass-inset: #e5efe9; --bg-navbar: rgba(243, 248, 244, 0.88); --bg-bottom-nav: rgba(243, 248, 244, 0.94);
+}
+[data-theme="dark"][data-accent="green"] {
+  --accent: #34d399; --accent-bright: #34d399; --accent-rgb: 52, 211, 153; --accent-soft: rgba(52, 211, 153, 0.16); --accent-glow: rgba(52, 211, 153, 0.35);
+  --border-glow: rgba(52, 211, 153, 0.25); --primary: #34d399; --primary-glow: rgba(52, 211, 153, 0.35); --primary-dark: #059669;
+  --shadow-glow: 0 0 24px rgba(52, 211, 153, 0.2);
+  --surface: #121a16; --surface-card: #121a16; --surface-secondary: #17211c; --surface-card-hover: #1b2620; --bg-modal: #121a16; --bg-glass: rgba(18, 26, 22, 0.88);
+}
+[data-theme="light"][data-accent="amber"] {
+  --accent: #8a5a12; --accent-bright: #a14808; --accent-rgb: 138, 90, 18; --accent-soft: #f4ecdd; --accent-glow: rgba(183, 121, 31, 0.22);
+  --border-glow: rgba(183, 121, 31, 0.2); --primary: #8a5a12; --primary-glow: rgba(183, 121, 31, 0.25); --primary-dark: #975a16;
+  --shadow-glow: 0 4px 18px rgba(183, 121, 31, 0.15);
+  --bg: #faf6ef; --surface-secondary: #f4ecdd; --bg-glass-inset: #f1e8d7; --bg-navbar: rgba(250, 246, 239, 0.88); --bg-bottom-nav: rgba(250, 246, 239, 0.94);
+}
+[data-theme="dark"][data-accent="amber"] {
+  --accent: #fbbf24; --accent-bright: #fbbf24; --accent-rgb: 251, 191, 36; --accent-soft: rgba(251, 191, 36, 0.16); --accent-glow: rgba(251, 191, 36, 0.35);
+  --border-glow: rgba(251, 191, 36, 0.25); --primary: #fbbf24; --primary-glow: rgba(251, 191, 36, 0.35); --primary-dark: #d97706;
+  --shadow-glow: 0 0 24px rgba(251, 191, 36, 0.2);
+  --surface: #1b1811; --surface-card: #1b1811; --surface-secondary: #221e15; --surface-card-hover: #272218; --bg-modal: #1b1811; --bg-glass: rgba(27, 24, 17, 0.88);
+}
+[data-theme="light"][data-accent="red"] {
+  --accent: #b02a2a; --accent-bright: #b91c1c; --accent-rgb: 176, 42, 42; --accent-soft: #f5e9e9; --accent-glow: rgba(197, 48, 48, 0.22);
+  --border-glow: rgba(197, 48, 48, 0.2); --primary: #b02a2a; --primary-glow: rgba(197, 48, 48, 0.25); --primary-dark: #9b2c2c;
+  --shadow-glow: 0 4px 18px rgba(197, 48, 48, 0.15);
+  --bg: #faf4f4; --surface-secondary: #f5e9e9; --bg-glass-inset: #f2e4e4; --bg-navbar: rgba(250, 244, 244, 0.88); --bg-bottom-nav: rgba(250, 244, 244, 0.94);
+}
+[data-theme="dark"][data-accent="red"] {
+  --accent: #f87171; --accent-bright: #f87171; --accent-rgb: 248, 113, 113; --accent-soft: rgba(248, 113, 113, 0.16); --accent-glow: rgba(248, 113, 113, 0.35);
+  --border-glow: rgba(248, 113, 113, 0.25); --primary: #f87171; --primary-glow: rgba(248, 113, 113, 0.35); --primary-dark: #dc2626;
+  --shadow-glow: 0 0 24px rgba(248, 113, 113, 0.2);
+  --surface: #1c1414; --surface-card: #1c1414; --surface-secondary: #231a1a; --surface-card-hover: #281e1e; --bg-modal: #1c1414; --bg-glass: rgba(28, 20, 20, 0.88);
+}

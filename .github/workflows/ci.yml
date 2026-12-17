@@ -1,0 +1,92 @@
+name: CI
+
+# Changes that only touch documents do not run the checks, and a newer push cancels the run still going on the same branch
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+    paths-ignore: ["docs/**", "**/*.md"]
+  pull_request:
+    paths-ignore: ["docs/**", "**/*.md"]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    # Known vulnerabilities in the pinned versions. It fails the build on purpose: bump the version in requirements.lock.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: pip install pip-audit
+      - run: pip-audit -r backend/requirements.lock $([ -f backend/requirements-extensions.lock ] && echo -r backend/requirements-extensions.lock) --progress-spinner off
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - run: docker build -f backend/Dockerfile -t evbro:ci .
+      # The container must not run as root, and a root-owned data volume must still be writable
+      - run: |
+          VOL=$(mktemp -d) && sudo chown root:root "$VOL"
+          test "$(docker run --rm -v "$VOL:/app/data" evbro:ci id -un)" = "app"
+          docker run --rm -v "$VOL:/app/data" evbro:ci sh -c 'touch /app/data/ok && ls -l /app/data/ok'
+      # The same with the capabilities of deploy/docker-compose.yml (root without DAC_OVERRIDE, read-only file system): a start-up
+      # step that only worked with Docker's default capabilities keeps the container restarting
+      - run: |
+          CAPS="--cap-drop ALL --cap-add CHOWN --cap-add DAC_READ_SEARCH --cap-add SETUID --cap-add SETGID --read-only --tmpfs /tmp"
+          SESSIONS="--tmpfs /run/evbro/sessions:rw,noexec,nosuid,nodev,size=16m,mode=0700"
+          for owner in root:root 999:999; do
+            VOL=$(mktemp -d) && sudo mkdir "$VOL/VIN1" && sudo chmod 700 "$VOL/VIN1" && sudo chown -R "$owner" "$VOL"
+            docker run --rm $CAPS $SESSIONS -v "$VOL:/app/data" evbro:ci sh -c 'test "$(id -un)" = app && touch "$TMPDIR/ok" /app/data/VIN1/ok \
+              && test "$(stat -c %U:%a /run/evbro/sessions)" = app:700 && touch /run/evbro/sessions/ok'
+          done
+
+  image:
+    # The image is published only after every check above passed (image.yml); pull requests never publish. `latest` comes from main
+    # and each release tag gets its own
+    needs: [audit, docker]
+    if: >-
+      github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v')
+      || github.ref == 'refs/heads/main')
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/image.yml
+
+  release:
+    # A GitHub release for each version tag, once its image is published (release audit A2, §5): its text is the tag's section of
+    # CHANGELOG.md, and the notice of a newer version inside the app (UPDATE_CHECK) links to it. Only the public repository, the
+    # one self-hosters read; the `gh` CLI comes with the runner. First run: v2026.12.1 (17-12-2026).
+    needs: [image]
+    if: >-
+      github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Release with the tag's section of CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # the tag's section of CHANGELOG.md without its «## » heading, as `changelog.py --notes` prints it (the public
+          # repository does not carry the development tools)
+          awk -v v="${TAG#v}" 'f && /^## /{exit} f; $0 == "## " v || index($0, "## " v " ") == 1 {f=1}' CHANGELOG.md \
+            | sed '/./,$!d' | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md" || { echo "CHANGELOG.md has no section for ${TAG#v}" >&2; exit 1; }
+          # a re-run of the workflow updates the text instead of failing on the release the first run made
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+              --title "EVbro ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+          fi

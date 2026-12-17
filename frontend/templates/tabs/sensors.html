@@ -1,0 +1,40 @@
+    <section id="tabSensors" class="tab-content" data-needs-car>
+      <!-- Everything the car sends, as it arrives (Más → Sensores). A page since 28-11-2026: it was a big window (dialogs audit, step 8). -->
+      <div class="native-app-container">
+        <div class="native-section-header">
+          <span class="section-tag">COCHE</span>
+          <h2 class="section-title">Sensores</h2>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-4px-0-0">Lo que envía el coche, tal cual llega.</p>
+        </div>
+        <div class="glass details-card">
+          <!-- Filter and search bar -->
+          <div class="u-display-flex_gap-0p75rem_flex-wrap-wrap_margin-bottom-0p75rem">
+            <div class="u-flex-1_min-width-220px_position-relative">
+              <input type="text" id="sensorSearchInput" aria-label="Buscar sensor" class="form-control" placeholder="Buscar…" data-on-input="filterSensorsList()" />
+              <span class="u-position-absolute_left-0p75rem_top-50pct_transform-translatey-50pct_color-var-text-muted_display-inline-flex"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+            </div>
+            <div class="u-min-width-190px">
+              <select id="sensorCategoryFilter" aria-label="Categoría" class="form-control" data-on-change="filterSensorsList()">
+                <option value="all">Todas las categorías</option>
+                <option value="charging">Cables y carga</option>
+                <option value="battery">Batería y autonomía</option>
+                <option value="tpms">Neumáticos (TPMS)</option>
+                <option value="body">Carrocería y cierres</option>
+                <option value="climate">Clima y asientos</option>
+                <option value="engine">Motor y diagnóstico</option>
+              </select>
+            </div>
+            <!-- the same word as everywhere else («Refrescar» only here, widgets audit B7) -->
+            <button type="button" class="btn-secondary" data-on-click="refreshSensorsList()">Actualizar</button>
+            <!-- field names and raw values, for whoever wants them (widgets audit M11) -->
+            <label class="vp-check sensors-tech-toggle"><input type="checkbox" id="sensorTechToggle" data-on-change="showSensorsTechnical(this.checked)" /> Ver datos técnicos</label>
+          </div>
+
+          <!-- Sensor list / table container -->
+          <div class="u-flex-1_overflow-y-auto_border-1px-solid-var-border-color_border-radius-var-radius-sm_background-var-bg-glass-inset_padding-0p5rem" id="allSensorsListContainer">
+            <!-- Filled dynamically by JavaScript -->
+          </div>
+          <p class="u-font-size-var-fs-md_color-var-text-muted" id="sensorsCountBadge">Cargando sensores…</p>
+        </div>
+      </div>
+    </section>

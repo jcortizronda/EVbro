@@ -1,0 +1,14 @@
+  <div id="obdPickModal" class="modal-overlay" data-outside="keep">
+  <!-- «Elegir sensores» of Lectura OBD (features/obd.js): which figures to show and how. Works on a copy: nothing changes on the
+       page until «Guardar»; «Cancelar» leaves it as it was. -->
+    <div class="modal-card large">
+      <h3>Elegir sensores</h3>
+      <p class="obd-muted obd-pick-intro">Selecciona qué datos se muestran y en qué formato (texto, barra, medio reloj o reloj) y si se incluyen en el gráfico. Cuantos menos datos, mayor frecuencia de lectura. La selección se guarda en este dispositivo. El botón «i» describe cada dato.</p>
+      <button type="button" class="btn-secondary btn-sm obd-pick-reset" data-on-click="Obd.resetLayout()">Por defecto</button>
+      <div class="obd-pick-list" id="obdPickList"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" type="button" data-dismiss data-on-click="Obd.cancelPicker()">Cancelar</button>
+        <button class="btn-primary" type="button" id="obdPickSave" data-on-click="Obd.savePicker()">Guardar</button>
+      </div>
+    </div>
+  </div>

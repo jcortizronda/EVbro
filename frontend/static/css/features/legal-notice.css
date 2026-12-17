@@ -1,0 +1,16 @@
+/* EVbro — The legal side of the app (features/legal-notice.js): the source-code row of Ajustes → Sistema, the member's «Tus datos» card and the notice screen. */
+
+.source-code-row a { overflow-wrap: anywhere; }
+
+/* «Tus datos» of a member account (Ajustes → Cuenta): shown by the script to members only */
+#myDataCard[hidden] { display: none !important; }
+
+/* The notice screen (modals/privacy-notice.html): a short, plain window shown once (legal audit P-2, P-3) */
+.pn-card h3 { margin: 0 0 0.6rem; }
+.pn-lead { color: var(--text-secondary); font-size: var(--fs-base); line-height: 1.5; margin: 0 0 0.75rem; overflow-wrap: anywhere; }
+.pn-list { margin: 0 0 0.9rem; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.pn-list li { color: var(--text-primary); font-size: var(--fs-base); line-height: 1.45; }
+.pn-list strong { color: var(--text-primary); }
+.pn-link { margin: 0 0 0.5rem; font-size: var(--fs-base); }
+.pn-link a { color: var(--accent-bright, var(--primary)); font-weight: 600; }
+.pn-version { color: var(--text-muted); font-size: var(--fs-md); }

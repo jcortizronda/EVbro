@@ -1,0 +1,158 @@
+{
+ "width": 814,
+ "height": 600,
+ "metres_per_px": 0.006594036817550659,
+ "layers": [
+  "base",
+  "door-fl.closed",
+  "door-fl.open",
+  "door-fr.closed",
+  "door-fr.open",
+  "door-rl.closed",
+  "door-rl.open",
+  "door-rr.closed",
+  "door-rr.open",
+  "trunk.closed",
+  "trunk.open",
+  "hood.closed",
+  "hood.open",
+  "win-fl.closed",
+  "win-fl.vent",
+  "win-fr.closed",
+  "win-fr.vent",
+  "win-rl.closed",
+  "win-rl.vent",
+  "win-rr.closed",
+  "win-rr.vent",
+  "sunroof.closed",
+  "sunroof.tilt",
+  "sunroof.open"
+ ],
+ "wheels": {
+  "rl": [
+   586.1,
+   426.0
+  ],
+  "rr": [
+   585.8,
+   171.8
+  ],
+  "fl": [
+   154.0,
+   426.1
+  ],
+  "fr": [
+   154.0,
+   171.8
+  ]
+ },
+ "parts": {
+  "door-fl": [
+   229.9,
+   394.3,
+   414.2,
+   467.0
+  ],
+  "door-fr": [
+   229.9,
+   133.0,
+   414.2,
+   205.7
+  ],
+  "door-rl": [
+   393.8,
+   393.0,
+   568.6,
+   448.1
+  ],
+  "door-rr": [
+   393.8,
+   151.9,
+   568.6,
+   207.0
+  ],
+  "trunk": [
+   643.3,
+   187.6,
+   752.1,
+   412.4
+  ],
+  "hood": [
+   22.0,
+   165.5,
+   205.5,
+   434.5
+  ],
+  "win-fl": [
+   243.2,
+   399.7,
+   404.3,
+   429.6
+  ],
+  "win-fr": [
+   243.2,
+   170.4,
+   404.3,
+   200.3
+  ],
+  "win-rl": [
+   417.5,
+   399.5,
+   536.4,
+   428.9
+  ],
+  "win-rr": [
+   417.5,
+   171.1,
+   536.4,
+   200.4
+  ],
+  "sunroof": [
+   355.8,
+   237.3,
+   562.9,
+   362.7
+  ]
+ },
+ "body": [
+  10.9,
+  151.6,
+  754.0,
+  448.4
+ ],
+ "roof_layers": [
+  "base",
+  "door-fl.closed",
+  "door-fl.open",
+  "door-fr.closed",
+  "door-fr.open",
+  "door-rl.closed",
+  "door-rr.closed",
+  "trunk.closed",
+  "trunk.open",
+  "hood.closed",
+  "win-fl.closed",
+  "win-fr.closed",
+  "win-rl.closed",
+  "win-rr.closed",
+  "sunroof.closed"
+ ],
+ "closed_composite": {
+  "layers": [
+   "door-fl.closed",
+   "door-fr.closed",
+   "door-rl.closed",
+   "door-rr.closed",
+   "trunk.closed",
+   "hood.closed",
+   "win-fl.closed",
+   "win-fr.closed",
+   "win-rl.closed",
+   "win-rr.closed",
+   "sunroof.closed"
+  ],
+  "picture": "closed.webp",
+  "mask": "closed.mask.webp",
+  "roof": "closed.roof.webp"
+ }
+}

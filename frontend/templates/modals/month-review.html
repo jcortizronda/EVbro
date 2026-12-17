@@ -1,0 +1,22 @@
+  <div id="monthReviewModal" class="modal-overlay year-modal" data-outside="close" role="dialog" aria-modal="true" aria-labelledby="monthModalTitle">
+    <!-- «Tu mes» (features/month-review.js, services/month_review.py): a month in cards with charts, and a picture to share -->
+    <div class="modal-card year-sheet">
+      <div class="year-head">
+        <button type="button" class="icon-btn" id="monthPrevBtn" aria-label="Mes anterior" data-on-click="MonthReview.step(1)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <h3 id="monthModalTitle" class="mr-title">Tu mes</h3>
+        <button type="button" class="icon-btn" id="monthNextBtn" aria-label="Mes siguiente" data-on-click="MonthReview.step(-1)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="icon-btn" aria-label="Cerrar" data-on-click="MonthReview.close()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="year-deck mr-deck" id="monthDeck" tabindex="0" aria-live="polite"></div>
+      <div class="year-dots" id="monthDots" aria-hidden="true"></div>
+      <div class="year-actions">
+        <button type="button" class="btn-primary" id="monthShareBtn" data-on-click="MonthReview.share()">Compartir</button>
+      </div>
+    </div>
+  </div>

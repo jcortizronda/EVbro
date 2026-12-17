@@ -1,0 +1,14 @@
+  <div id="accidentModal" class="modal-overlay acc-modal" data-outside="keep" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+    <!-- Accident statement (features/accident-report.js, features/accident-form.js, services/accident_reports.py): the steps of the form -->
+    <div class="modal-card acc-card">
+      <header class="acc-head">
+        <div class="acc-head-text"><h3 id="accTitle">Parte amistoso</h3><p id="accStep" class="acc-step"></p></div>
+        <button type="button" class="btn-sm btn-secondary" data-on-click="AccidentReport.close()">Guardar y salir</button>
+      </header>
+      <div id="accBody" class="acc-body"></div>
+      <footer class="acc-nav">
+        <button type="button" class="btn-secondary" id="accBack" data-on-click="AccidentReport.back()">Atrás</button>
+        <button type="button" class="btn-primary" id="accNext" data-on-click="AccidentReport.next()">Siguiente</button>
+      </footer>
+    </div>
+  </div>

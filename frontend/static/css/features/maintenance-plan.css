@@ -1,0 +1,96 @@
+/* EVbro — Maintenance: plan switch, next official service, steps and custom tasks.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* Official / custom switch */
+.maint-mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin: 14px 0; background: var(--surface-secondary); border: 1px solid var(--border-color); border-radius: 18px; }
+.maint-mode-switch[hidden] { display: none; }
+.maint-mode-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; padding: 8px 6px; font: inherit; color: var(--text-secondary); background: transparent; border: 0; border-radius: 14px; cursor: pointer; text-align: center; }
+.maint-mode-btn strong { font-size: var(--fs-lg); color: var(--text-primary); }
+.maint-mode-btn small { font-size: var(--fs-sm); }
+.maint-mode-btn.is-active { background: var(--surface); box-shadow: var(--shadow-pill); outline: 2px solid var(--accent-bright); outline-offset: -2px; }
+
+/* Delivery date */
+.maint-baseline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; margin-bottom: 12px; }
+.maint-baseline.needs-setup { border-color: var(--accent-amber); }
+.maint-baseline[hidden] { display: none; }
+.maint-baseline-text { flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px; }
+.maint-baseline-text small { font-size: var(--fs-md); color: var(--text-secondary); line-height: 1.35; }
+
+/* Next service */
+.maint-next { --st: var(--accent-green); padding: 16px; margin-bottom: 12px; border-left: 4px solid var(--st); }
+.maint-next[data-status="warning"] { --st: var(--accent-amber); }
+.maint-next[data-status="due"] { --st: var(--accent-red); }
+.maint-next-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; }
+.maint-pill { --tone: var(--st); }                       /* the common badge (components/badges.css); solid when it is due */
+.maint-next[data-status="due"] .maint-pill { background: var(--tone); border-color: var(--tone); color: var(--badge-on-solid); }
+.maint-next-labor { font-size: var(--fs-md); color: var(--text-secondary); }
+.maint-next h3 { margin: 10px 0 2px; font-size: var(--fs-2xl); }
+.maint-next-rule { margin: 0 0 12px; font-size: var(--fs-md); color: var(--text-secondary); }
+.maint-meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.maint-meter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: var(--fs-base); }
+.maint-meter-top span { color: var(--text-secondary); }
+.maint-meter-top strong { font-size: var(--fs-lg); }
+.maint-meter small { display: block; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-sm); }
+.maint-bar { height: 10px; margin-top: 6px; background: var(--bg-glass-inset); border-radius: 999px; overflow: hidden; }
+.maint-bar-fill { height: 100%; border-radius: 999px; background: var(--accent-green); transition: width 0.4s ease; }
+.maint-bar-fill.warning { background: var(--accent-amber); }
+.maint-bar-fill.due { background: var(--accent-red); }
+.maint-next-notes { margin-bottom: 12px; padding: 8px 10px; font-size: var(--fs-md); color: var(--text-secondary); background: var(--bg-glass-inset); border-radius: 10px; }
+.maint-ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.maint-ops-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: var(--fs-md); font-weight: 700; color: var(--text-secondary); }
+.maint-ops-empty { font-size: var(--fs-md); color: var(--text-muted); }
+.maint-register-btn { width: 100%; min-height: 48px; }
+
+/* Full plan */
+.maint-steps-card { padding: 16px; margin-bottom: 12px; }
+.maint-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.maint-step { display: flex; flex-direction: column; gap: 1px; padding: 9px 10px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--surface-secondary); font-size: var(--fs-base); }
+.maint-step span, .maint-step small { color: var(--text-secondary); font-size: var(--fs-sm); }
+.maint-step.done { border-color: var(--accent-green); }
+.maint-step.done small { color: var(--accent-green); font-weight: 700; }
+.maint-step.next { border-color: var(--accent-bright); box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.2); }
+.maint-step.next small { color: var(--accent-bright); font-weight: 700; }
+.maint-matrix-details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; font-size: var(--fs-base); }
+.ebro-matrix-table .col-done { background: rgba(48, 209, 88, 0.1); }
+
+/* Custom plan */
+.maint-custom-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 4px 0 12px; }
+.maint-custom-bar h3 { margin: 0; font-size: var(--fs-xl); }
+.maint-custom-bar button { min-height: 44px; }
+.maint-empty { grid-column: 1 / -1; padding: 22px 14px; text-align: center; color: var(--text-muted); border: 1px dashed var(--border-color); border-radius: 14px; }
+.maint-card-meta { display: flex; flex-direction: column; gap: 3px; font-size: var(--fs-md); color: var(--text-secondary); }
+.maint-card-notes { color: var(--text-muted); font-size: var(--fs-sm); }
+.maint-over { color: var(--accent-red); }
+.maint-suggest { padding: 14px 16px; margin-top: 12px; }
+.maint-suggest-hint { margin: -2px 0 10px; font-size: var(--fs-md); color: var(--text-secondary); }
+.maint-suggest-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.maint-chip { min-height: 44px; padding: 0 14px; font: inherit; font-size: var(--fs-base); font-weight: 600; color: var(--text-primary); background: var(--surface-secondary); border: 1px solid var(--border-color); border-radius: 999px; cursor: pointer; }
+.maint-chip:hover { border-color: var(--accent-bright); }
+
+/* Brand table on a phone: fit the 6 columns without scrolling (long names wrap onto several lines) */
+@media (max-width: 700px) {
+  .maint-matrix-details .ebro-matrix-table { table-layout: fixed; font-size: var(--fs-sm); min-width: 0; }
+  .maint-matrix-details .ebro-matrix-table th,
+  .maint-matrix-details .ebro-matrix-table td { padding: 6px 2px; }
+  .maint-matrix-details .ebro-matrix-table .col-op-name,
+  .maint-matrix-details .ebro-matrix-table th:first-child { width: 36%; white-space: normal; overflow-wrap: anywhere; padding-left: 4px; }
+  .maint-matrix-details .badge-r, .maint-matrix-details .badge-i { min-width: 0; width: 20px; height: 20px; font-size: var(--fs-xs); }
+}
+
+/* ITV, quick actions and delivery date (now in the car sheet) */
+.maint-itv { --st: var(--text-muted); padding: 14px 16px; margin-bottom: 12px; border-left: 4px solid var(--st); }
+.maint-itv[data-status="ok"] { --st: var(--accent-green); }
+.maint-itv[data-status="warning"] { --st: var(--accent-amber); }
+.maint-itv[data-status="due"] { --st: var(--accent-red); }
+.maint-itv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.maint-itv-head .btn-secondary { min-height: 44px; }
+.maint-itv h3 { margin: 10px 0 2px; font-size: var(--fs-xl); }
+.maint-itv-sub { margin: 0; font-size: var(--fs-base); color: var(--text-secondary); line-height: 1.4; }
+.maint-itv-rule { display: block; margin-top: 6px; font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.35; }
+.maint-link { padding: 0; font: inherit; font-weight: 700; color: var(--accent-bright); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+.maint-quick-actions { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.maint-quick-actions .btn-secondary { min-height: 46px; }
+.maint-quick-actions small { color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.35; }
+.maint-baseline-btn { min-height: 44px; }
+.maint-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.maint-chips .maint-chip { min-height: 36px; padding: 0 12px; font-size: var(--fs-md); }

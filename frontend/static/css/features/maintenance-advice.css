@@ -1,0 +1,43 @@
+/* EVbro — Mantenimiento → «Recomendaciones de EVbro» (features/maintenance-advice.js): checks outside the brand's plan.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+.maint-advice { padding: 16px; margin-bottom: 12px; }
+.maint-advice[hidden] { display: none; }
+.ma-card-head { display: flex; align-items: center; gap: 8px; }
+.ma-count {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+  background: var(--accent-amber); color: var(--bg); font-size: var(--fs-sm); font-weight: 800;
+}
+.ma-count[hidden] { display: none; }
+.ma-intro { margin: 4px 0 12px; color: var(--text-secondary); font-size: var(--fs-md); line-height: 1.4; }
+.ma-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ma-item {
+  --st: var(--accent-green); padding: 12px 14px; border: 1px solid var(--border-color); border-left: 4px solid var(--st);
+  border-radius: 14px; background: var(--surface-secondary);
+}
+.ma-item[data-status="due"] { --st: var(--accent-amber); }
+.ma-item[data-status="snoozed"] { --st: var(--accent, #0a84ff); }
+.ma-item[data-status="off"] { --st: var(--text-muted); opacity: 0.75; }
+.ma-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ma-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ma-title strong { font-size: var(--fs-lg); color: var(--text-primary); overflow-wrap: anywhere; }
+.ma-standing { font-size: var(--fs-md); color: var(--text-secondary); }
+.ma-item[data-status="due"] .ma-standing { color: var(--text-primary); font-weight: 600; }
+/* the shape is the common badge (components/badges.css); «toca ya» is the solid one */
+.ma-pill { --tone: var(--st); flex: none; }
+.ma-item[data-status="due"] .ma-pill { background: var(--tone); border-color: var(--tone); color: var(--badge-on-solid); }
+.ma-why { margin: 8px 0 0; font-size: var(--fs-base); line-height: 1.45; color: var(--text-secondary); }
+.ma-note { margin: 6px 0 0; font-size: var(--fs-md); line-height: 1.4; color: var(--text-primary); }
+.ma-every { display: block; margin-top: 6px; font-size: var(--fs-sm); color: var(--text-muted); }
+.ma-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.ma-actions .btn-primary, .ma-actions .btn-secondary { min-height: 44px; }
+/* the lesser actions (checked today, switch off or on, not interested): the app's own pill, smaller; the ones that take
+   something away are quieter still. They used to be underlined links, out of place beside the other buttons. */
+.ma-actions .btn-secondary.ma-small { min-height: 40px; padding: 0 16px; font-size: var(--fs-md); }
+.ma-actions .btn-secondary.ma-quiet { background: transparent; color: var(--text-secondary); }
+.ma-item[data-status="ok"] .ma-actions, .ma-item[data-status="off"] .ma-actions { margin-top: 10px; }
+@media (max-width: 560px) {
+  .ma-actions .btn-primary, .ma-actions .btn-secondary { flex: 1 1 100%; }
+  .ma-actions .btn-primary:has(+ .ma-more) { flex: 2 1 0; }            /* «Revisado, está bien» and «Más…» share one row */
+  .ma-actions .btn-secondary.ma-more { flex: 1 1 0; white-space: nowrap; }
+  .ma-actions .btn-secondary.ma-small { flex: 1 1 0; white-space: nowrap; }
+}

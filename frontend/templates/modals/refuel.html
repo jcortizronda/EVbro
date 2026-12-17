@@ -1,0 +1,26 @@
+  <div id="refuelModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card">
+      <h3 id="refuelTitle">Repostaje</h3>
+      <input type="hidden" id="rfId" />
+      <div class="form-grid">
+        <div class="form-group"><label for="rfDate">Fecha</label><input type="date" id="rfDate" class="form-control" /></div>
+        <div class="form-group"><label for="rfHour">Hora (opcional)</label><input type="time" id="rfHour" class="form-control" /></div>
+        <!-- Any two of the three give the third (features/refuels.js) -->
+        <div class="form-group full"><label for="rfLiters">Litros</label><input type="number" id="rfLiters" class="form-control mc-trio" min="0" max="300" step="0.01" inputmode="decimal" /></div>
+        <div class="form-group"><label for="rfPrice">Precio por litro (€)</label><input type="number" id="rfPrice" class="form-control mc-trio" min="0" max="10" step="0.001" inputmode="decimal" /></div>
+        <div class="form-group"><label for="rfTotal">Total pagado (€)</label><input type="number" id="rfTotal" class="form-control mc-trio" min="0" step="0.01" inputmode="decimal" /></div>
+        <div class="form-group full"><p class="vp-hint mc-tight">Con dos de los tres, el tercero se calcula solo.</p></div>
+        <div class="form-group"><label for="rfOdometer">Cuentakilómetros (km)</label><input type="number" id="rfOdometer" class="form-control" min="0" step="1" inputmode="numeric" /></div>
+        <div class="form-group"><label class="rf-check"><input type="checkbox" id="rfFull" checked /> Depósito lleno</label></div>
+        <div class="form-group full"><label for="rfStation">Gasolinera</label><input type="text" id="rfStation" class="form-control" maxlength="150" list="rfStationList" autocomplete="off" /><datalist id="rfStationList"></datalist><p class="vp-hint" id="rfStationHint" hidden>Puesta por un repostaje anterior en el mismo lugar. Cámbiala si no es esta.</p></div>
+        <div class="form-group full"><label for="rfNotes">Notas</label><textarea id="rfNotes" class="form-control" rows="2"></textarea></div>
+      </div>
+      <p class="vp-hint" id="rfEstimateNote" hidden></p>
+      <div class="auth-error" id="rfError" role="alert" hidden></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary u-color-var-accent-red_margin-right-auto" id="rfDelete" data-on-click="deleteRefuel()" hidden>Borrar</button>
+        <button type="button" class="btn-secondary" data-on-click="closeRefuelModal()">Cancelar</button>
+        <button type="button" class="btn-primary" id="rfSave" data-on-click="saveRefuel()">Guardar</button>
+      </div>
+    </div>
+  </div>

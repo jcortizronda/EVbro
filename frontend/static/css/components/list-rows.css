@@ -1,0 +1,28 @@
+/* EVbro — One look for the rows of a list you tap (widgets audit of 27-11-2026, M5).
+
+   The timeline's row (`.tl-row`, features/timeline.css) is the canonical one: a soft box with the title on the left and the figure on
+   the right. Expenses and refuels (`.costs-row`), fuel stations and chargers (`.fs-row`) and consumables
+   (`.part-item`) had a look each: lines with a separator, an outlined box, a bare button. Only their look changes here; their markup and
+   their scripts stay. The rows that fold open keep `.hist-row` (trips and charges).
+   Loaded after the feature sheets: same specificity, so this wins. */
+
+.costs-row,
+.fs-row,
+.part-item,
+.part-group .part-item:first-of-type {
+  min-height: 56px;
+  padding: 8px 10px;
+  color: var(--text-primary);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+.costs-row + .costs-row,
+.part-item + .part-item { margin-top: 6px; }
+.costs-row-btn:hover,
+.fs-row:hover,
+.part-item:not([disabled]):hover { background: var(--surface-card-hover); }
+.costs-row-btn:focus-visible,
+.fs-row:focus-visible,
+.part-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.fs-row.is-cheapest { border-color: var(--accent-green); }        /* the cheapest station keeps its green edge */

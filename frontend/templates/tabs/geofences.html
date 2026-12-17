@@ -1,0 +1,47 @@
+    <section id="tabGeofences" class="tab-content">
+      <div class="native-app-container">
+        
+        <div class="native-section-header">
+          <span class="section-tag">UBICACIONES</span>
+          <h2 class="section-title">Geocercas</h2>
+        </div>
+
+        <!-- Geofence overview map -->
+        <div class="glass u-margin-bottom-1p25rem_padding-1p25rem_border-radius-var-radius-md">
+          <div class="u-display-flex_justify-content-space-between_align-items-center_margin-bottom-0p85rem_flex-wrap-wrap_gap-0p5rem">
+            <!-- the three titles of the page alike: the card title with its icon on the left (widgets audit B10) -->
+            <div class="card-title u-margin-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+              Mapa de geocercas
+            </div>
+            <span class="u-font-size-var-fs-md_color-var-text-muted_display-flex_align-items-center_gap-0p35rem">
+              Toca el mapa para crear una geocerca
+            </span>
+          </div>
+          <div class="u-height-330px_width-100pct_border-radius-var-radius-sm_border-1px-solid-var-border-color_overflow-hidden_position-relative" id="geofencesOverviewMap"></div>
+        </div>
+
+        <!-- Geofence list (native touch cards, no sideways scroll) -->
+        <div class="glass u-padding-1p25rem_border-radius-var-radius-md_margin-bottom-2rem">
+          <div class="card-title u-justify-content-space-between_flex-wrap-wrap_gap-0p75rem_margin-bottom-1p25rem">
+            <div class="u-display-flex_align-items-center_gap-0p5rem">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Geocercas guardadas</span>
+            </div>
+            <div class="u-display-flex_gap-0p5rem_align-items-center">
+              <button type="button" class="btn-primary" data-on-click="openCreateGeofenceModal()">+ Nueva geocerca</button>
+            </div>
+          </div>
+
+          <div id="geofencesCardsContainer" class="geofence-cards-grid">
+            <div class="u-text-align-center_color-var-text-muted_padding-2rem">Cargando geocercas…</div>
+          </div>
+          <!-- Hidden fallback for backward compatibility -->
+        </div>
+        <div class="glass gf-events-card" id="gfEventsCard">
+          <div class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>Entradas y salidas</div>
+          <p class="costs-hint">Cada vez que el coche entra o sale de una geocerca queda apuntado aquí, se avise o no.</p>
+          <div id="gfEventsList"><div class="costs-empty">Cargando…</div></div>
+        </div>
+      </div>
+    </section>

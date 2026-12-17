@@ -1,0 +1,122 @@
+    <section id="tabDrives" class="tab-content" data-needs-car>
+      <div class="native-app-container">
+        
+        <div class="native-section-header">
+          <span class="section-tag">VIAJES</span>
+          <h2 class="section-title">Viajes y rutas</h2>
+        </div>
+
+        <!-- Long journeys: a holiday or a getaway, with everything it cost and consumed between two dates (features/journeys.js) -->
+        <div class="glass details-card jn-card" data-feature="history_full">
+          <div class="jn-head">
+            <div><div class="card-title u-margin-0">Viajes largos</div><small class="u-color-var-text-secondary_font-size-var-fs-md" data-petrol>Vacaciones y escapadas: kilómetros, cargas, gasolina y gastos entre dos fechas.</small><small class="u-color-var-text-secondary_font-size-var-fs-md" data-ev-only>Vacaciones y escapadas: kilómetros, cargas y gastos entre dos fechas.</small></div>
+            <button type="button" class="btn-secondary btn-sm needs-edit" data-on-click="Journeys.openForm()">Nuevo viaje</button>
+          </div>
+          <div class="jn-list" id="jnList"><div class="hist-empty">Cargando…</div></div>
+        </div>
+
+        <!-- Only for an account that sees the recent part of its history (core/auth.js writes the text) -->
+        <p class="history-note" data-history-note></p>
+
+        <!-- Filters, folded: open they took 440 px and the first trip came at ≈ 1,400 px (widgets audit A5e). The heading says
+             what is applied (features/drives.js, driveFilterSummary). -->
+        <details class="drives-filters" id="drivesFilters">
+        <summary class="drives-filters-head"><span class="drives-filters-title">Filtros</span><span class="drives-filters-sum" id="drivesFilterSummary"></span><span class="vp-chev" aria-hidden="true"></span></summary>
+        <div class="filters-bar">
+          <div class="filter-group">
+            <label for="filterGeofence">Geocerca</label>
+          <select id="filterGeofence" class="filter-select" data-on-change="loadDrives()">
+            <option value="">Todas</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterLocation">Ubicación</label>
+          <input type="text" id="filterLocation" class="filter-input" placeholder="Buscar calle / ciudad…" data-on-enter="loadDrives()">
+        </div>
+
+        <div class="filter-group">
+          <label for="filterMinDistance">Distancia &ge;</label>
+          <input type="number" id="filterMinDistance" class="filter-input" placeholder="0 km" min="0" step="1" data-on-enter="loadDrives()">
+        </div>
+
+        <div class="filter-group">
+          <label for="filterMinSpeed">Velocidad &ge;</label>
+          <input type="number" id="filterMinSpeed" class="filter-input" placeholder="0 km/h" min="0" step="5" data-on-enter="loadDrives()">
+        </div>
+
+        <div class="filter-group">
+          <label>Periodo</label>
+          <div id="drivesPeriod"></div>
+        </div>
+
+        <button type="button" class="btn-primary u-padding-0p45rem-1rem_font-size-var-fs-base" data-on-click="loadDrives()">
+          Filtrar
+        </button>
+      </div>
+        </details>
+
+      <!-- Summary of this period -->
+      <div class="period-summary">
+        <div class="period-summary-title">
+          Resumen del periodo seleccionado
+        </div>
+        <div class="summary-cards-grid">
+          <div class="summary-card">
+            <span class="card-lbl" data-petrol>Energía y combustible consumidos</span><span class="card-lbl" data-ev-only>Energía consumida</span>
+            <span id="sumEnergy" class="card-val">--</span>
+            <span id="sumFuel" class="card-subval" data-petrol>--</span>
+          </div>
+
+          <div class="summary-card">
+            <span class="card-lbl">Duración total</span>
+            <span id="sumDuration" class="card-val">--</span>
+            <span id="sumDurationDays" class="card-subval">--</span>
+          </div>
+
+          <div class="summary-card">
+            <span class="card-lbl">Distancia registrada</span>
+            <span id="sumDistance" class="card-val">--</span>
+            <span id="sumTripsCount" class="card-subval">--</span>
+          </div>
+
+          <div class="summary-card">
+            <span class="card-lbl">Ø Consumo medio</span>
+            <span id="sumAvgConsumption" class="card-val">--</span>
+            <span id="sumAvgFuel" class="card-subval" data-petrol>--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drives Table -->
+      <div class="glass table-card">
+        <div class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Registro de viajes
+        </div>
+        <div id="drivesList" class="hist-list">
+          <p class="hist-empty">Cargando viajes…</p>
+        </div>
+        <button type="button" id="drivesMore" class="btn-secondary hist-more" data-on-click="loadMoreDrives()" hidden>Ver más viajes</button>
+
+        <!-- Incomplete trips section -->
+        <div id="incompleteDrivesWrapper" class="incomplete-drives-card u-display-none">
+          <h3 class="card-title">Viajes incompletos o sin cerrar</h3>
+          <p class="u-font-size-var-fs-base_color-var-text-secondary_margin-bottom-0p75rem">
+            Estos viajes no registraron la hora de fin (el coche perdió la cobertura o EVbro se reinició). «Cerrar» los termina con las lecturas que guardó EVbro; «Corregir» deja cambiar sus datos a mano.
+          </p>
+          <!-- rows of a list, like the timeline (widgets audit M5): it was a table turned into cards, with an «Acción» label -->
+          <div class="tl-list" id="incompleteDrivesList"></div>
+        </div>
+
+      </div>
+
+      <!-- Frequent places: below the trips, which are what this page is for -->
+      <div class="glass places-card" id="placesCard" hidden>
+        <div class="card-title">Lugares frecuentes</div>
+        <p class="costs-hint">Donde más veces termina el coche. Si un lugar no tiene geocerca, créala desde aquí para recibir avisos y valorar las cargas.</p>
+        <div id="placesList"></div>
+      </div>
+
+      </div>
+    </section>

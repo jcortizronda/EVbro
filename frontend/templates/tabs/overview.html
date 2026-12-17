@@ -1,0 +1,414 @@
+    <section id="tabOverview" class="tab-content active">
+      <div class="native-app-container">
+
+        <!-- The car's live channel is stopped because another app used the Ebro account: «Sincronizar» brings it back
+             (features/account.js, showAccountChannelNotice) -->
+        <div class="channel-banner" id="homeChannelBanner" role="status" hidden>
+          <span>EVbro está desconectado del coche en directo: otra app usaba la cuenta del coche. Cuando la cierres, toca «Sincronizar».</span>
+          <button type="button" class="btn-primary btn-sm" data-on-click="triggerVehicleDiscovery()">Sincronizar</button>
+        </div>
+
+        <!-- Hero Car Banner -->
+        <!-- Vehicle header (no image: the photo added nothing) -->
+        <div class="native-section-header page-head page-banner u---banner-url-static-images-banner-exteriorpjpg" id="overviewBanner">
+          <span class="section-tag">COCHE</span>
+          <div class="page-head-main">
+            <h2 class="section-title" id="vehicleName">Ebro</h2>
+            <span id="vehicleStatusBadge" class="status-badge parked" hidden>Estacionado</span>
+          </div>
+          <div class="page-head-meta">
+            <span id="vehicleVin" class="vehicle-vin-badge">VIN: Cargando…</span>
+            <span class="plate-badge" id="heroPlateBadge">EBRO</span>
+          </div>
+        </div>
+
+        <!-- Car without an Ebro account: no live data; what remains is the history, the sheet and, with Traccar, the map -->
+        <div class="glass details-card manual-note" id="manualNote">Este coche no tiene cuenta conectada: no hay datos en directo ni órdenes. Su historial, su ficha, gastos, mantenimiento y piezas funcionan igual; con un servidor Traccar (Ajustes → Conexiones) se ve además su posición.</div>
+
+        <!-- A manager without any car yet (a new account): what to do, instead of a made-up car (core/vehicles.js, showNoCarYet) -->
+        <!-- A new account without any car (QA audit A1): core/vehicles.js copies this card into every page that needs a car -->
+        <div class="glass details-card no-car-card" id="noCarCard" hidden>
+          <strong>Todavía no tienes ningún coche.</strong>
+          <span class="needs-root">Conecta la cuenta del coche para traer tus coches con sus datos en directo, o añade uno a mano para llevar su historial y sus gastos.</span>
+          <span class="no-car-member">Todavía no se ha compartido ningún coche contigo. Pídeselo a quien gestiona la cuenta.</span>
+          <div class="vp-actions needs-root">
+            <button type="button" class="btn-primary" data-on-click="switchTab('settings'); switchSettingsSubTab('account')">Conectar la cuenta del coche</button>
+            <button type="button" class="btn-secondary" data-on-click="switchTab('vehicle')">Añadir a mano</button>
+          </div>
+        </div>
+
+        <!-- A read that failed (the list of cars or the car's reading): core/vehicles.js, setReadBanner (QA audit M2) -->
+        <div class="channel-banner read-failed-banner" id="readFailedBanner" role="status" hidden></div>
+
+        <!-- «Novedades»: once after something new, until it is seen or closed (features/news.js) -->
+        <div class="channel-banner news-banner" id="newsBanner" role="status" hidden>
+          <span id="newsBannerText"></span>
+          <button type="button" class="btn-primary btn-sm" data-on-click="News.open()">Ver</button>
+          <button type="button" class="icon-btn news-banner-close" aria-label="Cerrar el aviso" data-on-click="News.dismiss()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <!-- «Tu año», in December and January only, until it is closed (features/year-review.js) -->
+        <div class="channel-banner year-banner" id="yearReviewBanner" role="status" hidden>
+          <span id="yearReviewBannerText"></span>
+          <button type="button" class="btn-primary btn-sm" data-on-click="YearReview.openFromBanner()">Ver</button>
+          <button type="button" class="icon-btn year-banner-close" aria-label="Cerrar el aviso" data-on-click="YearReview.dismiss()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <!-- «Tu mes», in the first week of the next month, until it is closed (features/month-review.js) -->
+        <div class="channel-banner year-banner" id="monthReviewBanner" role="status" hidden>
+          <span id="monthReviewBannerText"></span>
+          <button type="button" class="btn-primary btn-sm" data-on-click="MonthReview.openFromBanner()">Ver</button>
+          <button type="button" class="icon-btn year-banner-close" aria-label="Cerrar el aviso" data-on-click="MonthReview.dismiss()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <!-- Home widgets: the owner can hide, reorder (drag or arrows) and add them; features/home-widgets.js -->
+        <div class="home-edit-bar" id="homeEditBar" hidden>
+          <span class="home-edit-title">Personalizar Widgets de Inicio</span>
+          <span class="home-edit-hint">Arrastra con el asa o usa las flechas; la × quita un widget.</span>
+          <div class="home-edit-actions">
+            <button type="button" class="btn-secondary" data-on-click="HomeWidgets.openAdd()">Añadir widget</button>
+            <button type="button" class="btn-secondary" data-on-click="HomeWidgets.reset()">Restablecer</button>
+            <button type="button" class="btn-primary" data-on-click="HomeWidgets.stopEditing()">Hecho</button>
+          </div>
+        </div>
+        <div id="homeWidgets" class="home-widgets">
+        <div class="home-widget" data-widget="range" data-live>
+        <!-- Dual range display (battery 29 km / petrol 374 km) -->
+        <div class="native-dual-range">
+          <!-- Battery -->
+          <div class="range-col is-battery">
+            <div class="range-header">
+              <span class="range-lbl">BATERÍA</span>
+              <span class="range-pct-badge" id="batteryPctPill">--%</span>
+            </div>
+            <div class="range-metric-row">
+              <span class="range-big-num" id="electricRange">--</span>
+              <span class="range-unit-km">km</span>
+            </div>
+            <div class="range-bar-row">
+              <span class="range-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/></svg></span>
+              <div class="range-track">
+                <div class="range-fill cyan u-width-0pct" id="batteryTrackFill"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Petrol -->
+          <div class="range-col is-fuel">
+            <div class="range-header">
+              <span class="range-lbl">GASOLINA</span>
+              <span class="range-pct-badge" id="fuelPctPill">--%</span>
+            </div>
+            <div class="range-metric-row">
+              <span class="range-big-num" id="fuelRange">--</span>
+              <span class="range-unit-km">km</span>
+            </div>
+            <div class="range-bar-row">
+              <span class="range-icon is-fuel"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M3 22h12"/><path d="M15 10h2a2 2 0 0 1 2 2v4a2 2 0 0 0 4 0V8l-3-3"/><path d="M6 8h6"/></svg></span>
+              <div class="range-track">
+                <div class="range-fill amber u-width-0pct" id="fuelTrackFill"></div>
+              </div>
+            </div>
+          </div>
+          <!-- What the «Cifras» widget showed in three boxes (widgets audit, section 4): one line under the two ranges. The speed is
+               only there while the car moves: «0 km/h» with the car parked says nothing (core/telemetry.js) -->
+          <div class="range-foot">
+            <span class="range-foot-item is-total"><span class="range-foot-lbl">Total</span> <strong id="totalRange">-- km</strong></span>
+            <span class="range-foot-item"><span class="range-foot-lbl">Cuentakilómetros</span> <strong id="odometer">-- km</strong></span>
+            <span class="range-foot-item" id="speedItem" hidden><span class="range-foot-lbl">Velocidad</span> <strong id="speed"></strong></span>
+          </div>
+        </div>
+        </div>
+
+        <div class="home-widget" data-widget="car" data-live>
+        <!-- Car figure: doors, hood, trunk, windows, sunroof, lock, cable and pressures, as last reported by the car -->
+        <div class="car-figure" id="carFigure" aria-label="Estado de la carrocería">
+          <!-- Plan view, nose to the left: the top edge is the car's RIGHT side, the bottom edge its LEFT side.
+               Parts keep data-part/data-state (features/car-figure.js); open doors swing out on their hinge (CSS). -->
+          <svg viewBox="0 0 280 132" role="img" aria-labelledby="carFigureOpenLabel carFigureSummary">
+            <defs>
+              <linearGradient id="cfGlassGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="cf-glass-stop-a"/><stop offset="1" class="cf-glass-stop-b"/>
+              </linearGradient>
+              <linearGradient id="cfBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="cf-body-stop-edge"/><stop offset="0.5" class="cf-body-stop-mid"/><stop offset="1" class="cf-body-stop-edge"/>
+              </linearGradient>
+            </defs>
+            <!-- tyre pressures (bar) in pills above and below the wheels -->
+            <g class="cf-pill" data-pill="fr" data-state="unknown" transform="translate(58 10)"><rect x="-18" y="-10" width="36" height="19" rx="9.5"/><text class="cf-tyre" id="cfTyreFR" y="4.5"></text></g>
+            <g class="cf-pill" data-pill="rr" data-state="unknown" transform="translate(220 10)"><rect x="-18" y="-10" width="36" height="19" rx="9.5"/><text class="cf-tyre" id="cfTyreRR" y="4.5"></text></g>
+            <g class="cf-pill" data-pill="fl" data-state="unknown" transform="translate(58 122)"><rect x="-18" y="-10" width="36" height="19" rx="9.5"/><text class="cf-tyre" id="cfTyreFL" y="4.5"></text></g>
+            <g class="cf-pill" data-pill="rl" data-state="unknown" transform="translate(220 122)"><rect x="-18" y="-10" width="36" height="19" rx="9.5"/><text class="cf-tyre" id="cfTyreRL" y="4.5"></text></g>
+            <!-- wheels, drawn under the body -->
+            <g class="cf-wheel" data-wheel="fr" data-state="unknown"><rect x="44" y="19" width="28" height="13" rx="5"/><rect class="cf-rim" x="50" y="22" width="16" height="7" rx="3"/></g>
+            <g class="cf-wheel" data-wheel="rr" data-state="unknown"><rect x="206" y="19" width="28" height="13" rx="5"/><rect class="cf-rim" x="212" y="22" width="16" height="7" rx="3"/></g>
+            <g class="cf-wheel" data-wheel="fl" data-state="unknown"><rect x="44" y="100" width="28" height="13" rx="5"/><rect class="cf-rim" x="50" y="103" width="16" height="7" rx="3"/></g>
+            <g class="cf-wheel" data-wheel="rl" data-state="unknown"><rect x="206" y="100" width="28" height="13" rx="5"/><rect class="cf-rim" x="212" y="103" width="16" height="7" rx="3"/></g>
+            <!-- mirrors -->
+            <path class="cf-mirror" d="M90 29 l-2 -5 q5 -2 9 0 l-1 5 z"/>
+            <path class="cf-mirror" d="M90 103 l-2 5 q5 2 9 0 l-1 -5 z"/>
+            <!-- body: nose on the left, slightly narrower than the tail -->
+            <path class="cf-body" d="M62 28 H196 C232 28 250 31 258 42 L262 56 V76 L258 90 C250 101 232 104 196 104 H62 C40 104 26 100 21 90 L18 76 V56 L21 42 C26 32 40 28 62 28 Z"/>
+            <!-- lights -->
+            <rect class="cf-light cf-light-front" x="21" y="38" width="7" height="16" rx="3"/>
+            <rect class="cf-light cf-light-front" x="21" y="78" width="7" height="16" rx="3"/>
+            <rect class="cf-light cf-light-rear" x="252" y="35" width="6" height="18" rx="2.5"/>
+            <rect class="cf-light cf-light-rear" x="252" y="79" width="6" height="18" rx="2.5"/>
+            <!-- hood (front) and trunk (rear): panels with their seam; amber and lifted when open -->
+            <path class="cf-part cf-panel" data-part="hood" data-state="unknown" d="M60 33 H88 V99 H60 C44 99 32 96 29 88 L27 76 V56 L29 44 C32 36 44 33 60 33 Z"><title>Capó</title></path>
+            <path class="cf-part cf-panel" data-part="trunk" data-state="unknown" d="M208 34 H200 V98 H208 C228 98 244 96 250 88 L254 76 V56 L250 44 C244 36 228 34 208 34 Z" data-on-click="openTrunkActionSheet()"><title>Maletero</title></path>
+            <!-- fixed glass: windshield, roof, rear window -->
+            <polygon class="cf-glass" points="90,34 112,41 112,91 90,98"/>
+            <rect class="cf-roof" x="112" y="41" width="86" height="50" rx="4"/>
+            <polygon class="cf-glass" points="198,41 212,36 212,96 198,91"/>
+            <!-- sunroof -->
+            <rect class="cf-part cf-glass-part" data-part="sunroof" data-state="unknown" x="124" y="48" width="42" height="36" rx="5" data-on-click="openSunroofActionSheet()"><title>Techo solar</title></rect>
+            <!-- side windows (inner strips) -->
+            <rect class="cf-part cf-glass-part" data-part="win-fr" data-state="unknown" x="96" y="37" width="38" height="5" rx="1.5" data-on-click="openWindowsActionSheet()"><title>Ventanilla delantera derecha</title></rect>
+            <rect class="cf-part cf-glass-part" data-part="win-rr" data-state="unknown" x="140" y="37" width="44" height="5" rx="1.5" data-on-click="openWindowsActionSheet()"><title>Ventanilla trasera derecha</title></rect>
+            <rect class="cf-part cf-glass-part" data-part="win-fl" data-state="unknown" x="96" y="90" width="38" height="5" rx="1.5" data-on-click="openWindowsActionSheet()"><title>Ventanilla delantera izquierda</title></rect>
+            <rect class="cf-part cf-glass-part" data-part="win-rl" data-state="unknown" x="140" y="90" width="44" height="5" rx="1.5" data-on-click="openWindowsActionSheet()"><title>Ventanilla trasera izquierda</title></rect>
+            <!-- doors (outer strips): hinge at the front edge, they swing outwards when open -->
+            <rect class="cf-part cf-door cf-door-right" data-part="door-fr" data-state="unknown" x="92" y="28" width="44" height="9" rx="2" data-on-click="openWindowsActionSheet()"><title>Puerta delantera derecha</title></rect>
+            <rect class="cf-part cf-door cf-door-right" data-part="door-rr" data-state="unknown" x="138" y="28" width="48" height="9" rx="2" data-on-click="openWindowsActionSheet()"><title>Puerta trasera derecha</title></rect>
+            <rect class="cf-part cf-door cf-door-left" data-part="door-fl" data-state="unknown" x="92" y="95" width="44" height="9" rx="2" data-on-click="openWindowsActionSheet()"><title>Puerta delantera izquierda</title></rect>
+            <rect class="cf-part cf-door cf-door-left" data-part="door-rl" data-state="unknown" x="138" y="95" width="48" height="9" rx="2" data-on-click="openWindowsActionSheet()"><title>Puerta trasera izquierda</title></rect>
+            <!-- lock, on the hood -->
+            <g class="cf-lock" data-part="lock" data-state="unknown" transform="translate(37 54)" data-on-click="toggleLockState()">
+              <title>Cierre centralizado</title>
+              <path class="cf-lock-shackle" d="M6 10V7a4 4 0 0 1 8 0v3"/>
+              <rect x="3" y="10" width="14" height="11" rx="2.5"/>
+            </g>
+            <!-- charge port at the rear left corner: only shown with the cable connected -->
+            <g class="cf-cable" data-part="cable" data-state="off" transform="translate(238 102)">
+              <title>Cable de carga</title>
+              <circle r="7.5"/>
+              <path d="M-3 -1 L0 -1 M-3 2 L0 2 M0 -3.5 V4.5 M0 0.5 H3.5"/>
+            </g>
+          </svg>
+          <!-- read before the summary by the figure's name: «Abierto: Maletero · Techo», not just the names (accessibility audit §4.1) -->
+          <span class="visually-hidden" id="carFigureOpenLabel"></span>
+          <div class="car-figure-summary" id="carFigureSummary" data-state="unknown">Sin datos del coche</div>
+        </div>
+        </div>
+
+        <div class="home-widget" data-widget="actions" data-live>
+        <!-- Asymmetric Action Cards -->
+        <div class="native-action-grid">
+          <!-- Top row: 2 wide cards -->
+          <div class="action-row-top">
+            <button type="button" class="native-card-btn" id="btnLockAction" data-state="unknown" data-on-click="toggleLockState()">
+              <div class="card-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title" id="cardLockAction">Cierre</strong>
+                <span class="card-subtitle" id="cardLockStatus">Sin datos</span>
+              </div>
+            </button>
+
+            <button type="button" class="native-card-btn" data-on-click="promptCommand('encontrar_coche_luces', 'Luces y claxon')">
+              <div class="card-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Buscar</strong>
+                <span class="card-subtitle">Flash de luces y claxon</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Bottom row: 3 cards -->
+          <div class="action-row-bottom">
+            <button type="button" class="native-card-btn" id="btnTrunkCard" data-state="unknown" data-on-click="openTrunkActionSheet()">
+              <div class="card-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2.1 11.2 2 11.6 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Maletero</strong>
+                <span class="card-subtitle" id="cardTrunkStatus">Abrir / Cerrar</span>
+              </div>
+            </button>
+
+            <button type="button" class="native-card-btn" id="btnWindowsCard" data-state="unknown" data-on-click="openWindowsActionSheet()">
+              <div class="card-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Ventanillas</strong>
+                <span class="card-subtitle" id="cardWindowsStatus">Abrir / Cerrar</span>
+              </div>
+            </button>
+
+            <button type="button" class="native-card-btn" id="btnSunroofCard" data-state="unknown" data-on-click="openSunroofActionSheet()">
+              <div class="card-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="16" height="8" rx="2"></rect><rect x="4" y="14" width="16" height="6" rx="1"></rect></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Techo</strong>
+                <span class="card-subtitle" id="cardSunroofStatus">Abrir / Cerrar</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Extra row: ventilate, GPS and alarm -->
+          <div class="action-row-bottom action-row-pair">
+            <button type="button" class="native-card-btn" data-on-click="locateGps()">
+              <div class="card-icon-wrap tone-green">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="12 2 15 8 12 14 9 8 12 2"></polygon><circle cx="12" cy="12" r="2"></circle></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Localizar coche</strong>
+                <span class="card-subtitle" title="Pide al coche su posición (lo despierta)">Pide su posición</span>
+              </div>
+            </button>
+
+            <button type="button" class="native-card-btn" id="btnAlarmCard" data-comfort-id="alarm" data-on-click="toggleComfort('alarm')">
+              <div class="card-icon-wrap tone-red">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Alarma</strong>
+                <span class="card-subtitle">Antirrobo</span>
+                <span class="comfort-state" data-state="unknown">--</span>
+              </div>
+            </button>
+          </div>
+        </div>
+        </div>
+
+        <div class="home-widget" data-widget="charging" data-live>
+        <!-- Cable and active charging status (dynamic banner) -->
+        <div id="chargeActiveBar" class="charge-active-bar u-display-none_flex-direction-column_gap-0p35rem_padding-0p75rem-1rem_margin-bottom-12px">
+          <div class="u-display-flex_justify-content-space-between_align-items-center_width-100pct">
+            <div class="u-display-flex_align-items-center_gap-0p45rem">
+              <span id="chargeCableIcon"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg></span>
+              <strong class="u-font-size-var-fs-base" id="chargeCableStatus">Cable conectado</strong>
+            </div>
+            <span id="chargeStateBadge" class="status-badge u-background-rgba-0-230-118-0p18_color-var-accent-green_font-size-var-fs-sm">Cargando</span>
+          </div>
+          <div class="u-display-flex_justify-content-space-between_align-items-center_width-100pct_font-size-var-fs-md_color-var-text-secondary">
+            <span id="chargePowerKw" class="kw u-font-weight-700_color-var-primary">-- kW</span>
+            <span id="chargeVoltageCurrent">-- V · -- A</span>
+            <span id="chargeRemainTime">-- min</span>
+          </div>
+          <div class="u-display-flex_justify-content-flex-end_margin-top-0p2rem">
+            <button type="button" class="btn-sm btn-secondary" data-on-click="switchTab('charges')">
+              Ver la pantalla de carga
+            </button>
+          </div>
+        </div>
+        </div>
+
+        <div class="home-widget" data-widget="map">
+        <!-- Live map: expands on tap; «Centrar» and «Ir a» (opens the browser/Maps towards the car) -->
+        <div class="glass map-card u-margin-bottom-12px_border-radius-20px_overflow-hidden" id="liveMapCard">
+          <div class="live-map-wrap">
+            <div id="liveMap"></div>
+            <button type="button" class="map-close-btn" id="btnMapClose" aria-label="Cerrar el mapa" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <div class="map-fabs">
+              <button type="button" class="map-fab" id="btnMapCenter" aria-label="Centrar el mapa en el coche" title="Centrar en el coche" disabled>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>
+              </button>
+              <!-- only the car's owner makes links (security/access.py); features/share-position.js -->
+              <button type="button" class="map-fab" id="btnMapShare" aria-label="Compartir la posición" title="Compartir la posición" data-on-click="SharePosition.open()" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+              </button>
+              <button type="button" class="map-fab map-fab-go" id="btnMapGo" title="Ir al coche: abrir la navegación" disabled>   <!-- named by its text «Ir a», the title describes it (accessibility audit M2c) -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
+                <span>Ir a</span>
+              </button>
+            </div>
+          </div>
+          <div class="map-overlay-info">
+            <div id="mapLocationText">Ubicación cargando…</div>
+            <div class="u-color-var-text-muted" id="mapCoordinatesText">---</div>
+            <!-- «Aparcado sobre las 14:30» and «Avisarme» (features/car-timers.js); empty while the car drives or has no trip yet -->
+            <div class="ct-line" id="homeTimerLine" hidden></div>
+          </div>
+        </div>
+        <!-- only when the position is really missing, never for a moment's freeze (core/map.js, services/last_position.py) -->
+        <div class="map-locate-hint" id="mapLocateHint" role="status" hidden>
+          <span id="mapLocateHintText"></span>
+          <button type="button" class="btn-secondary needs-control" data-on-click="locateGps()">Localizar coche</button>
+        </div>
+        </div>
+
+        <div class="home-widget" data-widget="tpms" data-live>
+        <!-- TPMS tyres -->
+        <div class="glass details-card u-border-radius-20px_margin-bottom-12px">
+          <div class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+            Presión de los neumáticos
+            <span class="reading-age card-title-age" id="tpmsAge" hidden></span>
+          </div>
+          <div class="tpms-grid">
+            <div class="tyre-box">
+              <div id="tpmsFL" class="pressure">-- bar</div>
+              <div id="tpmsTempFL" class="temp">-- °C</div>
+              <div class="label">Del. Izq.</div>
+            </div>
+            <div class="tyre-box">
+              <div id="tpmsFR" class="pressure">-- bar</div>
+              <div id="tpmsTempFR" class="temp">-- °C</div>
+              <div class="label">Del. Der.</div>
+            </div>
+            <div class="tyre-box">
+              <div id="tpmsRL" class="pressure">-- bar</div>
+              <div id="tpmsTempRL" class="temp">-- °C</div>
+              <div class="label">Tras. Izq.</div>
+            </div>
+            <div class="tyre-box">
+              <div id="tpmsRR" class="pressure">-- bar</div>
+              <div id="tpmsTempRR" class="temp">-- °C</div>
+              <div class="label">Tras. Der.</div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="home-widget" data-widget="sensors" data-live>
+        <!-- Quick access button to the Home Assistant sensors -->
+        <button type="button" class="btn-secondary home-customize" data-on-click="switchTab('sensors')">   <!-- the pill of every button, as «Personalizar Widgets de Inicio» (widgets audit M2) -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Ver todos los datos del coche</span>
+        </button>
+        </div>
+        </div>
+        <button type="button" class="btn-secondary home-customize" id="homeCustomize" data-on-click="HomeWidgets.startEditing()">Personalizar Widgets de Inicio</button>
+
+        <!-- Hidden elements for backward compatibility of IDs used by JS -->
+        <div class="u-display-none">
+          <span id="batteryPct">--%</span>
+          <span id="fuelLevelPct">--%</span>
+          <span id="evOdometer">-- km</span>
+          <span id="freshnessBadge"><span id="freshnessText" data-level="ok">En directo</span></span>
+          <svg aria-hidden="true"><circle id="batteryCircleBar" cx="80" cy="80" r="68"></circle></svg>
+          <button type="button" id="btnLock" data-on-click="promptCommand('bloquear', 'Cerrar el coche')"></button>
+          <button type="button" id="btnUnlock" data-on-click="promptCommand('desbloquear', 'Abrir el coche')"></button>
+          <button type="button" id="btnFindCar" data-on-click="promptCommand('encontrar_coche_luces', 'Luces y claxon')"></button>
+          <button type="button" id="btnClimateOn" data-on-click="promptCommand('clima_on', 'Encender el clima')"></button>
+          <button type="button" id="btnClimateOff" data-on-click="promptCommand('clima_off', 'Apagar el clima')"></button>
+          <button type="button" id="btnDefrost" data-on-click="promptCommand('defrost_parabrisas', 'Desempañar Parabrisas')"></button>
+          <span id="targetTempDisplay">21,0 °C</span>
+          <div id="itemLock"><span class="status-indicator"></span></div>
+          <div id="itemEngine"><span class="status-indicator"></span></div>
+          <div id="itemCable"><span class="status-indicator"></span></div>
+          <div id="itemFastGun"><span class="status-indicator"></span></div>
+          <div id="itemDoors"><span class="status-indicator"></span></div>
+          <div id="itemTrunk"><span class="status-indicator"></span></div>
+          <div id="itemHood"><span class="status-indicator"></span></div>
+          <div id="itemWindows"><span class="status-indicator"></span></div>
+          <div id="itemSunroof"><span class="status-indicator"></span></div>
+        </div>
+
+      </div>
+    </section>

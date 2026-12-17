@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Fallo de seguridad · Security issue
+    url: https://github.com/jcortizronda/EVbro/security/advisories/new
+    about: En privado, nunca en una incidencia pública (SECURITY.md) · Privately, never in a public issue (SECURITY.md)

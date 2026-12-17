@@ -1,0 +1,21 @@
+  <div id="fusesModal" class="modal-overlay" data-outside="close">
+    <div class="modal-card large">
+      <h3 id="fzTitle">Fusibles</h3>
+      <p class="fz-warning" id="fzWarning">Datos sin comprobar en un Ebro. Antes de cambiar un fusible, míralo en el diagrama de la tapa y pon uno del mismo amperaje.</p>
+      <div class="vp-seg" role="group" aria-label="Caja de fusibles" id="fzBoxes"></div>
+      <p class="fz-where" id="fzWhere"></p>
+      <input type="search" id="fzSearch" aria-label="Buscar fusible" class="form-control fz-search" placeholder="Buscar: bocina, USB, limpia, RF12…" autocomplete="off" data-on-input="Fuses.search()">
+      <p class="fz-found" id="fzFound" hidden></p>
+      <div class="fz-views" id="fzViews" hidden>
+        <button type="button" class="ex-chip" data-view="box" data-on-click="Fuses.setView('box')">En la caja</button>
+        <button type="button" class="ex-chip" data-view="number" data-on-click="Fuses.setView('number')">Por número</button>
+      </div>
+      <p class="fz-view" id="fzView"></p>
+      <div id="fzGrid"></div>
+      <div class="fz-detail is-empty" id="fzDetail" aria-live="polite"></div>
+      <p class="fz-source"><span id="fzSource"></span></p>
+      <div class="modal-actions">
+        <button class="btn-primary" type="button" data-on-click="Fuses.close()">Cerrar</button>
+      </div>
+    </div>
+  </div>

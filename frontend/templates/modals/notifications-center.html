@@ -1,0 +1,23 @@
+  <div id="notificationsCenterModal" class="modal-overlay" data-outside="close" role="dialog" aria-modal="true" aria-labelledby="noticeCenterTitle">
+    <div class="modal-card notice-card">
+      <div class="notice-head">
+        <span class="notice-head-ico" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+        <div>
+          <h3 id="noticeCenterTitle">Avisos</h3>
+        </div>
+      </div>
+      <!-- Only when this device can receive push notifications and does not yet -->
+      <div class="notice-push" id="notifPushHint" hidden>
+        <p>Este dispositivo no recibe los avisos con la app cerrada.</p>
+        <button type="button" class="btn-primary btn-sm" data-on-click="enableNotificationsHere()">Activar aquí</button>
+      </div>
+      <div class="notice-list" id="modalNotifLogsList">
+        <div class="hist-empty">Cargando avisos…</div>
+      </div>
+      <div class="modal-actions notice-actions">
+        <button type="button" class="btn-secondary" data-on-click="clearNotificationLogs()">Vaciar</button>
+        <button type="button" class="btn-secondary" data-on-click="openNotificationSettings()">Ajustes</button>
+        <button type="button" class="btn-primary" data-on-click="closeNotificationsModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>

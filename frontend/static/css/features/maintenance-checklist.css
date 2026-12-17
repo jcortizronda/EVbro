@@ -1,0 +1,137 @@
+/* EVbro — Official maintenance checklist and matrix.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ========================================================
+   CHECKLIST OFICIAL DE MANTENIMIENTO EBRO & MATRIX TABLE
+   ======================================================== */
+
+/* The official Ebro wordmark (from the official app): dark on transparent, turned white on the dark theme */
+.ebro-logo {
+  display: block;
+  height: 20px;
+  width: auto;
+  flex-shrink: 0;
+}
+:root:not([data-theme="light"]) .ebro-logo {
+  filter: invert(1);
+}
+
+/* Dialogs with the Ebro logo: the logo on top, the title under it */
+.ebro-dialog-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+/* Hero banner: next service */
+
+/* 2 columns: R (replace) vs I (inspect) */
+
+@media (max-width: 900px) {
+}
+
+.badge-r {
+  background: #d32f00;                    /* white on it reaches 5:1 (accessibility audit, 27-11-2026) */
+  color: #fff;
+  font-weight: 900;
+  font-size: var(--fs-sm);
+  padding: 2px 7px;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(255, 61, 0, 0.4);
+}
+
+.badge-i {
+  background: #0277bd;   /* white on it 4.8:1 (accessibility audit §3: #0288d1 gave 3.86) */
+  color: #fff;
+  font-weight: 900;
+  font-size: var(--fs-sm);
+  padding: 2px 7px;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(2, 119, 189, 0.4);
+}
+
+.check-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  transition: var(--transition);
+}
+
+.check-item-row:hover {
+  background: var(--bg-glass);
+  border-color: rgba(var(--accent-rgb), 0.25);
+}
+
+.check-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.check-item-name {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.check-item-spec {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* Full official EBRO matrix */
+
+.table-responsive-matrix {
+  overflow-x: auto;
+}
+
+.ebro-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+  text-align: center;
+}
+
+.ebro-matrix-table th,
+.ebro-matrix-table td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-color);
+}
+
+.ebro-matrix-table th {
+  background: var(--surface-secondary);   /* the theme's, not a fixed navy (it was dark under dark ink in the light theme) */
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ebro-matrix-table .col-op-name {   /* a row header (th scope=row) since the accessibility audit M6c */
+  background: none;
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.ebro-matrix-table th.col-active,
+.ebro-matrix-table td.col-active {
+  background: rgba(var(--accent-rgb), 0.08);
+  border-left: 2px solid var(--primary);
+  border-right: 2px solid var(--primary);
+  font-weight: 700;
+}
+
+.matrix-legend-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}

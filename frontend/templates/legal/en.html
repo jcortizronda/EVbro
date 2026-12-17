@@ -1,0 +1,84 @@
+    <a class="legal-back" href="/">← Back to EVbro</a>
+    <h1>Legal notice and privacy</h1>
+    <p class="legal-version">Version of this text: {{ legal_version }}</p>
+    <p class="legal-lead">EVbro is open-source software to follow and control an Ebro car. This installation is run by
+      <strong>{{ operator or "the administrator of this server" }}</strong>{% if host %} at <code>{{ host }}</code>{% endif %}. This text explains, with no small print, what data it keeps, what for, who receives it and what you can ask for.</p>
+    <p class="legal-note"><strong>EVbro is not a product of Ebro or Chery</strong>, and it is not endorsed, authorised or maintained by them. «Ebro» and the names of its models are trademarks of their owners and are only used here to say which cars it works with.</p>
+
+    <h2 id="responsable">Who is responsible for your data</h2>
+    <p>{{ operator or "The person who runs this server" }} decides how the data kept by this installation is used (in legal terms, the <em>data controller</em>).
+      {% if contact %}For any request about your data, write to <a href="mailto:{{ contact }}">{{ contact }}</a>.{% else %}For any request about your data, speak to the administrator of this server.{% endif %}</p>
+
+    <h2 id="datos">What is kept</h2>
+    <ul>
+      <li><strong>Your EVbro account:</strong> username, password (only a digest from which the password cannot be recovered), date of sign-up and of last sign-in, the date you accepted this text and which version, the public key of your fingerprint sign-in if you turn it on, your preferences (language, time zone, theme, order of the panels) and, if you add it, your <strong>e-mail</strong>: it is only used to send you a link when you forget your password and a notice if it is changed.</li>
+      <li><strong>Your Ebro account:</strong> the phone number and password you use in the official app, the session the Ebro cloud opens and the PIN if you choose to save it. The phone number, the password, the PIN and the session are stored <strong>encrypted</strong>. While the server is running, the session is also in its memory, never on disk. With all this the server reads your car and sends it orders on your behalf, also while the app is closed. Giving a third party the password of your Ebro account is your decision: think about who you give it to.</li>
+      <li><strong>Your car:</strong> VIN, number plate, data sheet, the readings the car reports (position, speed, battery, fuel, odometer, doors, windows…) and the history built from them: trips with their route, times and speeds, charges, refuels, maintenance, expenses, places, and the documents and photos you upload (encrypted).</li>
+      <li><strong>Notifications:</strong> if you turn them on, the channels you set up (Telegram, Pushover, webhook, browser or phone notifications), with their keys, the webhook address and the browser subscriptions encrypted (the Telegram chat number, unencrypted), and a history of what was sent.</li>
+      <li><strong>Accident reports:</strong> if you make one, the details of the accident and of both vehicles and drivers (the other driver's too), the sketch, the photos and the signatures, all <strong>encrypted</strong>. The signed PDF is kept with the car's documents. An unfinished report nobody touches for 30 days is deleted.</li>
+      <li><strong>Technical:</strong> the IP address and browser of each session and of each order sent to the car (who sent it), and the server's logs: failed sign-ins with the username and the IP, technical faults (sometimes with the car's VIN) and, in a separate access log, every request it receives with its IP and the address requested (without what follows the «?» and with the VIN cut to its last six characters).</li>
+    </ul>
+    <p><strong>If other people drive your car</strong> or you give another account access to it, EVbro also records their trips (routes, times, speeds). It is your responsibility to tell them beforehand. A linked account is shown, the first time it signs in, whose account it is, what the person who created it sees and that the car's position and trips are recorded.</p>
+
+    <h2 id="finalidad">What for</h2>
+    <p>Only to provide the service: show you the state of the car, build your history, notify you of what you ask for and carry out the orders you send. There is no advertising, no data is sold and there is no analytics or tracking.</p>
+
+    <h2 id="destinatarios">Who else receives something</h2>
+    <ul>
+      <li><strong>The Ebro cloud</strong> (the maker's): your phone number, password and PIN to sign in, the VIN and the orders you send. This is what makes it possible to talk to the car.</li>
+      <li><strong>OpenStreetMap's map servers</strong> (and, if they fail, OpenStreetMap France's): your browser asks them for the map images, so they see your IP address and the area you look at.</li>
+      {% if geocoder_host %}<li>{% if geocoder_host == "nominatim.openstreetmap.org" %}<strong>OpenStreetMap's address search</strong> (Nominatim){% else %}<strong>The address search</strong> the administrator chose (<code>{{ geocoder_host }}</code>){% endif %}: the server sends it the coordinates of the start and end of trips, charges and refuels{% if geocoder_rounding %}, rounded to about {{ geocoder_rounding }},{% else %}, not rounded,{% endif %} to show the address, and what you search for or tap on the map when you create a zone.</li>{% endif %}
+      <li><strong>This server's e-mail provider</strong>: your e-mail and the password reset links, when they have to be sent.</li>
+      <li><strong>The notification services</strong> of your browser or phone (Google, Mozilla or Apple) deliver the notices; their content is encrypted and they cannot read it. <strong>Telegram and Pushover</strong>, if you set them up, receive the text of the notice (name of the car, places, battery) and have their servers outside the European Union.</li>
+      <li><strong>Your own Home Assistant or Traccar</strong>, if you connect them, receive the car's state and position.</li>
+      {% if catalog_host %}<li><strong>The online parts catalogue</strong> (<code>{{ catalog_host }}</code>), which the administrator has linked this server to: the catalogue is downloaded from there and, when you propose a part, it is sent the part (type, brand, references, specification, quantity) and the make, model and years of the cars it fits, without your name, the number plate or the VIN.</li>
+      {% endif %}{% for item in extension_legal.recipients %}<li>{{ item }}</li>
+      {% endfor %}<li>For electricity prices, petrol stations and charging points, public data is downloaded (Red Eléctrica, the Ministry, DGT) <strong>without sending anything of yours</strong>.</li>
+    </ul>
+    <p>If the administrator of this server turns it on, an anonymous report is sent to the EVbro project once a day with figures about the server (version, number of accounts in ranges, features in use) and technical faults (also those of the page in your browser), with no data of yours: no names, no number plates, no positions, no trips.</p>
+
+    <h2 id="acceso">Who sees it</h2>
+    <ul>
+      <li><strong>You</strong>, and the linked accounts you give access to a car, with the level you choose (view, record, control).</li>
+      <li><strong>The other driver of an accident report</strong>, if you show them the QR code: they see that whole report (as on paper), fill in their details, sign it and can download the signed PDF for 7 days; nothing else about the car or your account. The link stops working after 30 minutes unused or when you carry on with the report on your phone.</li>
+      <li><strong>Whoever has a position link</strong>, if you share a car's: they see on a map where it is and when that position was read, until the link ends or you cut it; nothing else about the car or your account. The server deletes the links 30 days after they end.</li>
+      <li><strong>The server's administrator</strong> sees how many cars and accounts you have and whether your Ebro account is connected; they do <strong>not</strong> see the name, number plate or VIN of your cars, their position or your history from the console. They can set a new password for your account (for example, if you forget it) and, with it, sign in to it. Anyone with full access to the server and its master key could, technically, read the database, including the Ebro credentials: only use a server run by someone you trust.</li>
+      {% for item in extension_legal.access %}<li>{{ item }}</li>
+      {% endfor %}
+      <li><strong>The backups</strong>: if the administrator uses EVbro's backup script, each backup keeps, next to the data, the key that decrypts it, unless they keep it somewhere else. Whoever gets hold of a full backup could read everything, including the Ebro credentials.</li>
+      <li><strong>If you propose a part to the catalogue</strong>, the administrator sees it with your username to review it; once approved, every account on this server sees it, without your name, and it stays even if you delete your account.</li>
+    </ul>
+
+    <h2 id="plazos">How long</h2>
+    <p>While you have an account, with the periods the administrator of this server has set (they can change them, and delete earlier, from their console):
+      the car's <strong>raw readings</strong> {% if snapshots_days %}are deleted after {{ snapshots_days }} days{% else %}are not deleted automatically{% endif %};
+      <strong>trips</strong> with their route {% if trips_days %}are deleted after {{ trips_days }} days{% else %}are not deleted automatically{% endif %};
+      and <strong>charges</strong> {% if charges_days %}are deleted after {{ charges_days }} days{% else %}are not deleted automatically{% endif %}.</p>
+    {% if geocoder_host %}<p>The <strong>addresses</strong> the address search returns are kept on the server tied only to the point that was sent to it, without an account or a car, so they are not deleted with your account: {% if geocode_cache_days %}they are deleted {{ geocode_cache_days }} days after they were asked for{% else %}they are not deleted automatically{% endif %}.</p>{% endif %}
+    {% for item in extension_legal.retention %}<p>{{ item }}</p>
+    {% endfor %}
+    <p>The <strong>server's logs</strong> do not expire by date: EVbro's log file keeps at most about {{ log_mb }} MB, and the access log about {{ access_log_mb }} MB more, and each, when it is full, drops its oldest lines, so how long they last depends on how busy the server is. If EVbro runs with Docker, as it is normally installed, Docker also keeps what the program writes to its console, also with a size limit, until the container is created again (for example, when updating). <strong>Backups</strong> are kept for a few weeks.</p>
+
+    <h2 id="derechos">What you can ask for and do yourself</h2>
+    <ul>
+      <li><strong>Download</strong> in Settings → Account → «Your data» a ZIP with your cars, their history, expenses, maintenance and files and, separately, your personal data: the account, the open sessions, your notices, the orders, the linked accounts and their permissions, the phone number of your Ebro account, the links with Home Assistant and Traccar and the raw readings of the last {{ readings_days }} days. A linked account downloads its own there; the car's history belongs to the account that shares it. Whatever is not in that ZIP you can ask for {% if contact %}at <a href="mailto:{{ contact }}">{{ contact }}</a>{% else %}from the administrator{% endif %}.</li>
+      {% for item in extension_legal.rights %}<li>{{ item }}</li>
+      {% endfor %}
+      <li><strong>Correct</strong> any data from the app itself.</li>
+      <li><strong>Disconnect your Ebro account</strong> whenever you want: its password, its PIN and its session are deleted.</li>
+      <li><strong>Delete your account</strong> entirely, with everything in it, in Settings → Account → «Delete the account». What remains, until it expires, is the backups and the server's logs; and, if you answer the optional survey about why you are leaving, that answer with your username, which the administrator reads.</li>
+      <li>If you think your data is being mishandled, you can complain to the Spanish Data Protection Agency (aepd.es).</li>
+    </ul>
+
+    <h2 id="avisos">Things you should know</h2>
+    <ul>
+      <li>EVbro uses the same connection as the official app, <strong>with no agreement with Ebro or Chery</strong>. Ebro allows a single session per account: when you use EVbro, the official app may ask you to sign in again, and the other way round. Ebro could change or stop its service and leave EVbro not working, or restrict or block an account used this way.</li>
+      <li>By default, orders that open the car ask for the PIN every time; you can change this in Settings. You are responsible for the orders you give and for who you give access to.</li>
+      <li>Consumption, kWh, litres and costs are estimates based on what the car reports.</li>
+      <li>This website uses one cookie to know it is you and another to remember your language, and keeps in your browser your preferences and a copy of the latest data so it can open offline (deleted when you sign out). There are no tracking cookies.</li>
+      <li>An accident report keeps the other driver's details: use them only for that accident and to settle it with the insurers.</li>
+    </ul>
+
+    <p class="legal-foot" id="codigo">EVbro is distributed under the Elastic License 2.0. Source code: <a href="{{ source_url }}">{{ source_label }}</a>. Version running here: {{ version or "no number (development)" }}{% if commit %}, build <code>{{ commit }}</code>{% endif %}.
+      {% if source_is_public %}Every published version carries in that repository the tag <code>v</code> followed by its number.{% else %}That link was set by the administrator of this server for their version of EVbro.{% endif %}{% for item in extension_legal.source %} {{ item }}{% endfor %}
+      What EVbro ships that belongs to others, with its licence, is listed in {% if notices_url %}<a href="{{ notices_url }}">THIRD-PARTY-NOTICES.md</a>{% else %}the file THIRD-PARTY-NOTICES.md of that code{% endif %}.</p>

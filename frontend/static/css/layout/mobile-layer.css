@@ -1,0 +1,128 @@
+/* EVbro — Mobile layer (360–430 px).
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ==========================================================================
+   MOBILE LAYER  (2026-10)
+   Checked at 360–430 px in light and dark themes. Everything uses the theme variables.
+   Before this layer the page widened to ~444 px on a 390 px phone: the header overflowed
+   (the rules hid `.brand-title`, which no longer exists: it is now `.brand-copy`), the
+   Viajes/Mantenimiento tables were 1,400–1,600 px wide and the notification panel overflowed.
+   ========================================================================== */
+:root { --tap: 44px; }                       /* recommended minimum touch size */
+
+html { -webkit-text-size-adjust: 100%; }
+img, svg, video, canvas { max-width: 100%; }
+
+/* New components (valid at any width) */
+.setting-hint { color: var(--text-secondary); font-size: var(--fs-base); line-height: 1.45; margin: 0.25rem 0 1rem; }
+
+.kv-list { display: grid; gap: 0.5rem; margin: 0 0 1rem; }
+.kv-list > div {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 0.6rem 0.8rem; background: var(--surface-secondary);
+  border: 1px solid var(--border-color); border-radius: 12px;
+}
+.kv-list dt { color: var(--text-muted); font-size: var(--fs-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; flex-shrink: 0; }
+.kv-list dd { margin: 0; color: var(--text-primary); font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+
+/* Figures with their unit: never split across two lines */
+.native-dual-range .range-metric-row { flex-wrap: nowrap; white-space: nowrap; }
+
+@media (max-width: 600px) {
+  /* ───────── Header: logo + car picker (flexible) + 3 buttons of 44 px ───────── */
+  .navbar-main { padding: 0 0.75rem; height: 56px; gap: 0.5rem; }
+  .brand-copy { display: none; }
+  .navbar-left { flex: 1 1 auto; min-width: 0; gap: 0.5rem; }
+  .vehicle-selector-wrapper { flex: 1 1 auto; min-width: 0; }
+  .vehicle-select { width: 100%; min-width: 0; max-width: none; text-overflow: ellipsis; }
+  .nav-actions { gap: 0.3rem; flex-shrink: 0; }
+  .nav-icon-btn, .btn-refresh, .btn-account {
+    min-width: var(--tap); width: var(--tap); height: var(--tap);
+    padding: 0; justify-content: center; align-items: center;
+  }
+
+  /* ───────── Forms ───────── */
+  /* 16 px: below that, iOS auto-zooms when the field gets focus */
+  input, select, textarea, .form-control, .filter-input, .filter-select { font-size: var(--fs-lg); }
+  .form-grid > * { min-width: 0; }
+  .modal-card { padding: 1.25rem; }
+
+  /* ───────── Sub-tab bars: a single row that scrolls ───────── */
+  .sub-nav-bar {
+    display: flex; flex-wrap: nowrap; gap: 0.4rem; padding: 0.35rem;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .sub-nav-bar::-webkit-scrollbar { display: none; }
+  .sub-nav-bar .sub-nav-btn {
+    flex: 0 0 auto; width: auto; min-height: var(--tap); white-space: nowrap;
+    scroll-snap-align: center; padding: 0 0.9rem;
+  }
+
+  /* ───────── Home tab ───────── */
+  .native-dual-range .range-big-num { font-size: var(--fs-4xl); }
+  .native-action-grid .action-row-top,
+  .native-action-grid .action-row-bottom { grid-auto-rows: 1fr; }
+  .native-card-btn { min-height: 92px; padding: 12px; }
+  .native-card-btn .card-title { font-size: var(--fs-lg); line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+  .native-card-btn .card-subtitle { font-size: var(--fs-sm); line-height: 1.25; }
+
+  /* ───────── Viajes filters: 2-column grid, label above the field ───────── */
+  .filters-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: end; padding: 0.9rem; }
+  .filters-bar .filter-group { display: flex; flex-direction: column; align-items: stretch; gap: 0.3rem; min-width: 0; }
+  .filters-bar .filter-group:nth-child(1),
+  .filters-bar .filter-group:nth-child(2),
+  .filters-bar .filter-group:nth-child(5) { grid-column: 1 / -1; }
+  .filters-bar .filter-select, .filters-bar .filter-input { width: 100%; min-height: var(--tap); }
+  .filters-bar > .btn-primary { grid-column: 1 / -1; min-height: 46px; }
+
+  /* The maintenance matrix IS a grid: it scrolls horizontally inside its card */
+  .table-responsive-matrix { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* ───────── Bottom dock: do not cover the end of the content ───────── */
+  .tab-content { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Very narrow phones (≤ 360 px) */
+@media (max-width: 360px) {
+  .navbar-main { padding: 0 0.5rem; }
+  .native-card-btn .card-title { font-size: var(--fs-base); }
+  .native-dual-range .range-big-num { font-size: var(--fs-3xl); }
+}
+
+/* Home tab map: the card was 400 px tall and the map 180, leaving an empty gap below.
+   Now the card fits the map and the location text goes below it, not above. */
+.map-card:has(> .live-map-wrap) { height: auto; }
+.map-card > .live-map-wrap + .map-overlay-info { position: static; margin: 10px 12px 12px; }
+
+/* A cell that only holds a button needs no «ACCIÓN» label above it in the card (widgets audit M11; the rules below match the
+   Spanish header, which the English and Portuguese pages do not have) */
+table.data-table td:has(> button:only-child)::before { display: none; }
+
+/* Action buttons inside table cards: 44 px touch size (overrides the inline padding) */
+@media (min-width: 0px) {
+  table.data-table td[data-label="Acciones"],
+  table.data-table td[data-label="Acción"],
+  table.data-table td[data-label="Factura / Documento"] { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  table.data-table td[data-label="Acciones"]::before,
+  table.data-table td[data-label="Acción"]::before,
+  table.data-table td[data-label="Factura / Documento"]::before { flex: 0 0 100%; }
+  table.data-table td button {
+    min-width: var(--tap); min-height: var(--tap) !important;
+    padding: 0 0.85rem !important; justify-content: center; align-items: center;
+  }
+}
+
+/* Card headers with a button beside them (e.g. «Activar en este navegador»): on a phone the button drops to its own line */
+@media (max-width: 600px) {
+  .card-title { flex-wrap: wrap; row-gap: 0.5rem; }
+  .card-title > .btn-sm, .card-title > button { white-space: normal; text-align: left; max-width: 100%; }
+}
+
+/* «Más» menu: icon and title always at the same height, whatever the subtitle length */
+#tabMore .native-card-btn { justify-content: flex-start; }
+
+/* «title ........ switch» rows in Ajustes: if they do not fit, the switch drops to another line */
+@media (max-width: 600px) {
+  #settingsSubTabNotifs [style*="justify-content: space-between"] { flex-wrap: wrap; gap: 0.5rem; }
+}

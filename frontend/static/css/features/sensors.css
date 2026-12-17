@@ -1,0 +1,35 @@
+/* EVbro — «Todos los datos» (features/sensors.js): one layout for every reading.
+   Name, the car's field and its explanation on the left; the value on the right, coloured only by what it means:
+   plain for a figure or a closed/off state, accent for something working, amber for something open, red for a warning from
+   the car, muted for «Sin datos» (no data is never shown as closed). */
+.sensor-group { margin-bottom: 1.25rem; }
+.sensor-group-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0.4rem 0.5rem 0.6rem;
+  font-size: var(--fs-md); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--primary); }
+.sensor-group-count { font-size: var(--fs-sm); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+.sensor-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.sensor-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--surface-secondary, rgba(255, 255, 255, 0.02)); }
+.sensor-main { min-width: 0; }
+.sensor-name { font-size: var(--fs-base); font-weight: 600; color: var(--text-primary); }
+.sensor-key { margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-sm); color: var(--primary); overflow-wrap: anywhere; }
+.sensor-details { margin-top: 3px; font-size: var(--fs-sm); line-height: 1.35; color: var(--text-muted); }
+.sensor-value { justify-self: end; max-width: 46vw; padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid transparent;
+  font-size: var(--fs-base); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.sensor-value[data-tone="on"] { color: var(--accent-bright, var(--primary)); border-color: currentColor; }
+.sensor-value[data-tone="warn"] { color: var(--accent-amber); border-color: currentColor; }
+.sensor-value[data-tone="alert"] { color: var(--accent-red); border-color: currentColor; }
+.sensor-value[data-tone="unknown"] { font-weight: 500; color: var(--text-muted); }
+
+/* Keys this car never sends, folded at the end of the list (docs/frontend.md, «Todos los datos») */
+.sensor-unreported { margin-top: 0.9rem; padding: 0.55rem 0.85rem; border: 1px dashed var(--border-color); border-radius: var(--radius-sm); color: var(--text-muted); font-size: var(--fs-md); }
+.sensor-unreported summary { cursor: pointer; font-weight: 600; color: var(--text-secondary); }
+.sensor-unreported p { margin: 0.5rem 0 0.35rem; }
+.sensor-unreported ul { margin: 0; padding-left: 1.1rem; }
+.sensor-unreported li { padding: 0.15rem 0; }
+.sensor-unreported .sensor-key { margin-left: 0.35rem; }
+
+/* Field names and raw values only with «Ver datos técnicos» (widgets audit M11); the explanation of each row always stays */
+#tabSensors:not(.show-technical) .sensor-key, #tabSensors:not(.show-technical) .sensor-details.is-technical { display: none; }
+.sensors-tech-toggle { min-height: 44px; }
+/* room for the magnifier; 16 px like every field, or the iPhone zooms in (accessibility audit B1: it was 14 px) */
+#sensorSearchInput { padding-left: 2.2rem; }

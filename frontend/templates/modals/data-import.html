@@ -1,0 +1,48 @@
+  <div id="dataImportModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card">
+      <!-- One window for charges and refuels (features/data-import.js fills its texts for each); there were two identical copies -->
+      <h3 id="impTitle"></h3>
+      <ol class="ci-steps" aria-label="Pasos">
+        <li id="impTab1" class="is-on">1. Fichero</li><li id="impTab2">2. Revisar</li><li id="impTab3">3. Listo</li>
+      </ol>
+
+      <div id="impStep1">
+        <p class="mc-lead" id="impLead"></p>
+        <div class="ci-drop">
+          <span id="impMax"></span>
+          <input type="file" id="impFile" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-on-change="DataImport.fileChosen(this)" hidden />
+          <button type="button" class="btn-primary" data-on-click="DataImport.pickFile()">Elegir fichero</button>
+        </div>
+        <a class="ci-template" id="impTemplate" href="#" download>Descargar una plantilla de ejemplo (.xlsx)</a>
+        <div class="ci-help">
+          <p class="ci-strong" id="impHelp"></p>
+        </div>
+        <div class="auth-error" id="impError1" role="alert" hidden></div>
+        <div class="modal-actions"><button type="button" class="btn-secondary" data-on-click="DataImport.close()">Cancelar</button></div>
+      </div>
+
+      <div id="impStep2" hidden>
+        <p class="mc-lead" id="impFileName"></p>
+        <div class="ci-map" id="impMap"></div>
+        <div class="ci-counts" id="impCounts"></div>
+        <div class="ci-rows" id="impRows"></div>
+        <p class="vp-hint" id="impNote"></p>
+        <div class="auth-error" id="impError2" role="alert" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-on-click="DataImport.back()">Atrás</button>
+          <button type="button" class="btn-primary" id="impImport" data-on-click="DataImport.run()">Importar</button>
+        </div>
+      </div>
+
+      <div id="impStep3" hidden>
+        <div class="ci-done"><div class="ci-done-count" id="impDoneCount">0</div><p class="ci-strong" id="impDoneLabel"></p><p id="impDoneText"></p></div>
+        <div class="ci-help">
+          <p>¿Algo ha salido mal? Pulsa «Deshacer».</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary u-color-var-accent-red_margin-right-auto" data-on-click="DataImport.undo()">Deshacer</button>
+          <button type="button" class="btn-primary" data-on-click="DataImport.close()">Hecho</button>
+        </div>
+      </div>
+    </div>
+  </div>

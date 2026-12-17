@@ -1,0 +1,640 @@
+/* EVbro — Native-style mobile interface: headers, dock and panels.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ========================================================
+   EVBRO NATIVE MOBILE APPLICATION UI STYLES
+   Exact layout, colors, hero headers and bottom dock matching app images
+   ======================================================== */
+.native-app-container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto 5rem auto;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1200px) {
+  .native-app-container {
+    max-width: 900px;
+  }
+}
+
+/* Inicio, Carga and Confort cards (widgets audit M1): every colour is a theme token, so both themes and the six accents work
+   without per-theme blocks; one card radius (--radius-md), like `.glass`. */
+.native-dual-range, .native-card-btn, .native-energy-panel, .native-accordion-card, .native-climate-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+}
+
+/* Dual range card (battery and petrol) */
+.native-dual-range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.native-dual-range .range-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Under the two ranges, one line: total range, odometer and, while the car moves, its speed (they were the three boxes of the
+   «Cifras» widget; widgets audit, section 4). It wraps when the three do not fit. */
+.native-dual-range .range-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  font-size: var(--fs-md);
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+.native-dual-range .range-foot-item { white-space: nowrap; }
+.native-dual-range .range-foot-item[hidden] { display: none; }
+.native-dual-range .range-foot-item strong { color: var(--text-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.native-dual-range .range-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.native-dual-range .range-lbl {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.native-dual-range .range-pct-badge {
+  font-size: var(--fs-xs);
+  font-weight: 750;
+  background: var(--fill-soft);
+  color: var(--text-primary);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.native-dual-range .range-metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 4px 0 10px 0;
+}
+
+.native-dual-range .range-big-num {
+  font-size: var(--fs-4xl);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+}
+
+.native-dual-range .range-unit-km {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.native-dual-range .range-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.native-dual-range .range-icon {
+  font-size: var(--fs-base);
+  display: flex;
+  align-items: center;
+  color: var(--battery);
+}
+
+.native-dual-range .range-track {
+  flex: 1;
+  height: 6px;
+  background: var(--fill-track);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.native-dual-range .range-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* battery and petrol have their own tokens (widgets audit M10): the same colours as the charts and the charge bar */
+.native-dual-range .range-fill.cyan { background: var(--battery); }
+.native-dual-range .range-fill.amber { background: var(--fuel); }
+.native-dual-range .range-icon.is-fuel { color: var(--fuel); }
+
+/* Asymmetric Action Grid */
+.native-action-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.native-action-grid .action-row-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.native-action-grid .action-row-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.native-action-grid .action-row-single {
+  grid-template-columns: 1fr;
+}
+
+.native-card-btn {
+  padding: 14px 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  user-select: none;
+}
+
+.native-card-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--accent-rgb), 0.4);
+  background: var(--surface-card-hover);
+}
+
+.native-card-btn:active {
+  transform: scale(0.97);
+}
+
+.native-card-btn .card-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--fill-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: background 0.2s;
+}
+
+.native-card-btn:hover .card-icon-wrap {
+  background: rgba(var(--accent-rgb), 0.2);
+  color: var(--accent);
+}
+
+.native-card-btn .card-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.native-card-btn .card-title {
+  font-size: var(--fs-base);
+  font-weight: 750;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.native-card-btn .card-subtitle {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  line-height: 1.2;
+  margin-top: 3px;
+}
+
+/* Screen 2: Energía (charging hero & battery display) */
+.native-energy-panel {
+  padding: 18px 18px 14px 18px;
+  margin-bottom: 12px;
+}
+
+.native-energy-panel .energy-charge-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 4px 0;
+}
+
+.native-energy-panel .energy-big-pct {
+  font-size: var(--fs-5xl);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.native-energy-panel .energy-pct-sign {
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.native-energy-panel .energy-bar-sublabels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.native-energy-panel .energy-progress-track {
+  height: 9px;
+  background: var(--fill-track);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.native-energy-panel .energy-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--battery) 0%, var(--charge) 100%);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* Row of figure tiles of Carga; the tile itself is the common one (components/figure-tiles.css). Inicio had one too («Cifras»): its
+   figures are now a line of the range card (.range-foot) */
+.native-kpi-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Expandable action cards (battery telemetry / charge limit) */
+.native-accordion-card {
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.native-accordion-card .acc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: background 0.18s;
+  user-select: none;
+}
+
+.native-accordion-card .acc-header:hover {
+  background: var(--surface-card-hover);
+}
+
+.native-accordion-card .acc-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.native-accordion-card .acc-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xl);
+}
+
+.native-accordion-card .acc-title {
+  font-size: var(--fs-base);
+  font-weight: 750;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.native-accordion-card .acc-sub {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.native-accordion-card .acc-chevron {
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+  transition: transform 0.22s ease;
+}
+
+.native-accordion-card.open .acc-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.native-accordion-card .acc-content {
+  display: none;
+  padding: 16px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-secondary);
+  animation: fadeInSubTab 0.2s ease-out;
+}
+
+.native-accordion-card.open .acc-content {
+  display: block;
+}
+
+/* Screen 3: Clima (Climate Bubble Dial & Sliders) */
+.native-climate-panel {
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.native-climate-panel .climate-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.native-climate-panel .climate-headline small {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  display: block;
+}
+
+.native-climate-panel .climate-headline h3 {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 2px 0 0;
+}
+
+.native-climate-panel .climate-power-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-secondary);
+  border: 1.5px solid var(--field-border);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* «on» is green in every accent: the same meaning as a running climate elsewhere (comfort.css) */
+.native-climate-panel .climate-power-btn.active {
+  background: color-mix(in srgb, var(--accent-green) 18%, transparent);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+.native-climate-panel .climate-bubble-container {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 20px 0;
+}
+
+.native-climate-panel .climate-bubble {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--surface-card-hover), var(--surface-secondary));
+  border: 2px solid var(--accent);
+  box-shadow: 0 4px 24px rgba(var(--accent-rgb), 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.native-climate-panel .climate-dial-temp {
+  font-size: var(--fs-4xl);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+}
+
+/* the cabin temperature under the dial (only on cars that send it) */
+.native-climate-panel .climate-inside {
+  margin: -10px 0 14px 0;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.native-climate-panel .climate-inside[hidden] { display: none; }
+.native-climate-panel .climate-inside b { color: var(--text-primary); font-weight: 700; }
+
+.native-climate-panel .climate-slider-wrap {
+  max-width: 380px;
+  margin: 0 auto 16px auto;
+}
+
+/* no `outline: none`: the slider shows the focus ring like everything else (accessibility audit A4) */
+.native-climate-panel .native-range-slider {
+  width: 100%;
+  margin: 0;              /* the tick row below counts on the track starting at the box's edge (Chrome's default is 2px) */
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.25);
+}
+
+.native-climate-panel .native-range-slider:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 10px; }
+
+.native-climate-panel .native-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  border: 2.5px solid var(--surface);
+}
+
+/* Each degree sits under the thumb's centre for that value: the 26px thumb's centre runs from 13px to (100% - 13px) over
+   16…30 °C. Spread evenly with space-between, 16-20-24-28-30 (gaps 4, 4, 4, 2) put «24°» where 23 is (the owner, 06-12-2026). */
+.native-climate-panel .climate-tick-row {
+  position: relative;
+  height: 1.5em;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+.native-climate-panel .climate-tick-row span {
+  position: absolute;
+  top: 0;
+  left: calc(13px + (100% - 26px) * var(--at));
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.native-climate-panel .climate-tick-row span:nth-child(1) { --at: 0; }                /* 16 */
+.native-climate-panel .climate-tick-row span:nth-child(2) { --at: 0.285714; }         /* 20 = 4/14 */
+.native-climate-panel .climate-tick-row span:nth-child(3) { --at: 0.571429; }         /* 24 = 8/14 */
+.native-climate-panel .climate-tick-row span:nth-child(4) { --at: 0.857143; }         /* 28 = 12/14 */
+.native-climate-panel .climate-tick-row span:nth-child(5) { --at: 1; }                /* 30 */
+
+/* Floating Native Bottom Navigation Dock */
+.native-bottom-dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--bg-bottom-nav);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-dock);
+}
+
+.native-bottom-dock .dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 16px;
+  position: relative;
+  transition: color 0.18s ease;
+  user-select: none;
+}
+
+.native-bottom-dock .dock-item svg {
+  transition: transform 0.18s;
+}
+
+.native-bottom-dock .dock-item:hover svg {
+  transform: translateY(-2px);
+}
+
+.native-bottom-dock .dock-item.active {
+  color: var(--accent);
+  font-weight: 750;
+}
+
+.native-bottom-dock .dock-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 2.5px;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+/* The bar holds 3 to 6 buttons (features/dock.js): they share the width, and a long name is cut rather than overflowing */
+.native-bottom-dock { padding-left: 4px; padding-right: 4px; }
+.native-bottom-dock .dock-item { flex: 1 1 0; min-width: 0; padding: 4px 1px; }
+.native-bottom-dock .dock-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* six items get ~59 px each at 360 px; nothing under 11 px (widgets audit M12), so the six-item bar tightens the letters instead */
+.native-bottom-dock[data-count="6"] .dock-item { letter-spacing: -0.03em; }
+
+/* Hide the old bottom nav when dock is active */
+
+/* Fuel type of the chosen car (body[data-fuel], core/vehicles.js): no Energía nor battery for petrol/diesel, no Repostajes nor tank for an EV */
+body[data-fuel="gasoline"] #mobTabCharges, body[data-fuel="diesel"] #mobTabCharges,
+body[data-fuel="gasoline"] .side-item[data-tab="charges"], body[data-fuel="diesel"] .side-item[data-tab="charges"],
+body[data-fuel="gasoline"] .range-col.is-battery, body[data-fuel="diesel"] .range-col.is-battery,
+body[data-fuel="gasoline"] #chargeStatusBanner, body[data-fuel="diesel"] #chargeStatusBanner { display: none !important; }
+body[data-fuel="ev"] .range-col.is-fuel, body[data-fuel="ev"] .side-item[data-tab="refuels"],
+body[data-fuel="ev"] #tabMore [data-on-click="switchTab('refuels')"], body[data-fuel="ev"] #mobTabRefuels { display: none !important; }
+/* …and with a single range on the card, the total would only repeat it */
+body[data-fuel="gasoline"] .range-foot-item.is-total, body[data-fuel="diesel"] .range-foot-item.is-total,
+body[data-fuel="ev"] .range-foot-item.is-total { display: none; }
+/* Anything about petrol on any page (a widget, a card, a figure, a filter chip, a line of text) carries `data-petrol` and goes
+   away on an electric car; its electric wording, when it needs one, carries `data-ev-only` and only shows there. The dock editor
+   no longer offers Repostajes either, and the car sheet loses the tank while its engine is set to electric (CSS only: the
+   sheet's script is not involved). */
+body[data-fuel="ev"] [data-petrol], body:not([data-fuel="ev"]) [data-ev-only],
+body[data-fuel="ev"] .dock-edit-row[data-dock="refuels"],
+#tabVehicle:has(#vpFuelType option[value="ev"]:checked) .vp-field:has(#vpTank) { display: none !important; }
+/* Costes without its Repostajes card: Gastos stops taking a whole row, so the four cards fill two rows without a hole */
+body[data-fuel="ev"] #tabCosts .costs-card-wide { grid-column: auto; }
+
+/* Car without an Ebro account (body[data-manual="1"]): nothing that needs live data; the map only with a GPS fix (body[data-gps]) */
+.manual-note { display: none; margin-bottom: 12px; font-size: var(--fs-base); line-height: 1.45; color: var(--text-secondary); }
+body[data-manual="1"] .manual-note { display: block; }
+/* Scoped to the home tab on purpose: the «Más» menu is also a .native-action-grid and must stay */
+body[data-manual="1"] #carFigure, body[data-manual="1"] #tabOverview .native-dual-range, body[data-manual="1"] #tabOverview .native-action-grid,
+body[data-manual="1"] #chargeActiveBar, body[data-manual="1"] #tabOverview .details-card:not(.manual-note),
+body[data-manual="1"] #tabOverview .home-widget[data-widget="sensors"],
+body[data-manual="1"] #mobTabCharges, body[data-manual="1"] #mobTabClimate,
+body[data-manual="1"] .side-item[data-tab="charges"], body[data-manual="1"] .side-item[data-tab="climate"],
+body[data-manual="1"] .side-item[data-on-click="switchTab('sensors')"],
+body[data-manual="1"] #tabMore [data-on-click="switchTab('sensors')"], body[data-manual="1"] #mobTabSensors { display: none !important; }
+/* Más: a list of rows (icon, title, one line of description, chevron), not a grid of cards: twelve 158 px cards made a
+   1,100 px menu (widgets audit A5a). The rows of the markup do not count (display: contents), so hiding a section just
+   lets the next ones move up. */
+/* rows of one height: a card whose description takes two lines no longer stands out (the dock e2e checks it) */
+#tabMore .native-action-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 8px; }
+#tabMore .native-action-grid > div { display: contents; }
+#tabMore .native-card-btn { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; padding: 10px 12px; min-height: 60px; border-radius: 16px; }
+#tabMore .native-card-btn:hover { transform: none; }
+#tabMore .native-card-btn .card-icon-wrap { flex: 0 0 auto; width: 36px; height: 36px; }
+#tabMore .native-card-btn .card-text-block { flex: 1 1 auto; min-width: 0; }
+#tabMore .native-card-btn .card-title { font-size: var(--fs-base); }
+#tabMore .native-card-btn .card-subtitle { font-size: var(--fs-sm); line-height: 1.3; margin-top: 2px; }   /* the whole description, on as many lines as it needs */
+#tabMore .native-card-btn::after { content: ""; flex: 0 0 auto; width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid var(--text-muted);
+  border-top: 2px solid var(--text-muted); transform: rotate(45deg); }
+/* Sections already in the bottom bar are not repeated in Más (features/dock.js marks them `in-dock`); Carga and Confort,
+   in the bar by default, appear here when taken out of it. Only where the bar exists (on a computer Más is not shown). */
+@media not all and (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  #tabMore .native-card-btn.in-dock { display: none !important; }
+}
+body[data-manual="1"]:not([data-gps="1"]) #liveMapCard { display: none !important; }
+
+/* A manager without any car yet (core/vehicles.js, showNoCarYet) */
+.no-car-card { margin-bottom: 12px; font-size: var(--fs-base); line-height: 1.5; color: var(--text-secondary); }
+.no-car-card[hidden] { display: none; }
+.no-car-card strong { display: block; color: var(--text-primary); font-size: var(--fs-lg); margin-bottom: 4px; }
+.no-car-card .vp-actions { margin-top: 12px; }
+.no-car-card .no-car-member { display: none; }
+body:not(.is-root) .no-car-card .no-car-member { display: block; }
+/* Without any car (body[data-no-car], QA audit A1) the pages that need one (data-needs-car) keep their title and the card above;
+   Inicio keeps its card; Coches keeps «Tus coches» (where one is added) without the sheet of a car that does not exist; nothing
+   is left that waits for ever or fails when pressed («Actualizar», the car book, the geofence entries of no car). */
+body[data-no-car] .tab-content[data-needs-car] .native-app-container > :not(.native-section-header):not(.no-car-card),
+body[data-no-car] #homeWidgets, body[data-no-car] #homeCustomize, body[data-no-car] #vehicleVin,
+body[data-no-car] #heroPlateBadge, body[data-no-car] #chargeHeroStateBadge, body[data-no-car] #climateStatusBadge, body[data-no-car] #btnPollNow, body[data-no-car] [data-on-click="CarBook.open()"],
+body[data-no-car] #tabVehicle .vp-seg, body[data-no-car] #vpPaneData, body[data-no-car] #vpPaneParts,
+body[data-no-car] #gfEventsCard, body[data-no-car="failed"] #ownCarsCard { display: none !important; }
+/* A read that failed (core/vehicles.js, readFailedHtml): the plain message and its «Reintentar» */
+.read-failed-retry { margin-left: 4px; vertical-align: middle; }
+.read-failed-banner .read-failed-retry { margin-left: 0; }
+.no-car-card .read-failed-retry { display: block; margin: 10px 0 0; }

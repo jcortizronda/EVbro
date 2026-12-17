@@ -1,0 +1,18 @@
+  <div id="manualVehicleModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card">
+      <h3>Añadir coche sin cuenta conectada</h3>
+      <div class="form-grid">
+        <div class="form-group full"><label for="manName">Nombre</label><input type="text" id="manName" class="form-control" maxlength="100" placeholder="Ej. Mi Ebro" /></div>
+        <div class="form-group full"><label for="manBrand">Marca</label><select id="manBrand" class="form-control" data-on-change="manOnBrandChange()"></select>
+          <input type="text" id="manBrandOther" class="form-control man-field-extra" maxlength="50" placeholder="Escribe la marca" aria-label="Otra marca" hidden /></div>
+        <div class="form-group full"><label for="manFuel">Motor</label><select id="manFuel" class="form-control"><option value="phev">Híbrido enchufable (PHEV)</option><option value="ev">Eléctrico (EV)</option><option value="gasoline">Gasolina</option><option value="diesel">Diésel</option></select></div>
+        <div class="form-group full"><label for="manModel">Modelo</label><select id="manModel" class="form-control" data-on-change="manOnModelChange()"><option>S700 PHEV</option><option>S800 PHEV</option><option selected>S900 PHEV</option></select>
+          <input type="text" id="manModelText" class="form-control man-field-extra" maxlength="100" placeholder="Ej. Corolla" aria-label="Modelo" hidden /></div>
+        <p class="vp-hint full u-grid-column-1-1">Sin datos en directo ni órdenes. Lo demás funciona igual.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="closeManualVehicleModal()">Cancelar</button>
+        <button type="button" class="btn-primary" data-on-click="saveManualVehicle()">Añadir</button>
+      </div>
+    </div>
+  </div>

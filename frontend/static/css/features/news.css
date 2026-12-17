@@ -1,0 +1,13 @@
+/* EVbro — «Novedades» (features/news.js): the list in Ajustes → Sistema and the notice on Inicio. */
+.news-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.news-item { padding: 10px 0; border-top: 1px solid var(--border-color); }
+.news-item:first-child { border-top: 0; padding-top: 2px; }
+.news-item small { color: var(--text-muted); font-size: var(--fs-sm); }
+.news-item p { margin: 2px 0 0; color: var(--text-secondary); font-size: var(--fs-md); line-height: 1.45; }
+.news-item strong { color: var(--text-primary); }
+.news-empty { color: var(--text-muted); font-size: var(--fs-md); }
+.news-banner { border-color: var(--accent-bright); }
+/* a line of text and its two buttons on one row, also at 360 px (the common banner gives the text 220 px and wraps) */
+.news-banner, .year-banner { flex-wrap: nowrap; }
+.news-banner > span, .year-banner > span { flex: 1 1 0; }
+.news-banner .news-banner-close { width: 40px; height: 40px; }

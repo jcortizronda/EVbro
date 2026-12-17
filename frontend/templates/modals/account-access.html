@@ -1,0 +1,12 @@
+  <div id="accountAccessModal" class="modal-overlay" data-outside="close">
+    <div class="modal-card">
+      <h3>Qué tiene acceso a tu cuenta</h3>
+      <p class="aa-intro" id="accountAccessIntro">Esto puede ver tu cuenta o recibir sus avisos aunque cambies la contraseña. Quita lo que no reconozcas.</p>
+      <!-- «Sesiones abiertas»: the account's other open sessions (features/account-access.js, loadSessions; api/routes_sessions.py) -->
+      <section class="aa-group" id="accountAccessSessions" data-slot="sessions" hidden></section>
+      <div id="accountAccessList" class="aa-list" aria-live="polite"><p class="aa-empty">Comprobando…</p></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" data-on-click="AccountAccess.close()">Cerrar</button>
+      </div>
+    </div>
+  </div>

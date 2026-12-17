@@ -1,0 +1,261 @@
+/* EVbro — Energy and fuel cards (home tab).
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ========================================================
+   HABRO PHEV DUAL ENERGY & FUEL CARDS (habroremote.com style)
+   ======================================================== */
+
+/* Electric Card: Deep Automotive Sapphire */
+
+/* Fuel Card: Warm Bronze / Slate Graphite */
+
+/* Combined PHEV summary & odometer (hero strip) */
+
+/* Backward compatibility for .ranges-row and .range-box */
+
+/* Charging active bar inside main card */
+/* the same card as the other home widgets (.glass): it used to be tinted blue and stood out (25-11-2026); the accent stays on the
+   icon and the power */
+.charge-active-bar {
+  margin-top: 1rem;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-base);
+  transition: var(--transition);
+}
+
+.charge-active-bar .kw {
+  font-weight: 750;
+  color: var(--accent);
+}
+
+[data-theme="dark"] .charge-active-bar .kw {
+  color: var(--accent);
+}
+
+/* Center Column: Quick Controls & Map */
+
+.card-title {
+  font-size: var(--fs-xl);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text-primary);
+}
+
+.card-title svg {
+  color: var(--accent);
+}
+
+/* How old a reading is, beside a figure the cloud keeps repeating while the car sleeps (core/telemetry.js, oldReadingText) */
+.reading-age { font-size: var(--fs-sm); font-weight: 500; font-style: normal; letter-spacing: 0; color: var(--text-secondary); }
+.reading-age[hidden] { display: none; }
+.card-title-age { margin-left: auto; white-space: nowrap; }
+
+@media (max-width: 600px) {
+}
+
+/* Climate quick thermal dial */
+
+/* Live Map Card - Apple Maps Aesthetic */
+.map-card {
+  padding: 0;
+  overflow: hidden;
+  height: 400px;
+  position: relative;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-color);
+}
+
+#liveMap {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.map-overlay-info {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: #0b0c0e;
+}
+
+[data-theme="dark"] .map-overlay-info {
+  background: rgba(22, 22, 24, 0.88);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f5f5f7;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+
+/* Right Column: Car Details & TPMS */
+
+.details-card {
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+}
+
+/* Doors & Locks Status Visual - HABRO Smart Grid */
+
+.body-item {
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  padding: 0.65rem 0.85rem;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-md);
+  font-weight: 650;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.body-item .status-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.body-item.active {
+  border-color: rgba(45, 106, 79, 0.35);
+  background: rgba(45, 106, 79, 0.08);
+}
+
+[data-theme="dark"] .body-item.active {
+  border-color: rgba(48, 209, 88, 0.35);
+  background: rgba(48, 209, 88, 0.1);
+}
+
+.body-item.active .status-indicator {
+  background: var(--success);
+  box-shadow: 0 0 8px rgba(48, 209, 88, 0.6);
+}
+
+.body-item.warning {
+  border-color: rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.body-item.warning .status-indicator {
+  background: var(--danger);
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.6);
+}
+
+/* TPMS Tyre Diagram - HABRO Metrics */
+.tpms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+.tyre-box {
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  padding: 12px 10px;
+  border-radius: 18px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.tyre-box:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.tyre-box .pressure {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.tyre-box .temp {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  font-weight: 650;
+  margin: 2px 0 4px 0;
+}
+
+.tyre-box .label {
+  font-size: var(--fs-xs);
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+/* Data Tables (Drives & Charges) */
+.table-card {
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-card::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--fs-md);
+  table-layout: auto;
+}
+
+.data-table th {
+  padding: 0.65rem 0.45rem;
+  border-bottom: 2px solid var(--border-color);
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.6rem 0.45rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.data-table tr:hover td {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  cursor: pointer;
+}

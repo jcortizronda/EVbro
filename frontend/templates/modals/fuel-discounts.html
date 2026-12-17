@@ -1,0 +1,27 @@
+  <div id="fuelDiscountsModal" class="modal-overlay" data-outside="keep" role="dialog" aria-modal="true" aria-labelledby="fuelDiscountsTitle">
+    <!-- «Mis descuentos» (features/fuel-discounts.js, services/fuel_discounts.py): the space's brand discounts; members only read them -->
+    <div class="modal-card">
+      <h3 id="fuelDiscountsTitle">Mis descuentos</h3>
+      <p class="fd-intro">Pon el descuento de tus tarjetas o apps de cada marca. Las gasolineras de esa marca salen con tu precio, y los repostajes que EVbro detecta también.</p>
+      <ul class="fd-list" id="fdList"></ul>
+      <p class="fd-empty" id="fdEmpty" hidden>Aún no tienes descuentos.</p>
+      <form class="fd-form needs-root" id="fdForm" autocomplete="off">
+        <label class="auth-field"><span>Marca</span><input type="text" id="fdBrand" maxlength="60" list="fdBrands" placeholder="Repsol, Cepsa, BP…" required></label>
+        <datalist id="fdBrands"></datalist>
+        <div class="charge-seg" role="radiogroup" aria-label="Tipo de descuento">
+          <label><input type="radio" name="fdKind" value="cents" checked><span>Céntimos por litro</span></label>
+          <label><input type="radio" name="fdKind" value="pct"><span>Porcentaje</span></label>
+        </div>
+        <div class="field-pair">
+          <label class="auth-field"><span>Descuento</span><input type="text" id="fdAmount" inputmode="decimal" maxlength="6" placeholder="5" required></label>
+          <label class="auth-field"><span>Nombre (opcional)</span><input type="text" id="fdLabel" maxlength="60" placeholder="Tarjeta, app…"></label>
+        </div>
+        <p class="fd-note">Si varias marcas o descuentos sirven en una gasolinera, se usa el que más ahorra.</p>
+        <button type="button" class="btn-primary" data-on-click="FuelDiscounts.add()">Añadir descuento</button>
+      </form>
+      <p class="fd-error" id="fdError" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="FuelDiscounts.close()">Cerrar</button>
+      </div>
+    </div>
+  </div>

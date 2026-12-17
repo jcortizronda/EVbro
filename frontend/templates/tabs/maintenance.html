@@ -1,0 +1,136 @@
+    <section id="tabMaintenance" class="tab-content" data-needs-car>
+      <div class="native-app-container">
+        
+        <div class="native-section-header">
+          <span class="section-tag">SALUD DEL COCHE</span>
+          <h2 class="section-title">Mantenimiento</h2>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-4px-0-0" id="maintIntro">
+            Plan de mantenimiento oficial de la marca o personalizado.
+          </p>
+        </div>
+
+        <!-- Plan switch: the brand's official plan or a custom one -->
+        <div class="maint-mode-switch" id="maintModeSwitch" role="group" aria-label="Plan de mantenimiento">
+          <button type="button" id="maintModeOfficial" class="maint-mode-btn" aria-pressed="true" data-on-click="setMaintenanceMode('official')">
+            <strong id="maintModeOfficialName">Oficial de la marca</strong><small>La pauta de la marca</small>
+          </button>
+          <button type="button" id="maintModeCustom" class="maint-mode-btn" aria-pressed="false" data-on-click="setMaintenanceMode('custom')">
+            <strong>Personalizado</strong><small>Tus tareas e intervalos</small>
+          </button>
+        </div>
+
+        <!-- ITV: counted from the registration date and valid for both plans -->
+        <div class="glass maint-itv" id="maintItvCard" data-status="unknown">
+          <div class="maint-itv-head">
+            <span class="maint-pill" id="maintItvPill">ITV</span>
+            <button type="button" class="btn-secondary" data-on-click="showItvModal()">Registrar ITV pasada</button>
+          </div>
+          <h3 id="maintItvTitle">Inspección técnica (ITV)</h3>
+          <p class="maint-itv-sub" id="maintItvSub"></p>
+          <small class="maint-itv-rule" id="maintItvRule"></small>
+        </div>
+
+        <div class="maint-quick-actions">
+          <button type="button" class="btn-secondary" data-on-click="showMaintEventModal()">Registrar intervención puntual</button>
+          <small>Pastillas de freno, una rueda, la batería de 12 V… cosas sueltas que no se repiten cada cierto tiempo.</small>
+        </div>
+
+        <!-- ==================== OFFICIAL PLAN ==================== -->
+        <div id="maintOfficialView">
+          <!-- Only when the car sheet has no delivery date: the months of the plan (12, 24, 36…) are counted from it. Once it is set
+               it lives in the car sheet only, and this notice goes away (features/maintenance-official.js) -->
+          <div class="glass maint-baseline needs-setup" id="maintBaselineCard" hidden>
+            <div class="maint-baseline-text">
+              <strong>Falta la fecha de entrega del coche</strong>
+              <small>Los plazos en meses de la pauta (12, 24, 36…) se cuentan desde ella. Sin la fecha solo se vigilan los kilómetros.</small>
+            </div>
+            <button type="button" class="btn-secondary maint-baseline-btn" data-on-click="openVehicleSettings()">Ponerla en la ficha del coche</button>
+          </div>
+
+          <!-- Next service -->
+          <div class="glass maint-next" id="maintNextCard">
+            <div class="maint-next-head">
+              <span class="maint-pill" id="maintNextPill">Próxima revisión</span>
+              <span class="maint-next-labor" id="maintNextLabor"></span>
+            </div>
+            <h3 id="maintNextTitle">Cargando…</h3>
+            <p class="maint-next-rule">Vence lo que antes llegue: los kilómetros o la fecha.</p>
+            <div class="maint-meters">
+              <div class="maint-meter">
+                <div class="maint-meter-top"><span>Kilómetros</span><strong id="maintMeterKmText">--</strong></div>
+                <div class="maint-bar"><div class="maint-bar-fill u-width-0pct" id="maintMeterKmBar"></div></div>
+                <small id="maintMeterKmSub"></small>
+              </div>
+              <div class="maint-meter" id="maintMeterDateBox">
+                <div class="maint-meter-top"><span>Fecha</span><strong id="maintMeterDateText">--</strong></div>
+                <div class="maint-bar"><div class="maint-bar-fill u-width-0pct" id="maintMeterDateBar"></div></div>
+                <small id="maintMeterDateSub"></small>
+              </div>
+            </div>
+            <div id="maintNextNotes" class="maint-next-notes" hidden></div>
+            <div class="maint-ops">
+              <div class="maint-ops-col">
+                <div class="maint-ops-head"><span class="badge-r">R</span> Se reemplaza</div>
+                <div id="checklistReplaceList"></div>
+              </div>
+              <div class="maint-ops-col">
+                <div class="maint-ops-head"><span class="badge-i">I</span> Se inspecciona</div>
+                <div id="checklistInspectList"></div>
+              </div>
+            </div>
+            <button type="button" class="btn-primary maint-register-btn" id="btnRegisterRevision" data-on-click="showRegisterOfficialRevisionModal()">Registrar como realizada</button>
+          </div>
+
+          <!-- Full plan: steps and the brand's table -->
+          <div class="glass maint-steps-card">
+            <div class="card-title">Plan completo</div>
+            <div class="maint-steps" id="maintSteps"></div>
+            <details class="maint-matrix-details">
+              <summary id="maintMatrixSummary">Ver la tabla completa de la marca</summary>
+              <div class="table-responsive-matrix"><table class="ebro-matrix-table" id="ebroMatrixTable"></table></div>
+              <div class="matrix-legend-bar">
+                <span><span class="badge-r">R</span> = Reemplazar</span>
+                <span><span class="badge-i">I</span> = Inspeccionar</span>
+                <span id="maintMatrixLaborLegend">La columna «Mano de obra» es el tiempo oficial de taller de tu modelo</span>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- ==================== CUSTOM PLAN ==================== -->
+        <div id="maintCustomView" hidden>
+          <div class="maint-custom-bar">
+            <h3>Mis tareas</h3>
+            <button type="button" class="btn-primary" data-on-click="showAddMaintenanceModal()">Nueva tarea</button>
+          </div>
+          <div class="maintenance-grid" id="maintenanceGrid">
+            <div class="u-color-var-text-muted_grid-column-1-1_text-align-center">Cargando…</div>
+          </div>
+          <div class="glass maint-suggest" id="maintSuggestBox" hidden>
+            <div class="card-title">Sugeridas</div>
+            <p class="maint-suggest-hint">Toca una para añadirla y ajustar su intervalo.</p>
+            <div class="maint-suggest-chips" id="maintSuggestions"></div>
+          </div>
+        </div>
+
+        <!-- EVbro's own recommendations, outside the brand's plan (features/maintenance-advice.js); hidden when none applies.
+             Below the plan (the official service or the account's own tasks), never above it: three pieces of advice pushed the
+             overdue official service 1,200 px down the page (widgets audit, section 4) -->
+        <div class="glass maint-advice" id="maintAdviceCard" hidden>
+          <div class="ma-card-head"><div class="card-title u-margin-0">Recomendaciones de EVbro</div><span class="ma-count" id="maintAdviceCount" hidden></span></div>
+          <p class="ma-intro">Revisiones que no están en el plan de la marca y que dependen de cómo usas el coche. Son consejos de EVbro, con plazos orientativos: no sustituyen a las revisiones oficiales.</p>
+          <ul class="ma-list" id="maintAdviceList"></ul>
+        </div>
+
+      <!-- History of completed services -->
+      <div class="glass table-card">
+        <div class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Historial de intervenciones
+        </div>
+        <div id="maintLogsList" class="hist-list"><p class="hist-empty">Cargando historial…</p></div>
+      </div>
+      <!-- Hidden input to attach an invoice directly to any existing record -->
+      <input class="u-display-none" type="file" id="directInvoiceUploadInput" accept=".pdf,image/png,image/jpeg,image/webp" data-on-change="handleDirectInvoiceSelected(event)" />
+      </div>
+    </section>

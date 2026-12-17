@@ -1,0 +1,24 @@
+/* EVbro — «Qué tiene acceso a tu cuenta» (modals/account-access.html, features/account-access.js).
+   One group per kind of access (title, where it lives and a button to go there) and one row per item (name, dates, «Quitar»). */
+
+.aa-intro { color: var(--text-secondary); font-size: var(--fs-base); margin: 0 0 1rem; }
+.aa-list { display: flex; flex-direction: column; gap: 14px; }
+.aa-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.aa-group[hidden] { display: none; }
+#accountAccessSessions:not([hidden]) { margin-bottom: 14px; }
+.aa-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.aa-head > div { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.aa-head h4 { margin: 0; font-size: var(--fs-lg); color: var(--text-primary); }
+.aa-place { color: var(--text-muted); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.aa-head .btn-sm { flex: none; min-height: 36px; }
+.aa-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.aa-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
+  padding: 8px 10px; background: var(--surface-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+}
+.aa-row > div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.aa-row strong { color: var(--text-primary); font-size: var(--fs-base); overflow-wrap: anywhere; }
+.aa-row small { color: var(--text-muted); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.aa-row small.is-warn { color: var(--accent-amber); }
+.aa-row button { flex: none; min-height: 44px; }
+.aa-empty { color: var(--text-muted); font-size: var(--fs-base); margin: 0; }

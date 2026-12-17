@@ -1,0 +1,22 @@
+  <div id="bookModal" class="modal-overlay" data-outside="close">
+    <div class="modal-card">
+      <h3>Libro del coche</h3>
+      <p class="mc-lead">Un PDF con lo que elijas. Las facturas y los documentos no van dentro.</p>
+      <div class="book-sections">
+        <label><input type="checkbox" name="bookSection" value="sheet" checked> Ficha del coche</label>
+        <label><input type="checkbox" name="bookSection" value="maintenance" checked> Mantenimiento</label>
+        <label><input type="checkbox" name="bookSection" value="parts" checked> Consumibles y referencias</label>
+        <label><input type="checkbox" name="bookSection" value="drives" checked> Viajes</label>
+        <label><input type="checkbox" name="bookSection" value="charges" checked> Cargas</label>
+        <label data-petrol><input type="checkbox" name="bookSection" value="refuels" checked> Repostajes</label>
+        <label><input type="checkbox" name="bookSection" value="expenses" checked> Gastos y costes</label>
+        <label><input type="checkbox" name="bookSection" value="geofences"> Geocercas</label>
+        <label><input type="checkbox" name="bookSection" value="documents" checked> Lista de documentos</label>
+      </div>
+      <div class="book-quick"><button type="button" class="link-btn" data-on-click="CarBook.all(true)">Todo</button> · <button type="button" class="link-btn" data-on-click="CarBook.all(false)">Nada</button></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="CarBook.close()">Cancelar</button>
+        <button type="button" class="btn-primary" id="bookDownload" data-on-click="CarBook.download()">Descargar PDF</button>
+      </div>
+    </div>
+  </div>

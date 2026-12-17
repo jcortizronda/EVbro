@@ -1,0 +1,30 @@
+/* «Avisarme» (features/car-timers.js): the line under Inicio's map and under Carga's battery, and the window to choose when */
+.ct-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 8px;
+  padding-top: 8px; border-top: 1px solid var(--border-color); font-size: var(--fs-sm, 0.85rem); }
+.ct-line[hidden] { display: none; }
+/* under Inicio's map the box is a row (the place | the coordinates): with the line, a grid that keeps that row and puts the line below */
+.map-overlay-info:has(> .ct-line:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; }
+.map-overlay-info > .ct-line { grid-column: 1 / -1; }
+.ct-since { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.ct-action { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.ct-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent); background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; }
+.ct-btn svg, .ct-chip svg { flex: none; }
+.ct-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 4px 0 10px; color: var(--primary); font-weight: 600; }
+.ct-x { width: 36px; height: 36px; flex: none; }
+
+.ct-intro { margin: 0 0 12px; color: var(--text-secondary); }
+.ct-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ct-option { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 60px; padding: 8px 4px; border: 1px solid var(--border-color); border-radius: 14px; cursor: pointer; text-align: center; }
+.ct-option input { position: absolute; opacity: 0; pointer-events: none; }
+.ct-option-main { font-weight: 700; }
+.ct-option small { color: var(--text-secondary); }
+.ct-option:has(input:checked) { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 14%, transparent); }
+.ct-option:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.ct-option.is-gone { opacity: 0.45; cursor: default; }
+.ct-at { margin-top: 12px; }
+.ct-note { margin: 10px 0 0; color: var(--text-secondary); font-size: var(--fs-sm, 0.85rem); }
+@media (max-width: 360px) { .ct-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html[data-text="large"] .ct-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }

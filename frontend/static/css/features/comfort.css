@@ -1,0 +1,152 @@
+/* EVbro — Confort tab.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ==========================================================================
+   CONFORT TAB (climate, windows, steering wheel and seats with ON/OFF state)
+   ========================================================================== */
+.comfort-section .climate-headline { margin-bottom: 0.85rem; }
+.comfort-hint { color: var(--text-secondary); font-size: var(--fs-md); line-height: 1.45; margin: 0.65rem 0 0; }
+.comfort-hint code { font-size: var(--fs-sm); overflow-wrap: anywhere; }
+
+/* ON / OFF indicator (text + colour, never colour alone) */
+.comfort-state {
+  display: inline-block; min-width: 3.4rem; text-align: center; margin-left: auto;
+  padding: 0.25rem 0.6rem; border-radius: 999px;
+  font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.05em; white-space: nowrap;
+  background: var(--fill-soft); color: var(--text-secondary);
+}
+.comfort-state[data-state="on"], .comfort-state[data-state="on-waiting"] { background: color-mix(in srgb, var(--accent-green) var(--badge-mix, 13%), transparent); color: var(--accent-green); }
+.comfort-state[data-state="on-waiting"], .comfort-state[data-state="off-waiting"] { outline: 1px dashed currentColor; outline-offset: -2px; }
+.comfort-state[data-state="unknown"] { opacity: 0.55; }
+.comfort-state[data-state="pending"] { animation: comfort-pulse 1s ease-in-out infinite; }
+@keyframes comfort-pulse { 50% { opacity: 0.35; } }
+.climate-headline small .comfort-state { margin-left: 0.4rem; min-width: 0; padding: 0.1rem 0.45rem; font-size: var(--fs-xs); vertical-align: middle; }
+
+/* Stateful buttons */
+.comfort-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.comfort-tile {
+  display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 56px;
+  padding: 0.6rem 0.8rem; text-align: left; cursor: pointer;
+  color: var(--text-primary); background: var(--surface-secondary);
+  border: 1px solid var(--border-color); border-radius: 16px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.comfort-tile:disabled { opacity: 0.8; cursor: progress; }
+.comfort-tile.is-on { background: color-mix(in srgb, var(--accent-green) 12%, transparent); border-color: color-mix(in srgb, var(--accent-green) 55%, transparent); }
+.comfort-icon { font-size: var(--fs-2xl); line-height: 1; flex-shrink: 0; }
+.comfort-text { display: grid; gap: 1px; min-width: 0; }
+.comfort-text strong { font-size: var(--fs-lg); font-weight: 700; }
+.comfort-text small { color: var(--text-secondary); font-size: var(--fs-sm); }
+
+/* Seats: one card per seat with its two buttons */
+.comfort-seats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.seat-card { display: flex; flex-direction: column; gap: 6px; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 18px; }
+.seat-title { font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); padding: 0 0.2rem; }
+.comfort-tile.compact { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.25rem 0.5rem; min-height: 64px; padding: 0.5rem 0.6rem; }
+.comfort-tile.compact .comfort-text strong { font-size: var(--fs-base); }
+.comfort-tile.compact .comfort-state { grid-column: 1 / -1; margin-left: 0; width: 100%; }
+/* What the car's cloud says this car does not have (features/comfort.js, `lacking`): not shown */
+.comfort-tile[hidden], .seat-card[hidden], .native-climate-panel[hidden] { display: none; }
+
+/* Temperature presets */
+.comfort-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 0.5rem; }
+.comfort-chip {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 56px; padding: 0.4rem; color: var(--text-primary); cursor: pointer;
+  background: var(--surface-secondary); border: 1px solid var(--border-color); border-radius: 14px;
+}
+.comfort-chip strong { font-size: var(--fs-base); }
+.comfort-chip small { font-size: var(--fs-xs); color: var(--text-secondary); }
+
+/* Tab header without image (vehicle, energy, comfort) */
+.page-head { margin-bottom: 1rem; }
+.page-head-main { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.6rem; }
+.page-head-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.65rem; margin-top: 0.5rem; }
+.page-head .vehicle-vin-badge { margin-top: 0; }
+.page-head-note { color: var(--text-secondary); font-size: var(--fs-md); }
+.plate-badge {
+  display: inline-block; padding: 1px 7px; border-radius: 4px;
+  background: #fff; color: #111; border: 1.5px solid #111;
+  font-size: var(--fs-xs); font-weight: 800; letter-spacing: 1.5px;
+}
+.icon-btn {
+  display: inline-grid; place-items: center; width: var(--tap); height: var(--tap);
+  color: var(--text-secondary); background: transparent; border: 1px solid var(--border-color); border-radius: 12px; cursor: pointer;
+}
+.icon-btn:hover { color: var(--text-primary); border-color: var(--text-muted); }
+
+/* ON/OFF indicator inside an action tile (home tab and Energía) */
+.native-card-btn .comfort-state { margin: 6px 0 0; min-width: 0; align-self: flex-start; }
+.native-card-btn[data-state="on"], .native-card-btn[data-state="on-waiting"] { border-color: color-mix(in srgb, var(--accent-green) 55%, transparent); }
+.comfort-icon svg { display: block; width: 28px; height: 28px; }
+.comfort-tile.compact .comfort-icon svg { width: 20px; height: 20px; }
+
+/* Scheduled climate */
+.csched-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border-color); }
+.csched-row:first-child { border-top: 0; }
+.csched-row.is-off .csched-main { opacity: 0.55; }
+.csched-main { display: flex; flex-direction: column; min-width: 0; }
+.csched-main strong { font-size: var(--fs-lg); }
+.csched-main small { font-size: var(--fs-sm); color: var(--text-muted); overflow-wrap: anywhere; }
+.csched-last { font-size: var(--fs-sm); }
+/* switched on and off with the common switch (components/forms.css), like an alert: it was a green check box (widgets audit M7) */
+.csched-switch { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--text-secondary); cursor: pointer; min-height: 44px; }
+.csched-form { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 10px; }
+.csched-form-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.csched-field { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-sm); color: var(--text-secondary); min-width: 0; }
+.csched-field input[type="time"] { min-height: 44px; }
+.csched-temp { min-width: 160px; }
+.csched-temp output { color: var(--text-primary); font-weight: 700; }
+.csched-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.csched-day { min-height: 40px; font: inherit; font-weight: 700; font-size: var(--fs-base); border-radius: 10px; border: 1px solid var(--border-color); background: var(--surface-secondary); color: var(--text-secondary); cursor: pointer; }
+.csched-day.is-on { background: var(--accent-soft); color: var(--accent-bright); border-color: var(--accent-bright); }
+.csched-temp[hidden] { display: none; }
+/* «Qué encender»: a dropdown of check boxes that opens in place (it pushes the form down: nothing floats over it on a phone) */
+.csched-pick { min-width: 0; }
+.csched-pick-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; cursor: pointer;
+  list-style: none; color: var(--text-primary); }
+.csched-pick-summary::-webkit-details-marker { display: none; }
+.csched-pick-summary > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.csched-pick-summary::after { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted); transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.15s; }
+.csched-pick[open] .csched-pick-summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.csched-pick-list { margin-top: 6px; padding: 6px 12px; border: 1px solid var(--border-color); border-radius: 12px;
+  background: var(--surface-secondary); display: flex; flex-direction: column; }
+.csched-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 0; color: var(--text-primary); cursor: pointer;
+  border-bottom: 1px solid var(--border-color); }
+.csched-opt > span { display: flex; flex-direction: column; min-width: 0; }
+.csched-opt small { color: var(--text-muted); font-size: var(--fs-sm); }
+.csched-opt.is-off { opacity: 0.5; cursor: default; }
+.csched-opt small.csched-refused, .csched-refused { color: var(--accent-amber); }
+.csched-refused-seats { display: block; padding: 6px 0 4px; font-size: var(--fs-sm); }
+.csched-pick-list input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: var(--accent-bright); }
+.csched-seats { display: grid; grid-template-columns: minmax(0, 1fr) repeat(2, minmax(64px, auto)); align-items: center; column-gap: 8px;
+  padding: 6px 0 2px; color: var(--text-primary); }
+.csched-seats > span { min-height: 40px; display: flex; align-items: center; min-width: 0; }
+.csched-seats .csched-seats-head { min-height: 28px; font-size: var(--fs-sm); color: var(--text-muted); justify-content: center; }
+.csched-seats .csched-seats-head:first-child { justify-content: flex-start; }
+.csched-seat-box { display: flex; justify-content: center; align-items: center; min-height: 40px; cursor: pointer; }
+.csched-seat-box:has(input:disabled) { opacity: 0.4; cursor: default; }
+/* on a phone: the schedule on its own line, and its switch and «Borrar» together under it (widgets audit B6: «Borrar» alone on a
+   second line left an empty strip) */
+@media (max-width: 480px) { .csched-form-row { grid-template-columns: 1fr; } .csched-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
+  .csched-row:not(.dep-row) > .csched-main { grid-column: 1 / -1; } .csched-row .btn-sm { justify-self: end; } }
+
+/* The cloud refused the command on this car (A00084): the control stays, dimmed, and its badge says so */
+.comfort-tile.is-rejected { opacity: 0.6; }
+.comfort-state[data-state="rejected"] { background: color-mix(in srgb, var(--accent-amber) 18%, transparent); color: var(--accent-amber); }
+
+/* Timed climate: the PIN notice only shows when there is no PIN saved */
+.csched-pin-hint { color: var(--accent-amber); }
+.csched-pin-hint[hidden] { display: none; }
+
+/* Scheduled battery preheating: the car's schedule (time, switch, day chips) and one button to send it */
+.dep-row { grid-template-columns: minmax(0, 1fr) auto; }
+.dep-row.is-off .csched-main { opacity: 1; }                 /* the time stays editable while the departure is paused */
+.dep-row.is-off .dep-time input { opacity: 0.6; }
+.dep-time input { max-width: 170px; }
+.dep-days { grid-column: 1 / -1; }
+.dep-row.is-off .dep-days { opacity: 0.6; }
+.dep-actions { grid-template-columns: 1fr; margin-top: 10px; }
+.dep-actions button { justify-self: start; }
+.dep-actions button:disabled { opacity: 0.5; cursor: not-allowed; }

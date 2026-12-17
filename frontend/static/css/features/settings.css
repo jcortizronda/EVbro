@@ -1,0 +1,92 @@
+/* EVbro — Ajustes on a phone: padding and submenu.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* Ajustes on a phone: less nested padding so the text is not squeezed into a narrow column */
+@media (max-width: 600px) {
+  #tabSettings .details-card { padding: 16px 14px; }
+  .notif-trigger-card { padding: 12px; gap: 10px; }
+  .notif-trigger-left { gap: 10px; min-width: 0; }
+  .notif-trigger-icon { width: 34px; height: 34px; font-size: var(--fs-lg); }
+  .notif-trigger-title { font-size: var(--fs-base); }
+  .notif-trigger-desc { font-size: var(--fs-sm); }
+}
+
+/* Ajustes submenu: the 5 sections fit the phone width (icon above text) */
+@media (max-width: 600px) {
+  .settings-sub-nav { gap: 2px; overflow-x: visible; }
+  .settings-sub-nav .sub-nav-btn {
+    flex: 1 1 0; min-width: 0; flex-direction: column; gap: 4px;
+    padding: 8px 2px; min-height: 52px; font-size: var(--fs-xs); justify-content: center;
+  }
+  .settings-sub-nav .sub-nav-btn svg { width: 20px; height: 20px; }
+}
+#carChannelDetail { font-size: var(--fs-sm); font-weight: 600; line-height: 1.35; }
+
+/* Ajustes sections fold like the car sheet's (.vp-section in vehicle-profile.css); a status badge sits before the chevron */
+#tabSettings .set-section { margin: 0; padding: 6px 16px 12px; }
+/* Avisos: each channel and the list of events are sections; saving and the history stay in sight under them */
+.notif-sec-toggle { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.75rem; font-size: var(--fs-base); cursor: pointer; }
+.notif-save-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+#settingsSubTabNotifs > .acc-hint { margin-bottom: 10px; }
+#tabSettings .set-section:not([open]) { padding-bottom: 6px; }
+#tabSettings .set-section > .vp-section-title .status-badge { margin-left: auto; flex: none; }
+#tabSettings .set-section > .vp-section-title .status-badge + .vp-chev { margin-left: 6px; }
+@media (max-width: 600px) { #tabSettings .set-section { padding: 6px 14px 12px; } #tabSettings .set-section:not([open]) { padding-bottom: 6px; } }
+
+/* Position from the phone (Ajustes → Sistema) */
+@media (max-width: 480px) {}
+
+/* Tus datos (export / import) */
+.ad-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.ad-report { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-secondary); border: 1px solid var(--border-color); font: inherit; font-size: var(--fs-md); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ad-report[hidden] { display: none; }
+/* Deleting the account: what goes, said before asking for the name and the password */
+.ad-delete-title { margin-bottom: 0.5rem; }      /* the size is every window title's (components/modals.css) */
+.ad-delete-lead { margin: 0 0 0.5rem; font-size: var(--fs-base); color: var(--text-secondary); }
+/* Ebro account dialog: the password with its «Mostrar» button */
+.acc-password-row { display: flex; gap: 8px; align-items: stretch; }
+.acc-password-row .form-control { flex: 1 1 auto; min-width: 0; }
+.acc-password-show { flex: 0 0 auto; min-height: 44px; padding: 0 14px; white-space: nowrap; }
+/* …and the brand of the car's cloud, what the account signs in with and the e-mail (only when the server offers another brand):
+   whatever the form does not use is `hidden`, which `.form-group`'s and `.form-grid`'s own display would otherwise override */
+.acc-field { margin-bottom: 0.85rem; }
+#accountModal [hidden] { display: none; }
+
+/* The optional survey of the dialog, folded: why the account is deleted */
+.ad-survey { margin: 0 0 1rem; padding: 0.2rem 0.85rem; border: 1px solid var(--border-color); border-radius: 14px; min-width: 0; }
+.ad-survey summary { padding: 0.6rem 0; font-size: var(--fs-base); font-weight: 700; color: var(--text-primary); cursor: pointer; }
+.ad-survey[open] { padding-bottom: 0.5rem; }
+.ad-survey-opt { display: flex; align-items: center; gap: 0.6rem; min-height: 40px; font-size: var(--fs-base); color: var(--text-primary); cursor: pointer; }
+.ad-survey-opt input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: var(--accent-bright); }
+.ad-survey-comment { margin: 0.5rem 0 0.4rem; }
+.ad-survey-comment textarea {
+  width: 100%; min-height: 76px; padding: 0.7rem 0.9rem; font: inherit; font-size: var(--fs-lg); resize: vertical; box-sizing: border-box;
+  color: var(--text-primary); background: var(--surface-secondary); border: 1px solid var(--border-color); border-radius: 14px; outline: none;
+}
+.ad-survey-comment textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+#accountDeleteModal .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
+#adDeleteConfirmLabel { text-transform: none; font-size: var(--fs-base); }   /* it shows the username: as it is written */
+
+/* Ebro reset: the puzzle the cloud asks for before the SMS (features/account.js, EbroReset). Up to the cloud's 310 px, narrower on a
+   small phone; the piece moves over the background */
+.ebro-captcha {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto 0.75rem;
+  aspect-ratio: 2 / 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-glass-inset);
+  border: 1px solid var(--border-color);
+}
+.ebro-captcha-bg { display: block; width: 100%; height: 100%; object-fit: fill; }
+.ebro-captcha-bg:not([src]), .ebro-captcha-piece:not([src]) { visibility: hidden; }
+/* «Pedir otro SMS»: under the notice, waiting out its minute */
+.ebro-reset-resend { display: block; margin: -0.9rem 0 0.85rem; }
+.ebro-reset-resend:disabled { color: var(--text-muted); text-decoration: none; cursor: default; }
+.ebro-captcha-piece { position: absolute; top: 0; left: 0; height: 100%; width: auto; pointer-events: none; }
+.ebro-captcha-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: var(--text-muted); font-size: var(--fs-base); }
+.ebro-captcha-loading[hidden] { display: none; }
+.ebro-captcha-slider { display: block; width: 100%; max-width: 310px; margin: 0 auto 0.5rem; min-height: 44px; accent-color: var(--accent-bright, var(--primary)); }
+.ebro-reset-link { display: block; margin: 0 0 0.75rem; text-align: left; }

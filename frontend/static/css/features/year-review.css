@@ -1,0 +1,28 @@
+/* EVbro — «Tu año» (features/year-review.js): the card in Estadísticas, the notice on Inicio and the window of cards. */
+.year-teaser { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.year-teaser-text { flex: 1 1 220px; min-width: 0; }
+.year-teaser .btn-primary { min-height: 44px; }
+.year-banner { border-color: var(--accent-bright); }
+.year-banner .year-banner-close { width: 40px; height: 40px; }
+
+.year-sheet { display: flex; flex-direction: column; gap: 10px; max-width: 520px; }
+.year-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.year-head h3 { margin: 0; }
+.year-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.year-chips:empty { display: none; }
+.year-chip { min-height: 36px; padding: 0 14px; font: inherit; font-weight: 700; border-radius: 18px; cursor: pointer;
+  color: var(--text-secondary); background: var(--surface-secondary); border: 1px solid var(--border-color); }
+.year-chip.is-on { color: var(--accent-bright); border-color: var(--accent-bright); background: var(--accent-soft); }
+.year-deck { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 18px;
+  background: linear-gradient(160deg, var(--surface-secondary), var(--surface)); border: 1px solid var(--border-color); }
+.year-deck::-webkit-scrollbar { display: none; }
+.year-slide { flex: 0 0 100%; min-height: 300px; box-sizing: border-box; padding: 28px 22px; scroll-snap-align: start;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.year-label { font-size: var(--fs-xl, 1.25rem); font-weight: 700; color: var(--accent-bright); }
+.year-slide p { margin: 4px 0 0; color: var(--text-secondary); font-size: var(--fs-lg); line-height: 1.4; }
+.year-dots { display: flex; justify-content: center; gap: 6px; min-height: 8px; }
+.year-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--border-color); }
+.year-dots i.is-on { background: var(--accent-bright); }
+.year-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.year-actions > * { flex: 1 1 140px; min-height: 46px; }
+.year-actions > [hidden] { display: none; }

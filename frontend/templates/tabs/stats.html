@@ -1,0 +1,37 @@
+    <section id="tabStats" class="tab-content" data-needs-car>
+      <div class="native-app-container">
+        <div class="native-section-header">
+          <span class="section-tag">HISTORIAL</span>
+          <h2 class="section-title">Estadísticas</h2>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-4px-0-0">Evolución del uso, el consumo, el gasto y el estado de la batería.</p>
+        </div>
+        <!-- «Tu año» (features/year-review.js): the year in a few cards, to look at or share as a picture -->
+        <div class="glass details-card st-card year-teaser">
+          <div class="year-teaser-text"><div class="card-title">Tu año</div><small class="st-sub">Kilómetros, cargas, gasto y el viaje más largo del año, para verlo de un vistazo o compartirlo.</small></div>
+          <button type="button" class="btn-primary" data-on-click="YearReview.open()">Ver tu año</button>
+        </div>
+        <!-- «Tu mes» (features/month-review.js): the month in cards with charts, and a picture to share -->
+        <div class="glass details-card st-card year-teaser">
+          <div class="year-teaser-text"><div class="card-title">Tu mes</div><small class="st-sub">Cada mes en gráficos: los kilómetros de cada día, cuánto en eléctrico, lo ahorrado, el consumo y el viaje más largo.</small></div>
+          <button type="button" class="btn-primary" data-on-click="MonthReview.open()">Ver tu mes</button>
+        </div>
+        <div id="statsPeriod"></div>
+        <div class="glass details-card st-card">
+          <div class="card-title">Resumen</div>
+          <div class="st-totals" id="stTotals"></div>
+          <p class="st-capacity" id="stLifetimeEv" hidden></p>
+          <p class="st-hint" id="stHint"></p>
+        </div>
+        <div class="st-grid">
+          <div class="glass details-card st-card"><div class="card-title">Kilómetros por mes</div><small class="st-sub" data-petrol>En eléctrico y con el motor de gasolina, según el cuentakilómetros EV del coche, y los viajes sin ese dato.</small><small class="st-sub" data-ev-only>Kilómetros de los viajes de cada mes.</small><canvas id="stKm"></canvas></div>
+          <div class="glass details-card st-card"><div class="card-title">Energía por mes</div><small class="st-sub" data-petrol>kWh a la batería (escala de la izquierda) y litros repostados (escala de la derecha).</small><small class="st-sub" data-ev-only>kWh que entraron en la batería cada mes.</small><canvas id="stEnergy"></canvas></div>
+          <div class="glass details-card st-card"><div class="card-title">Coste por mes</div><small class="st-sub" data-petrol>Cargas, gasolina, taller y otros gastos, uno sobre otro.</small><small class="st-sub" data-ev-only>Cargas, taller y otros gastos, uno sobre otro.</small><canvas id="stCost"></canvas></div>
+          <div class="glass details-card st-card"><div class="card-title">Coste por kilómetro</div><small class="st-sub">Todo el gasto del mes entre sus kilómetros (meses con al menos 20 km).</small><canvas id="stCostKm"></canvas></div>
+          <div class="glass details-card st-card"><div class="card-title">Consumo eléctrico por mes</div><small class="st-sub" data-petrol>kWh/100 km de los viajes que no gastaron gasolina. Los que usan el motor de gasolina quedan fuera: el motor carga la batería por el camino y el consumo saldría más bajo de lo real.</small><small class="st-sub" data-ev-only>kWh/100 km de los viajes de cada mes.</small><canvas id="stEff"></canvas></div>
+          <div class="glass details-card st-card"><div class="card-title">Salud de la batería</div><small class="st-sub">Capacidad útil medida en cada carga de al menos 20 puntos: la energía que entró en la batería (su curva de potencia) entre los puntos ganados.</small><p class="st-capacity" id="stCapacityNow" hidden></p><canvas id="stCapacity"></canvas></div>
+          <div class="glass details-card st-card"><div class="card-title">Consumo según la velocidad</div><small class="st-sub">Velocidad media del viaje, en tramos de 10 km/h.</small><canvas id="stSpeed"></canvas></div>
+          <div class="glass details-card st-card"><div class="card-title">Dónde se carga</div><small class="st-sub">Lugares con más energía cargada.</small><canvas id="stPlaces"></canvas></div>
+          <div class="glass details-card st-card"><div class="card-title">Gasto en reposo</div><small class="st-sub">Batería perdida al día con el coche aparcado más de 6 horas sin cargar.</small><canvas id="stDrain"></canvas></div>
+        </div>
+      </div>
+    </section>

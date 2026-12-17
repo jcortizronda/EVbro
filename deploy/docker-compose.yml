@@ -1,0 +1,149 @@
+# EVbro: the application plus its PostgreSQL database.
+#   Public image:   docker compose pull && docker compose up -d        (this file and .env are all it needs)
+#   Source tree:    a docker-compose.override.yml with a `build:` section (Compose reads it on its own), then docker compose up -d --build
+# Settings come from `.env` next to this file; every variable below has a default, so a minimal `.env`
+# (see .env.example) is enough. The project name is fixed so the volumes do not depend on the folder name.
+name: evbro
+
+x-logging: &logging                    # log rotation, so small servers never fill their disk
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+
+# What both containers give up (security review of 26-11-2026): if somebody ever got to run code inside one, it could not become
+# root again, would hold none of the kernel's special permissions and could not exhaust the machine with processes.
+x-hardened: &hardened
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  pids_limit: 512
+
+services:
+  app:
+    image: ghcr.io/${EVBRO_IMAGE_OWNER:-jcortizronda}/evbro:${EVBRO_TAG:-latest}
+    pull_policy: missing               # pulled when absent (or built with `--build` by an override that says how)
+    container_name: evbro
+    restart: unless-stopped
+    stop_grace_period: 40s             # the app waits up to 25 s for requests in flight (Dockerfile); Docker's default 10 s cut them
+    logging: *logging
+    <<: *hardened
+    cap_add: [CHOWN, DAC_READ_SEARCH, SETUID, SETGID]   # only for the first seconds: the entrypoint hands the data volume to `app` and becomes it
+    read_only: true                    # nothing is written outside the data volume, /tmp and the sessions' tmpfs
+    tmpfs:
+      - /tmp
+      # The live Ebro sessions (services/ebro_sessions.py): in memory only, never on the data volume nor in a backup. Rebuilt at every
+      # start from their encrypted copy in the database; the entrypoint gives the folder to `app` (0700). 16 MB: some 4 kB per account
+      - /run/evbro/sessions:rw,noexec,nosuid,nodev,size=16m,mode=0700
+    mem_limit: ${APP_MEMORY_LIMIT:-1g}
+    ports:
+      - "${BIND_ADDRESS:-0.0.0.0}:${WEB_PORT:-8080}:8080"                  # the app (publish this one)
+      - "${ADMIN_BIND_ADDRESS:-127.0.0.1}:${ADMIN_WEB_PORT:-8082}:8082"     # the admin console (local network only)
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-evbro}:${POSTGRES_PASSWORD:-evbro_password}@db:5432/${POSTGRES_DB:-evbro}
+      # Security
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-}
+      - SETUP_CODE=${SETUP_CODE:-}                       # empty = a random one is printed in the log at first start
+      - SESSION_DAYS=${SESSION_DAYS:-30}                 # days a session lasts without being used
+      - SESSION_MAX_DAYS=${SESSION_MAX_DAYS:-180}        # days after the sign-in when it ends anyway
+      - COOKIE_SECURE=${COOKIE_SECURE:-}                 # empty = automatic (true when the request arrives over HTTPS)
+      - FORWARDED_ALLOW_IPS=${FORWARDED_ALLOW_IPS:-127.0.0.1}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-}
+      - WEBAUTHN_RP_ID=${WEBAUTHN_RP_ID:-}
+      - WEBAUTHN_ORIGIN=${WEBAUTHN_ORIGIN:-}
+      # «¿Olvidaste la contraseña?» by e-mail (optional). Without SMTP_HOST the option is not offered.
+      - PUBLIC_URL=${PUBLIC_URL:-}                       # https://your.domain: the links in the e-mails are built on it
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - SMTP_SECURITY=${SMTP_SECURITY:-starttls}
+      # General
+      - TIMEZONE=${TIMEZONE:-}
+      - VAPID_SUBJECT=${VAPID_SUBJECT:-}
+      - LEGAL_OPERATOR=${LEGAL_OPERATOR:-}
+      - LEGAL_CONTACT=${LEGAL_CONTACT:-}
+      - SOURCE_URL=${SOURCE_URL:-}          # where the source of what runs here is (empty = the public repository; see .env.example)
+      - ANDROID_ASSETLINKS_JSON=${ANDROID_ASSETLINKS_JSON:-}
+      - ADMIN_PORT=8082
+      # Accounts: limits a new manager starts with (the administrator changes them per account)
+      - DEFAULT_VEHICLE_LIMIT=${DEFAULT_VEHICLE_LIMIT:-2}
+      - DEFAULT_MEMBER_LIMIT=${DEFAULT_MEMBER_LIMIT:-5}
+      - DEFAULT_STORAGE_MB=${DEFAULT_STORAGE_MB:-50}
+      - ALLOW_PRIVATE_WEBHOOKS=${ALLOW_PRIVATE_WEBHOOKS:-false}
+      - MAP_TILE_URL=${MAP_TILE_URL:-https://tile.openstreetmap.org/{z}/{x}/{y}.png}        # where the map tiles come from
+      - MAP_TILE_FALLBACK_URL=${MAP_TILE_FALLBACK_URL-https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png}
+      - MAP_ATTRIBUTION=${MAP_ATTRIBUTION:-}
+      - NOMINATIM_URL=${NOMINATIM_URL:-https://nominatim.openstreetmap.org}                  # addresses of trips, charges and zones
+      - NOMINATIM_ENABLED=${NOMINATIM_ENABLED:-true}            # false: no address is asked for (they stay empty)
+      - NOMINATIM_COORD_DECIMALS=${NOMINATIM_COORD_DECIMALS:-4}  # decimals of the coordinates sent to it (4 = about 10 m: the right street, no house number)
+      - NOMINATIM_CONTACT=${NOMINATIM_CONTACT:-}                # the operator's contact, sent in the User-Agent of those requests
+      - ALLOW_PRIVATE_LINKS=${ALLOW_PRIVATE_LINKS:-true}        # false on a server shared with other people: Traccar/MQTT of the managers only at public addresses
+      - PRIVATE_LINKS_MANAGERS=${PRIVATE_LINKS_MANAGERS:-}      # with the line above false: user ids (comma-separated) whose Traccar/MQTT may stay on the LAN
+      - BACKGROUND_TASKS=${BACKGROUND_TASKS:-true}              # false: web only, no reads/orders/notices (a restored copy, a staging server)
+      - OFFLINE_MODE=${OFFLINE_MODE:-false}                     # true: no connection outside this machine (a rehearsal); needs the line below
+      - UVICORN_LOOP=${UVICORN_LOOP:-auto}                      # asyncio with OFFLINE_MODE=true: uvloop goes past its guard
+      # Shared consumables catalogue used when only a key is pasted in the console
+      - CATALOG_DEFAULT_URL=${CATALOG_DEFAULT_URL-https://catalog.evbro.app}
+      # Anonymous daily report to the project, ONLY if the administrator turns it on in the console (empty = never)
+      - TELEMETRY_URL=${TELEMETRY_URL-https://data.evbro.app}
+      - UPDATE_CHECK=${UPDATE_CHECK:-true}                  # once a day, tell the managers when a newer EVbro release exists (asks GitHub); false = never
+      # How often the cloud is queried, in minutes, by car state (querying does not wake the car)
+      - POLL_INTERVAL_PARKED_MIN=${POLL_INTERVAL_PARKED_MIN:-60}
+      - POLL_INTERVAL_PLUGGED_MIN=${POLL_INTERVAL_PLUGGED_MIN:-30}
+      - POLL_INTERVAL_CHARGING_MIN=${POLL_INTERVAL_CHARGING_MIN:-2}
+      - POLL_INTERVAL_DRIVING_MIN=${POLL_INTERVAL_DRIVING_MIN:-1}
+      - POLL_INTERVAL_DRIVING_IDLE_MIN=${POLL_INTERVAL_DRIVING_IDLE_MIN:-3}
+      # Live channel with the car (instant doors/lock/cable/engine events and command confirmations; owner account only).
+      # The cloud keeps one live client per account: leave it off while the official app is used on the same account.
+      - CAR_MQTT_ENABLED=${CAR_MQTT_ENABLED:-false}
+      - CAR_MQTT_HOST=${CAR_MQTT_HOST:-tspemqx-app-eu.ebroauto.com}
+      - CAR_MQTT_PORT=${CAR_MQTT_PORT:-8083}
+      # Asks the car for a fix when the cloud repeats the same position while driving
+      - AUTO_LOCATE_ENABLED=${AUTO_LOCATE_ENABLED:-true}
+      # Petrol stations and their prices from the Spanish Ministry's open list (Repostajes, and the price of a detected refuel).
+      # Downloaded only when needed, at most once an hour. false = neither is offered and the server never contacts it.
+      - FUEL_PRICES_ENABLED=${FUEL_PRICES_ENABLED:-true}
+      - FUEL_PRICE_COUNTRIES=${FUEL_PRICE_COUNTRIES:-es,fr,it,pt}
+      - FUEL_PRICE_HISTORY=${FUEL_PRICE_HISTORY:-true}
+      - CHARGE_STATIONS_ENABLED=${CHARGE_STATIONS_ENABLED:-true}
+      # Optional: publish the cars to your own MQTT broker (Home Assistant discovers them). Every manager can also connect
+      # their own broker from Settings → Account without touching this.
+      - MQTT_ENABLED=${MQTT_ENABLED:-false}
+      - MQTT_HOST=${MQTT_HOST:-mosquitto}
+      - MQTT_PORT=${MQTT_PORT:-1883}
+      - MQTT_USER=${MQTT_USER:-}
+      - MQTT_PASSWORD=${MQTT_PASSWORD:-}
+      - MQTT_TOPIC_PREFIX=${MQTT_TOPIC_PREFIX:-evbro}
+      - MQTT_PUBLISH_SCOPE=${MQTT_PUBLISH_SCOPE:-owner}      # owner = the first manager's cars; all = everybody's
+      - MQTT_HA_DISCOVERY=${MQTT_HA_DISCOVERY:-true}
+      - MQTT_HA_PREFIX=${MQTT_HA_PREFIX:-homeassistant}
+    volumes:
+      - evbro_data:/app/data           # uploaded documents and photos (encrypted), push keys, the log (never the Ebro sessions)
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: evbro-db
+    restart: unless-stopped
+    logging: *logging
+    <<: *hardened
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID]   # what the image needs to prepare its data folder and become `postgres`
+    read_only: true
+    tmpfs: [/tmp, /var/run/postgresql]
+    mem_limit: ${DB_MEMORY_LIMIT:-1g}
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-evbro}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-evbro_password}
+      - POSTGRES_DB=${POSTGRES_DB:-evbro}
+    volumes:
+      - evbro_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-evbro} -d ${POSTGRES_DB:-evbro}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  evbro_data:
+  evbro_postgres_data:

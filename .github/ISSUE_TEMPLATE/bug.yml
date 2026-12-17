@@ -1,0 +1,47 @@
+name: Algo no funciona · Something does not work
+description: "Un fallo de EVbro (no de seguridad: eso va por SECURITY.md) · A bug in EVbro (not a security one: see SECURITY.md)"
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **No pegues datos reales:** ni bastidor (VIN), ni teléfono, ni tokens, ni direcciones de tu casa.
+        **Do not paste real data:** no VIN, phone number, tokens or home addresses.
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué ha pasado y qué esperabas · What happened and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Cómo reproducirlo · How to reproduce it
+      placeholder: "1. …\n2. …"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión · Version
+      description: Ajustes → Sistema · Settings → System
+    validations:
+      required: true
+  - type: dropdown
+    id: car
+    attributes:
+      label: Coche · Car
+      options: [S900, S800, S700, Otro / ninguno · Other / none]
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Instalación · Install
+      options: [Imagen publicada · Published image, Desde el código · From source, Otra · Other]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Registro (recortado) · Log (trimmed)
+      description: Las líneas del momento del fallo, sin datos personales · The lines around the failure, without personal data
+      render: text

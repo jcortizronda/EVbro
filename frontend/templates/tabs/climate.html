@@ -1,0 +1,130 @@
+    <section id="tabClimate" class="tab-content" data-needs-car>
+      <div class="native-app-container">
+        
+        <!-- Hero Car Interior Banner -->
+        <div class="native-section-header page-head page-banner u---banner-url-static-images-banner-dashboardpjpg">
+          <span class="section-tag">CONFORT</span>
+          <div class="page-head-main">
+            <h2 class="section-title" id="climateHeroTitle">Confort</h2>
+            <span id="climateStatusBadge" class="status-badge u-background-rgba-41-151-255-0p2_color-var-primary">Sin datos</span>
+          </div>
+          <div class="page-head-meta"><span class="page-head-note">Clima, asientos, volante y lunas</span></div>
+        </div>
+
+        <!-- Widgets of this page: the owner can hide, reorder (drag or arrows) and add them; features/home-widgets.js -->
+        <div class="home-edit-bar" id="comfortEditBar" hidden>
+          <span class="home-edit-title">Personalizar Widgets de Confort</span>
+          <span class="home-edit-hint">Arrastra con el asa o usa las flechas; la × quita un widget.</span>
+          <div class="home-edit-actions">
+            <button type="button" class="btn-secondary" data-on-click="ComfortWidgets.openAdd()">Añadir widget</button>
+            <button type="button" class="btn-secondary" data-on-click="ComfortWidgets.reset()">Restablecer</button>
+            <button type="button" class="btn-primary" data-on-click="ComfortWidgets.stopEditing()">Hecho</button>
+          </div>
+        </div>
+        <div id="comfortWidgets" class="home-widgets">
+        <div class="home-widget" data-widget="temperature">
+        <!-- Climate Control Card -->
+        <div class="native-climate-panel">
+          <div class="climate-top-bar">
+            <div class="climate-headline">
+              <small>CLIMA <span id="climateStateBadge" class="comfort-state" data-state="unknown">—</span></small>
+              <h3>Temperatura de consigna</h3>
+            </div>
+            <button type="button" class="climate-power-btn" id="btnClimatePowerToggle" data-on-click="toggleComfort('ac')" aria-pressed="false" title="Encender / apagar el clima" aria-label="Encender / apagar el clima">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg>
+            </button>
+          </div>
+
+          <!-- Central Glowing Bubble Dial -->
+          <div class="climate-bubble-container">
+            <div class="climate-bubble">
+              <span class="climate-dial-temp" id="climateDialTemp">23 °C</span>
+            </div>
+          </div>
+          <!-- The cabin temperature, only on cars that send it (core/telemetry.js, syncInsideTemp) -->
+          <p class="climate-inside" id="climateInside" hidden><span>Temperatura interior</span> <b id="climateInsideTemp">--</b><span class="reading-age" id="climateInsideAge" hidden></span></p>
+
+          <!-- Horizontal Range Slider -->
+          <div class="climate-slider-wrap">
+            <input type="range" id="climateSlider" aria-label="Temperatura" min="16" max="30" step="1" value="23" data-on-input="onClimateSliderInput(this.value)" data-on-change="onClimateSliderChange(this.value)" class="native-range-slider">
+            <div class="climate-tick-row">
+              <span>16°</span>
+              <span>20°</span>
+              <span>24°</span>
+              <span>28°</span>
+              <span>30°</span>
+            </div>
+          </div>
+
+          <p class="comfort-hint" id="climateHint">Elige la temperatura con el deslizador. Se aplica al encender el clima o, si ya está encendido, al soltarlo.</p>
+
+          <!-- Temperature presets: the SAME climate command with another temperature -->
+          <p class="comfort-hint" id="comfortPresetLabel">Encender el clima a:</p>
+          <div class="comfort-chips" role="group" aria-labelledby="comfortPresetLabel">
+            <button type="button" class="comfort-chip" data-on-click="comfortPreset(16)"><strong>Fresco</strong><small>16 °C</small></button>
+            <button type="button" class="comfort-chip" data-on-click="comfortPreset(22)"><strong>Confort</strong><small>22 °C</small></button>
+            <button type="button" class="comfort-chip" data-on-click="comfortPreset(30)"><strong>Cálido</strong><small>30 °C</small></button>
+          </div>
+        </div>
+
+        </div>
+        <div class="home-widget" data-widget="defrost">
+        <!-- Demister and steering wheel -->
+        <div class="native-climate-panel comfort-section">
+          <div class="climate-headline"><small>LUNAS, VOLANTE Y AIRE</small><h3>Desempañado y calefacción</h3></div>
+          <div class="comfort-grid" id="comfortDefrost"></div>
+        </div>
+
+        </div>
+        <div class="home-widget" data-widget="seats">
+        <!-- Seats -->
+        <div class="native-climate-panel comfort-section">
+          <div class="climate-headline"><small>ASIENTOS</small><h3>Calefacción y ventilación</h3></div>
+          <div class="comfort-seats" id="comfortSeats"></div>
+        </div>
+
+        </div>
+        <div class="home-widget" data-widget="schedule">
+        <!-- Transparency: what each button sends to the car -->
+        <div class="native-climate-panel comfort-section" id="climateSchedulePanel" data-feature="automation">
+          <div class="climate-headline"><small>CONFORT</small><h3>Confort programado</h3></div>
+          <p class="comfort-hint">El servidor enciende lo que elijas (clima, volante, asientos o calentar todo) a la hora y los días que elijas, aunque tengas la app cerrada. Si eliges varias cosas, las envía una detrás de otra.</p>
+          <p class="comfort-hint csched-pin-hint" id="climateSchedulePinHint" hidden>Hace falta el PIN guardado en Ajustes → Cuenta.</p>
+          <div id="climateScheduleList"></div>
+          <div class="csched-form">
+            <div class="csched-field">
+              <span id="climateSchedulePickLabel">Qué encender</span>
+              <!-- A dropdown of check boxes (features/climate-schedule.js): «Calentar todo» goes alone, and a seat takes heat or ventilation -->
+              <details class="csched-pick" id="climateSchedulePick">
+                <summary class="form-control csched-pick-summary" aria-describedby="climateSchedulePickLabel"><span id="climateSchedulePickText">Clima</span></summary>
+                <div class="csched-pick-list" id="climateScheduleOptions" role="group" aria-labelledby="climateSchedulePickLabel"></div>
+              </details>
+            </div>
+            <div class="csched-form-row">
+              <label class="csched-field"><span>Hora</span><input type="time" id="climateScheduleTime" class="form-control" value="07:30" step="300"></label>
+              <label class="csched-field csched-temp" id="climateScheduleTempField"><span>Temperatura <output id="climateScheduleTempOut">22 °C</output></span><input type="range" id="climateScheduleTemp" aria-label="Temperatura" class="native-range-slider" min="16" max="30" step="1" value="22" data-on-input="ClimateSchedule.updateTempLabel()"></label>
+            </div>
+            <div class="csched-days" id="climateScheduleDays" role="group" aria-label="Días de la semana"></div>
+            <div class="csched-form-row">
+              <input type="text" id="climateScheduleLabel" aria-label="Nombre de la programación" class="form-control" maxlength="60" placeholder="Nombre (opcional)">
+              <button type="button" class="btn-primary" data-on-click="ClimateSchedule.add()">Programar</button>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="home-widget" data-widget="departure">
+        <!-- Scheduled battery preheating («Reserva tu viaje» in the official app): the plan lives in the car (features/departure.js) -->
+        <div class="native-climate-panel comfort-section" id="departurePanel">
+          <div class="climate-headline"><small>BATERÍA</small><h3>Precalentamiento de batería programado</h3></div>
+          <p class="comfort-hint">El coche calienta la batería desde hora y media antes de la hora de salida, los días que elijas. Conviene dejarlo enchufado.</p>
+          <p class="comfort-hint csched-pin-hint" id="departurePinHint" hidden>Hace falta el PIN guardado en Ajustes → Cuenta.</p>
+          <div id="departureList"><p class="comfort-hint">Cargando…</p></div>
+          <div class="csched-form-row dep-actions">
+            <button type="button" class="btn-primary" id="departureSave" data-on-click="Departure.save()" disabled>Programar</button>
+          </div>
+        </div>
+        </div>
+        </div>
+        <button type="button" class="btn-secondary home-customize" id="comfortCustomize" data-on-click="ComfortWidgets.startEditing()">Personalizar Widgets de Confort</button>
+      </div>
+    </section>

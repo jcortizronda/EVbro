@@ -1,0 +1,88 @@
+/* EVbro — Toast notifications.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ==========================================================
+   TOAST NOTIFICATIONS (IOS / DYNAMIC ISLAND STYLE)
+   ========================================================== */
+.app-toast-container {
+  position: fixed;
+  top: calc(20px + var(--safe-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+  max-width: 90vw;
+  width: 400px;
+}
+
+.app-toast {
+  pointer-events: auto;
+  /* the theme's surface, opaque, like the server's banner below (dialogs audit 2.6a/2.6b): it was always dark and 94 % opaque, and
+     with no blur on touch screens the text behind showed through */
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 12px 18px;
+  box-shadow: var(--shadow-deep), 0 4px 16px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-primary);
+  font-size: var(--fs-base);
+  font-weight: 550;
+  animation: toastSlideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s ease;
+}
+
+/* one colour per kind on the left edge; «cargando» has its own neutral one, not the warning's yellow (2.6a) */
+.app-toast.toast-success { border-left: 4px solid var(--success); }
+.app-toast.toast-error { border-left: 4px solid var(--danger); }
+.app-toast.toast-info { border-left: 4px solid var(--accent); }
+.app-toast.toast-warning { border-left: 4px solid var(--warning); }
+.app-toast.toast-loading { border-left: 4px solid var(--muted-light); }
+
+@keyframes toastSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* «Sin conexión» strip (core/offline.js): fixed under the header, covers nothing */
+.offline-banner {
+  position: sticky; top: 0; z-index: 1001; padding: calc(8px + var(--safe-top, 0px)) 16px 8px; text-align: center;
+  font-size: var(--fs-md); font-weight: 600; color: #111; background: var(--warning, #ffd60a);
+}
+.offline-banner[hidden] { display: none; }
+.offline-banner:not([hidden]) + .app-header { padding-top: 0; }   /* the strip already clears the status bar */
+.cloud-banner:not([hidden]) ~ .app-header { padding-top: 0; }     /* the Ebro cloud strip sits above the offline one */
+
+/* Inicio: the live channel with the car is stopped until the manager syncs (features/account.js) */
+.channel-banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; padding: 10px 14px;
+  border: 1px solid var(--warning, #ffd60a); border-radius: var(--radius-md); background: var(--surface);
+  color: var(--text-primary); font-size: var(--fs-base); line-height: 1.35;
+}
+.channel-banner[hidden] { display: none; }
+.channel-banner span { flex: 1 1 220px; min-width: 0; }
+.channel-banner .btn-sm { flex: none; }
+
+/* In-app notification banners (features/notifications.js): they live in the toast column, under the toasts */
+.app-banner {
+  pointer-events: auto;
+  background: var(--surface); color: var(--text-primary);          /* the same opaque surface as the toasts (2.6b) */
+  border: 1px solid var(--border-color); border-left: 4px solid var(--accent); border-radius: 16px;
+  box-shadow: var(--shadow-deep), 0 4px 16px rgba(0, 0, 0, 0.18); padding: 0.9rem 1.1rem;
+  animation: toastSlideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.app-banner-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.app-banner-head strong { font-size: var(--fs-lg); }
+.app-banner-close { background: none; border: 0; color: var(--text-muted); cursor: pointer; font-size: var(--fs-lg); padding: 0 0.2rem; }
+.app-banner-body { font-size: var(--fs-md); color: var(--text-secondary); margin-top: 0.35rem; line-height: 1.4; white-space: pre-wrap; }

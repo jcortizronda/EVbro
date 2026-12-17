@@ -1,0 +1,18 @@
+  <div id="pinModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card">
+      <h3 id="pinModalTitle">Confirmar la orden</h3>
+      <p class="u-color-var-text-secondary_font-size-var-fs-base">Escribe el PIN de la cuenta del coche.</p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="••••••" autofocus aria-label="PIN" data-on-enter="executePendingCommand()" />
+      <div id="pinModalError" class="auth-error" role="alert" hidden></div>
+      <div class="u-margin-0p75rem-0-1p25rem-0_text-align-left" id="pinRememberRow">
+        <label class="u-display-flex_align-items-center_gap-0p5rem_font-size-var-fs-base_color-var-text-secondary_cursor-pointer">
+          <input type="checkbox" id="chkRememberPin" />
+          <span>Guardar el PIN para las órdenes que no abren el coche</span>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="closePinModal()">Cancelar</button>
+        <button type="button" class="btn-primary" id="btnConfirmCommand" data-on-click="executePendingCommand()">Enviar</button>
+      </div>
+    </div>
+  </div>

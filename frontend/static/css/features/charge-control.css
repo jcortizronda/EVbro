@@ -1,0 +1,61 @@
+/* EVbro — Energía: battery target and charge control.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ==========================================================================
+   ENERGÍA: battery target, charge control and scheduled charging
+   ========================================================================== */
+.energy-status { display: flex; align-items: center; gap: 0.5rem; margin: 0.7rem 0 0; font-size: var(--fs-base); font-weight: 700; color: var(--text-primary); }
+.energy-status::before { content: ""; flex-shrink: 0; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--text-muted); }
+.energy-status[data-tone="ok"]::before { background: var(--accent-green); }
+.energy-status[data-tone="info"]::before { background: var(--primary); }
+.energy-status[data-tone="warn"]::before { background: var(--accent-amber); }
+
+.charge-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 0.9rem; }
+.charge-btn {                       /* compact (owner's request, 08-12-2026): icon and name on one line; «Cómo funciona» explains them */
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0.55rem 0.75rem;
+  cursor: pointer; color: var(--text-primary);
+  background: var(--surface-secondary); border: 1.5px solid var(--border-color); border-radius: 14px;
+}
+.charge-btn svg { flex-shrink: 0; }
+.charge-btn span { font-weight: 800; font-size: var(--fs-base); }
+.charge-btn:disabled { opacity: 0.6; cursor: progress; }
+.charge-btn.is-fast-off { opacity: 0.45; cursor: not-allowed; }       /* fast charging: no schedules, so no stop or start */
+.charge-fast-note { margin: 0.6rem 0 0; }
+.charge-fast-note[hidden] { display: none; }
+#btnChargeStart.is-current { border-color: var(--accent-green); }
+#btnChargeStart.is-current svg { color: var(--accent-green); }
+#btnChargeStop.is-current { border-color: var(--accent-amber); }
+#btnChargeStop.is-current svg { color: var(--accent-amber); }
+.charge-warning {
+  margin: 0.7rem 0 0; padding: 0.6rem 0.8rem; font-size: var(--fs-base); border-radius: 12px;
+  color: var(--accent-red); background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.3);
+}
+.charge-info { margin-top: 0.9rem; padding: 0; background: transparent; border: 0; }
+.charge-list { margin: 0.4rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+
+/* Forms (time, duration…) */
+.field { display: grid; gap: 0.3rem; text-align: left; }
+.field > span { font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+.field > span .field-unit { font-size: inherit; text-transform: none; letter-spacing: 0; }   /* «kW», not «KW» */
+/* the same field as `.form-control` (components/forms.css): «Programar carga» had a grey one of its own (widgets audit M7) */
+.field input, .field select {
+  width: 100%; min-height: 46px; padding: 0.6rem 0.8rem; font: inherit; font-size: var(--fs-lg); font-weight: 600; color: var(--text-primary);
+  background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 10px var(--primary-glow); }
+.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.charge-form { display: grid; gap: 0.85rem; margin-top: 0.7rem; }
+.charge-form [hidden] { display: none !important; }
+.charge-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; background: var(--surface-secondary); border: 1px solid var(--border-color); border-radius: 18px; }
+.charge-seg label { position: relative; cursor: pointer; }
+.charge-seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.charge-seg span { display: grid; place-items: center; min-height: 44px; border-radius: 14px; font-weight: 700; font-size: var(--fs-base); color: var(--text-secondary); }
+/* the same segmented look as Oficial / Personalizado (widgets audit M6) */
+.charge-seg input:checked + span { background: var(--surface); color: var(--text-primary); box-shadow: var(--shadow-pill); outline: 2px solid var(--accent-bright); outline-offset: -2px; }
+.charge-seg input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: -2px; }
+/* three ways to schedule (end, duration, «batería a una hora»): the long one may take two lines on a phone */
+.charge-seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.charge-seg-3 span { padding: 4px 6px; text-align: center; line-height: 1.15; font-size: var(--fs-md); }
+.ready-rows { display: grid; gap: 0.85rem; }
+.charge-form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.charge-form-actions > * { flex: 1 1 150px; min-height: 46px; }

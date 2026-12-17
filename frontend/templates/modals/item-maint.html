@@ -1,0 +1,47 @@
+  <div id="itemMaintModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card">
+      <h3 id="itemMaintTitle">Nueva tarea</h3>
+      <input type="hidden" id="itemMaintId" />
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="itemMaintName">Nombre</label>
+          <input type="text" id="itemMaintName" class="form-control" placeholder="p. ej., cambio de aceite y filtro" />
+        </div>
+        <div class="form-group">
+          <label for="itemMaintCat">Categoría</label>
+          <select id="itemMaintCat" class="form-control">
+            <option value="Motor">Motor</option>
+            <option value="Neumáticos">Neumáticos</option>
+            <option value="Frenos">Frenos</option>
+            <option value="Filtros">Filtros</option>
+            <option value="Legal">Legal (ITV)</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="itemMaintKm">Cada cuántos km</label>
+          <input type="number" id="itemMaintKm" class="form-control" placeholder="15000" />
+        </div>
+        <div class="form-group">
+          <label for="itemMaintMonths">Cada cuántos meses</label>
+          <input type="number" id="itemMaintMonths" class="form-control" placeholder="12" />
+        </div>
+        <div class="form-group">
+          <label for="itemMaintLastOdo">Kilómetros de la última vez</label>
+          <input type="number" id="itemMaintLastOdo" class="form-control" placeholder="Vacío = el actual" />
+        </div>
+        <div class="form-group">
+          <label for="itemMaintLastDate">Fecha de la última vez</label>
+          <input type="date" id="itemMaintLastDate" class="form-control" />
+        </div>
+        <div class="form-group full">
+          <label for="itemMaintNotes">Notas</label>
+          <textarea id="itemMaintNotes" class="form-control" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="closeItemMaintModal()">Cancelar</button>
+        <button type="button" class="btn-primary" data-on-click="saveMaintItem()">Guardar</button>
+      </div>
+    </div>
+  </div>

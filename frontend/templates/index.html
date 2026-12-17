@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="{{ lang or 'es' }}" data-car-v="{{ car_version }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EVbro</title>
+  
+  <!-- PWA & Mobile Capabilities -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="EVbro">
+  <link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg">
+  <link rel="alternate icon" type="image/png" href="/static/icons/favicon.png">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  
+  <!-- Leaflet 1.9.4, the published files unchanged (static/vendor/leaflet): no script comes from another host. Its script goes
+       with the others at the end of the body: in the head it held the first paint back. -->
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css?v={{ asset_version }}" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=">
+  
+  <!-- Custom Styles -->
+  <!-- Sheets by area, in cascade order (do not reorder). The server computes ?v=. -->
+  <link rel="stylesheet" href="/static/css/base/tokens.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/base/reset.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/layout/header.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/components/badges.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/components/energy-cards.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/components/modals.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/components/buttons.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/components/forms.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/drives.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/journeys.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/history-list.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/maintenance.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/maintenance-checklist.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/maintenance-plan.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/maintenance-advice.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/vehicle-profile.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/vehicle-documents.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/costs.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/loan.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/expenses.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/refuels.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/fuel-stations.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/charge-stations.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/fuses.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/obd.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/charge-manual.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/timeline.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/stats.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/period-picker.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/parts.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/accounts.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/layout/mobile-nav.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/invoices.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/theme-settings.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/charge-sessions.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/geofence-map.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/layout/sub-nav.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/layout/native-app.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/notifications.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/components/toast.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/components/action-sheet.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/geofences.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/geofence-cards.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/base/touch.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/login.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/layout/mobile-layer.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/comfort.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/share-position.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/accident.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/year-review.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/month-review.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/car-timers.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/news.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/charge-control.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/components/tables-cards.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/components/list-rows.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/home-tiles.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/home-widgets.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/components/figure-tiles.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/sensors.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/car-figure.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/layout/page-head.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/push.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/settings.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/layout/dock-desktop.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/charge-schedule.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/charge-target.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/components/icons.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/live-map.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/layout/desktop.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/layout/touch-rendering.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/passkeys.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/account-access.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/sessions.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/features/legal-notice.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/css/layout/large-text.css?v={{ asset_version }}">   <!-- large text (core/theme-boot.js sets html[data-text="large"]): after the feature sheets, before utilities -->
+  <link rel="stylesheet" href="/static/css/base/utilities.css?v={{ asset_version }}">   <!-- generated by tools/inline_styles.py; goes last: replaces the inline style= attributes -->
+
+  <!-- Theme initialization to prevent flash of wrong theme -->
+  <script src="/static/js/core/theme-boot.js?v={{ asset_version }}"></script>
+  <!-- Language: the dictionary of the account's language (empty for Spanish) and the script that applies it before anything paints (docs/i18n.md) -->
+  <script type="application/json" id="i18nData">{{ i18n_json|safe }}</script>
+  <script src="/static/js/core/i18n.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/error-report.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/helpers.js?v={{ asset_version }}"></script>
+</head>
+<body data-map-tiles="{{ map_tiles }}" data-map-tiles-fallback="{{ map_tiles_fallback }}" data-map-attribution="{{ map_attribution }}" data-extensions="{{ extensions }}">
+  <a class="skip-link" href="#mainContent">Saltar al contenido</a>
+
+  <!-- Offline: the app shows the last saved data (sw.js + core/offline.js) -->
+  <!-- The Ebro cloud has not answered any read for a while (services/cloud_health.py; core/websocket.js shows and hides it) -->
+  <div id="cloudBanner" class="offline-banner cloud-banner" role="status" hidden>La nube del coche no responde<span id="cloudSince"></span>. Los datos pueden llegar tarde y las órdenes, fallar.</div>
+  <div id="offlineBanner" class="offline-banner" role="status" hidden>Sin conexión. Se muestran los últimos datos guardados<span id="offlineSince"></span>.</div>
+
+  <!-- Top Navigation Header (it stays above the page and under the sheets: the order runs page, header, sheet, toast) -->
+  <header class="app-header">
+    <div class="navbar-main">
+      <div class="navbar-left">
+        <!-- a button, so the keyboard reaches it too (accessibility audit M3b: a clickable <div>); it goes to Inicio -->
+        <button type="button" class="brand" data-on-click="switchTab('overview')" aria-label="EVbro: Inicio">
+          <span class="brand-crest">
+            <img src="/static/icons/icon.svg" width="38" height="38" alt="" aria-hidden="true">
+          </span>
+          <span class="brand-copy">
+            <strong>EVbro</strong>
+            <small id="headerVehicleSubtitle">Ebro Auto</small>
+          </span>
+        </button>
+        
+        <div class="vehicle-selector-wrapper">
+          <svg class="vehicle-select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2.1 11.2 2 11.6 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>
+          <select id="vehicleSelector" aria-label="Coche" class="vehicle-select" data-on-change="onVehicleChange(this.value)">
+            <option value="">Cargando coches…</option>
+          </select>
+        </div>
+      </div>
+      
+
+      <!-- Right Action Controls -->
+      <div class="nav-actions">
+        <!-- Install PWA Button -->
+        <button type="button" class="btn-refresh btn-install u-display-none" id="btnInstallApp" data-on-click="installPWA()" title="Instalar la aplicación en este dispositivo" aria-label="Instalar la aplicación en este dispositivo">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span class="action-btn-text">Instalar</span>
+        </button>
+
+        <!-- Account Status Button -->
+        <button type="button" class="nav-btn btn-account" id="btnAccountStatus" data-on-click="openAccountModal()" title="Gestionar la cuenta del coche" aria-label="Gestionar la cuenta del coche">
+          <span class="account-dot" id="accountStatusDot"></span>
+          <span id="accountBtnText" class="account-btn-label">Conectar cuenta</span>
+        </button>
+
+        <!-- Notification Center Button -->
+        <button type="button" class="nav-btn nav-icon-btn u-position-relative" id="btnNotificationsBell" data-on-click="openNotificationsModal()" title="Avisos" aria-label="Avisos">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span class="notif-badge-dot" id="headerNotifDot"></span>
+        </button>
+
+        <!-- Refresh telemetry -->
+        <button type="button" class="btn-refresh" id="btnPollNow" data-on-click="pollCurrentVehicle()" title="Actualizar ahora" aria-label="Actualizar ahora">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+          <span class="action-btn-text">Actualizar</span>
+        </button>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- DESKTOP sidebar (mouse, ≥ 769 px): every section, also the ones that live in «Más» on the phone.
+       Not shown on touch (the bottom dock rules). See css/layout/desktop.css. -->
+  <aside class="desktop-sidebar" id="desktopSidebar" aria-label="Secciones">
+    <div class="side-group">
+      <span class="side-group-label">Coche</span>
+      <button type="button" class="side-item active" data-tab="overview" data-on-click="switchTab('overview')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>Inicio</span></button>
+      <button type="button" class="side-item" data-tab="charges" data-on-click="switchTab('charges')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span>Carga</span></button>
+      <button type="button" class="side-item" data-tab="climate" data-on-click="switchTab('climate')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"></path></svg><span>Confort</span></button>
+    </div>
+    <div class="side-group">
+      <span class="side-group-label">Historial</span>
+      <button type="button" class="side-item" data-tab="stats" data-feature="stats" data-on-click="switchTab('stats')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-5 4 3 5-7"></path></svg><span>Estadísticas</span></button>
+      <button type="button" class="side-item" data-tab="timeline" data-on-click="switchTab('timeline')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M11 7v4l2.5 1.5"></path></svg><span>Cronología</span></button>
+      <button type="button" class="side-item" data-tab="drives" data-on-click="switchTab('drives')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Viajes</span></button>
+      <button type="button" class="side-item" data-tab="refuels" data-on-click="switchTab('refuels')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path><path d="M3 22h12M5 10h8"></path><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0v-7l-2.5-2.5"></path></svg><span>Repostajes</span></button>
+      <button type="button" class="side-item" data-tab="maintenance" data-feature="maintenance" data-on-click="switchTab('maintenance')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg><span>Mantenimiento</span></button>
+      <button type="button" class="side-item" data-tab="expenses" data-feature="costs" data-on-click="switchTab('expenses')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg><span>Gastos</span></button>
+      <button type="button" class="side-item" data-tab="costs" data-feature="costs" data-on-click="switchTab('costs')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg><span>Costes</span></button>
+    </div>
+    <div class="side-group">
+      <span class="side-group-label">Gestión</span>
+      <button type="button" class="side-item" data-tab="vehicle" data-on-click="switchTab('vehicle')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17H3v-5l2-5h12l3 5v5h-2"></path><circle cx="7.5" cy="17" r="2"></circle><circle cx="16.5" cy="17" r="2"></circle><path d="M5 12h14"></path></svg><span>Coches</span></button>
+      <button type="button" class="side-item needs-edit" data-feature="book" data-on-click="CarBook.open()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M9 7h7M9 11h5"></path></svg><span>Libro del coche</span></button>
+      <button type="button" class="side-item" data-tab="geofences" data-on-click="switchTab('geofences')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Geocercas</span></button>
+      <button type="button" class="side-item" data-tab="settings" data-on-click="switchTab('settings')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>Ajustes</span></button>
+    </div>
+    <div class="side-group side-group-bottom">
+      <button type="button" class="side-item" data-on-click="switchTab('sensors')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg><span>Sensores</span></button>
+      <button type="button" class="side-item" data-tab="obd" data-on-click="switchTab('obd')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-2 9H6z"></path><path d="M8 11v3M12 11v3M16 11v3"></path><path d="M9 8V5h6v3"></path></svg><span>Lectura OBD</span></button>
+    </div>
+  </aside>
+
+  <!-- Main Content Container -->
+  <main class="container" id="mainContent" tabindex="-1">
+    <h1 class="visually-hidden">EVbro</h1>
+
+    <!-- ==================== TAB 1: LIVE OVERVIEW ==================== -->
+    <!-- ==================== TAB 1: INICIO (HOME / OVERVIEW) ==================== -->
+{% include "tabs/overview.html" %}
+
+    <!-- ==================== TAB 2: TRIPS (DRIVES) ==================== -->
+{% include "tabs/drives.html" %}
+
+    <!-- ==================== TAB 2: ENERGY (CHARGES & BATTERY) ==================== -->
+{% include "tabs/charges.html" %}
+
+    <!-- ==================== TAB 3: CLIMATE CONTROL ==================== -->
+{% include "tabs/climate.html" %}
+
+    <!-- ==================== TAB 4: MORE MENU ==================== -->
+{% include "tabs/more.html" %}
+
+    <!-- ==================== TAB 4: MAINTENANCE ==================== -->
+{% include "tabs/maintenance.html" %}
+
+    <!-- ==================== STATISTICS ==================== -->
+{% include "tabs/stats.html" %}
+
+    <!-- ==================== TIMELINE AND SEARCH ==================== -->
+{% include "tabs/timeline.html" %}
+
+    <!-- ==================== EXPENSES ==================== -->
+{% include "tabs/expenses.html" %}
+
+    <!-- ==================== REFUELS ==================== -->
+{% include "tabs/refuels.html" %}
+
+    <!-- ==================== COSTS ==================== -->
+{% include "tabs/costs.html" %}
+
+    <!-- ==================== TAB 5: GEOFENCES ==================== -->
+{% include "tabs/geofences.html" %}
+
+    <!-- ==================== TAB 6: SETTINGS ==================== -->
+{% include "tabs/vehicle.html" %}
+
+{% include "tabs/settings.html" %}
+{% include "tabs/sensors.html" %}
+{% include "tabs/obd.html" %}
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal: sign in / manage the Ebro account -->
+{% include "modals/account.html" %}
+
+  <!-- Modal: change the password of the Ebro account in the Ebro cloud (POST /api/account/ebro-password) -->
+{% include "modals/ebro-password.html" %}
+
+  <!-- Modal: change the car-control PIN IN THE EBRO CLOUD (POST /api/account/ebro-pin); not EVbro's stored copy («Cambiar» next to it) -->
+{% include "modals/ebro-pin.html" %}
+
+  <!-- Modal: reset the Ebro password or PIN with a code by SMS; the cloud asks for a puzzle first (features/account.js, core/ebro_reset.py) -->
+{% include "modals/ebro-reset.html" %}
+
+  <!-- Modal to confirm a command with the PIN -->
+{% include "modals/pin.html" %}
+
+  <!-- App dialog (replaces the browser's alert / confirm / prompt; core/feedback.js) -->
+{% include "modals/app-dialog.html" %}
+
+  <!-- Modal: edit trip -->
+{% include "modals/edit-drive.html" %}
+
+  <!-- Modal: trip route (Leaflet map with the GPS route) -->
+{% include "modals/route-map.html" %}
+
+  <!-- Modal: log a completed maintenance service -->
+{% include "modals/complete-maint.html" %}
+
+
+  <!-- Modal: cost and energy of a charge -->
+{% include "modals/charge-cost.html" %}
+
+
+  <!-- Modal: log a passed ITV -->
+{% include "modals/maint-itv.html" %}
+
+  <!-- Modal: one-off intervention (no interval) -->
+{% include "modals/maint-event.html" %}
+
+
+  <!-- Modal: linked account -->
+{% include "modals/member.html" %}
+
+  <!-- Modal: car without an Ebro account -->
+{% include "modals/manual-vehicle.html" %}
+
+  <!-- Modal: part or consumable -->
+  <!-- The phone's bottom bar: which sections sit between Inicio and Más (features/dock.js) -->
+{% include "modals/dock.html" %}
+
+  <!-- Inicio: add a widget (features/home-widgets.js) -->
+{% include "modals/home-add.html" %}
+
+{% include "modals/part.html" %}
+
+  <!-- Modal: expense -->
+  <!-- Long journey: create and edit -->
+{% include "modals/journey.html" %}
+
+  <!-- Long journey: detail -->
+{% include "modals/journey-detail.html" %}
+
+  <!-- Fuse boxes of the car (features/fuses.js) -->
+{% include "modals/fuses.html" %}
+  <!-- «Elegir sensores» of Lectura OBD (features/obd.js; only with the «obd» preview) -->
+{% include "modals/obd-pick.html" %}
+
+{% include "modals/expense.html" %}
+
+  <!-- Modal: refuel -->
+  <!-- Car book: pick sections and download the PDF -->
+{% include "modals/book.html" %}
+
+  <!-- Accident statement: the steps of the form, signatures and the other driver's QR (features/accident-report.js) -->
+{% include "modals/accident.html" %}
+
+  <!-- Modal: a refuel, detected or added by hand (features/refuels.js) -->
+{% include "modals/refuel.html" %}
+
+  <!-- Modal: refuels from a spreadsheet, in three steps; nothing is stored before the last one (features/refuels.js) -->
+{% include "modals/data-import.html" %}
+
+  <!-- Modal: a charge written down by the user (features/charge-manual.js). Only the kWh are required -->
+{% include "modals/charge-manual.html" %}
+
+  <!-- Modal: charges from a spreadsheet, in three steps; nothing is stored before the last one (features/charge-manual.js) -->
+
+  <!-- Modal: add / edit a maintenance item -->
+{% include "modals/item-maint.html" %}
+
+  <!-- Modal: log an official EBRO service -->
+{% include "modals/register-official-revision.html" %}
+
+  <!-- Modal: invoice and document viewer -->
+{% include "modals/invoice-viewer.html" %}
+
+  <!-- Modal: geofence settings (simplified and fully responsive) -->
+{% include "modals/geofence.html" %}
+
+  <!-- Modal: full catalogue of sensors and cables (Home Assistant / Chery cloud) -->
+
+  <!-- Modal: notification and alert centre -->
+{% include "modals/notifications-center.html" %}
+
+  <!-- Modal: vehicle settings / customisation -->
+
+  <!-- Native Bottom Action Sheet for Direct Vehicle Controls -->
+  <div id="nativeActionSheetModal" class="action-sheet-overlay" data-outside="close" role="dialog" aria-modal="true" aria-labelledby="actionSheetTitle" aria-describedby="actionSheetSubtitle">
+    <div class="action-sheet-card" tabindex="-1" data-initial-focus="">
+      <div class="action-sheet-drag-handle"></div>
+      <div class="action-sheet-header">
+        <h3 class="action-sheet-title" id="actionSheetTitle">Control del coche</h3>
+        <p class="action-sheet-subtitle" id="actionSheetSubtitle">Selecciona una acción inmediata</p>
+      </div>
+      <div class="action-sheet-actions" id="actionSheetButtonsContainer">
+        <!-- Filled dynamically for the trunk, windows, sunroof, etc. -->
+      </div>
+      <button type="button" class="action-sheet-cancel" data-on-click="closeActionSheet()" data-dismiss="">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Floating Dynamic Island Toast Container -->
+  <div id="appToastContainer" class="app-toast-container" role="status" aria-live="polite"></div>
+  <div id="srStatus" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <!-- Bottom bar on touch screens: Inicio and Más fixed, the sections in between chosen by the account (features/dock.js) -->
+  <nav class="native-bottom-dock" aria-label="Secciones">
+    <button type="button" class="dock-item active" id="mobTabOverview" data-on-click="switchTab('overview')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Inicio</span>
+    </button>
+    <button type="button" class="dock-item" id="mobTabCharges" data-on-click="switchTab('charges')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+      <span>Carga</span>
+    </button>
+    <button type="button" class="dock-item" id="mobTabClimate" data-on-click="switchTab('climate')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"/></svg>
+      <span>Confort</span>
+    </button>
+    <button type="button" class="dock-item" id="mobTabMore" data-on-click="switchTab('more')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+      <span>Más</span>
+    </button>
+  </nav>
+
+  <!-- ==================== SIGN-IN ==================== -->
+  <!-- a named, modal dialog: the app behind is not read while signing in (accessibility audit B2, M6d) -->
+  <div id="authOverlay" class="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="/static/icons/icon.svg" width="40" height="40" alt="" class="auth-logo">
+        <span class="auth-brand-copy"><span data-i18n-skip>EVbro</span><small class="auth-tagline">El compañero de tu coche</small></span>
+      </div>
+      <h2 id="authTitle">Iniciar sesión</h2>
+      <p id="authSubtitle" class="auth-sub"></p>
+      <form id="authForm" novalidate>
+        <label class="auth-field">
+          <span>Usuario</span>
+          <input type="text" id="authUsername" autocomplete="username" autocapitalize="off" spellcheck="false" />
+        </label>
+        <label class="auth-field">
+          <span>Contraseña</span>
+          <input type="password" id="authPassword" autocomplete="current-password" />
+        </label>
+        <div id="authError" class="auth-error" role="alert" hidden></div>
+        <button type="submit" id="authSubmit" class="btn-primary">Entrar</button>
+      </form>
+      <div class="auth-passkey" id="authPasskeyRow" hidden>
+        <span class="auth-or">o</span>
+        <button type="button" id="authPasskey" class="btn-secondary">
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+          Entrar con huella
+        </button>
+      </div>
+      <p class="auth-switch" id="authForgotRow" hidden><button type="button" id="authForgotLink" class="link-btn">¿Olvidaste la contraseña?</button></p>
+      <!-- «¿Olvidaste la contraseña?»: a link by e-mail to the address the account set (services/password_reset.py) -->
+      <form id="authForgotForm" class="auth-alt" novalidate hidden>
+        <label class="auth-field">
+          <span>Usuario o email</span>
+          <input type="text" id="authForgotLogin" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="254" />
+        </label>
+        <div id="authForgotError" class="auth-error" role="alert" hidden></div>
+        <p class="auth-sub" id="authForgotSent" role="status" hidden>Si la cuenta existe y tiene email, te llegará un enlace en unos minutos (mira también en spam). Vale 30 minutos y una sola vez.</p>
+        <button type="submit" id="authForgotSubmit" class="btn-primary">Enviar el enlace</button>
+        <p class="auth-switch"><button type="button" class="link-btn" data-auth-back>Volver a entrar</button></p>
+      </form>
+      <!-- The link of the e-mail opens the app with #reset=…: the new password -->
+      <form id="authResetForm" class="auth-alt" novalidate hidden>
+        <label class="auth-field">
+          <span>Contraseña nueva</span>
+          <input type="password" id="authResetNew" autocomplete="new-password" />
+        </label>
+        <label class="auth-field">
+          <span>Repite la contraseña nueva</span>
+          <input type="password" id="authResetNew2" autocomplete="new-password" />
+        </label>
+        <div id="authResetError" class="auth-error" role="alert" hidden></div>
+        <button type="submit" id="authResetSubmit" class="btn-primary">Cambiar la contraseña</button>
+        <p class="auth-switch"><button type="button" class="link-btn" data-auth-back>Volver a entrar</button></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: change the EVbro password -->
+{% include "modals/password.html" %}
+
+  <!-- Modal: the e-mail the password-reset links go to (asks for the password) -->
+{% include "modals/email.html" %}
+{% include "modals/share.html" %}
+{% include "modals/fuel-discounts.html" %}
+{% include "modals/loan.html" %}
+{% include "modals/year-review.html" %}
+{% include "modals/month-review.html" %}
+{% include "modals/car-timer.html" %}
+{% include "modals/review-share.html" %}
+
+  <!-- Deleting the account (Ajustes → Cuenta): asks for the username typed by hand and for the password -->
+{% include "modals/account-delete.html" %}
+
+  <!-- «Qué tiene acceso a tu cuenta»: after the password changes, and from Ajustes → Cuenta (features/account-access.js) -->
+{% include "modals/account-access.html" %}
+
+  <!-- The notice screen, once: the version of /legal not yet acknowledged, and whose account a member account is (features/legal-notice.js) -->
+{% include "modals/privacy-notice.html" %}
+
+  <!-- Custom App JS -->
+  <!-- Classic scripts (shared global scope): the order matters. core/ = app foundation; features/ = one feature per file.
+       The server computes ?v= (content hash): it only changes when the frontend changes. -->
+  <script src="/static/vendor/leaflet/leaflet.js?v={{ asset_version }}" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
+  <script src="/static/js/core/auth.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/state.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/icons.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/feedback.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/modals.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/offline.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/action-names.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/actions.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/pwa.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/navigation.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/map.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/vehicles.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/telemetry.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/commands.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/websocket.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/history-list.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/period-picker.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/drives.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/journeys.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/maintenance.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/maintenance-official.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/maintenance-advice.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/maintenance-invoices.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/charge-sessions.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/charge-charts.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/drive-chart.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/charge-manual.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/data-import.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/geofences.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/account.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/notifications.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/theme.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/polling.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/sensors.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/car-channel.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/vehicle-profile.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/access-ui.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/accounts.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/parts.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/vehicle-documents.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/expenses.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/refuels.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/fuel-stations.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/fuel-discounts.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/charge-stations.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/fuses.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/obd.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/update-notice.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/account-zone.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/timeline.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/stats.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/costs.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/loan.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/bootstrap.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/ui.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/comfort.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/climate-schedule.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/departure.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/share-position.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/accident-form.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/accident-report.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/review-share.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/year-review.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/month-review.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/car-timers.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/news.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/traccar.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/account-data.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/account-access.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/car-book.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/charge-control.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/home.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/home-widgets.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/app-shortcuts.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/dock.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/car-figure.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/push.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/passkeys.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/sessions.js?v={{ asset_version }}"></script>
+  <script src="/static/js/features/legal-notice.js?v={{ asset_version }}"></script>
+  <!-- Last: this installation's own extensions, if it has any (app/extensions; none in the public repository) -->
+  <script src="/static/js/core/extensions.js?v={{ asset_version }}"></script>
+</body>
+</html>

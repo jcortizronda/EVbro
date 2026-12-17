@@ -1,0 +1,44 @@
+  <div id="registerOfficialRevisionModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card">
+      <h3>Registrar revisión oficial</h3>
+      <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-bottom-1p25rem">
+        Se guarda en el historial y el plan pasa a la revisión siguiente.
+      </p>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="regRevInterval">Revisión que has hecho</label>
+          <select id="regRevInterval" class="form-control" data-on-change="onRevisionIntervalSelectChange(this.value)"></select>
+        </div>
+        <div class="form-group">
+          <label for="regRevOdo">Kilómetros</label>
+          <input type="number" id="regRevOdo" step="0.1" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="regRevDate">Fecha</label>
+          <input type="date" id="regRevDate" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="regRevCost">Coste (€)</label>
+          <input type="number" id="regRevCost" step="0.01" class="form-control" placeholder="Ej. 185.00" />
+        </div>
+        <div class="form-group">
+          <label for="regRevWorkshop">Taller</label>
+          <input type="text" id="regRevWorkshop" class="form-control" value="" />
+        </div>
+        <div class="form-group full">
+          <label for="regRevNotes">Notas</label>
+          <textarea id="regRevNotes" class="form-control" rows="2" placeholder="Ej. Sustituido aceite 0W-20, filtro y arandela. Niveles correctos."></textarea>
+        </div>
+        <div class="form-group full" id="regRevPartsBox"></div>
+        <div class="form-group full">
+          <label for="regRevInvoice">Factura (PDF o imagen, opcional)</label>
+          <input type="file" id="regRevInvoice" class="form-control" accept=".pdf,image/png,image/jpeg,image/webp" />
+          <small class="u-color-var-text-muted_font-size-var-fs-sm">Hasta 15 MB.</small>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="closeRegisterOfficialRevisionModal()">Cancelar</button>
+        <button type="button" class="btn-primary" data-on-click="submitOfficialRevision()">Guardar</button>
+      </div>
+    </div>
+  </div>

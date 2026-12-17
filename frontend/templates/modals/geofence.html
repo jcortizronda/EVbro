@@ -1,0 +1,141 @@
+  <div id="geofenceModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card">
+      <h3 id="geofenceModalTitle">Nueva geocerca</h3>
+
+      <input type="hidden" id="gfId" value="" />
+
+      <!-- Built with the common pieces (dialogs audit V29): .form-grid / .form-group / <label for>, the theme's tokens and the switch -->
+      <div class="form-grid gf-form">
+        <div class="form-group full">
+          <label for="gfName">Nombre</label>
+          <input type="text" id="gfName" class="form-control" placeholder="Ej. Casa, Trabajo, Cargador…" />
+        </div>
+
+        <!-- Search box and shortcuts -->
+        <div class="form-group full">
+          <div class="gf-search">
+            <div class="gf-search-field">
+              <input type="text" id="gfAddressSearchInput" aria-label="Buscar dirección" class="form-control" placeholder="Buscar dirección o ciudad…" data-on-enter="searchGeofenceLocation()" />
+              <span class="gf-search-ico" aria-hidden="true"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+              <div id="gfSearchResultsList" class="geofence-search-dropdown u-display-none"></div>
+            </div>
+            <button type="button" class="btn-secondary" data-on-click="searchGeofenceLocation()">Buscar</button>
+          </div>
+          <div class="gf-shortcuts">
+            <button type="button" class="btn-secondary" data-on-click="centerGeofenceOnCar()">Coche</button>
+            <button type="button" class="btn-secondary" data-on-click="centerGeofenceOnUserLocation()">Mi ubicación</button>
+          </div>
+        </div>
+
+        <!-- Interactive map, with the address of the point under it -->
+        <div class="form-group full">
+          <div class="geofence-modal-map-wrapper gf-map">
+            <div id="geofenceModalMap"></div>
+            <div id="gfMapAddressPill" class="geofence-address-pill">
+              <span class="gf-address" id="gfAddressText">Toca el mapa para ubicar</span>
+              <span class="gf-coords" id="gfCoordsBadge"></span>
+            </div>
+          </div>
+          <input type="hidden" id="gfLat" />
+          <input type="hidden" id="gfLon" />
+        </div>
+
+        <!-- Radius -->
+        <div class="form-group full">
+          <div class="gf-radius-head">
+            <label for="gfRadiusSlider">Radio</label>
+            <span class="gf-radius-value"><span id="gfRadiusDisplay">100</span> m</span>
+          </div>
+          <div class="gf-radius">
+            <span>25 m</span>
+            <input type="range" id="gfRadiusSlider" aria-label="Radio (m)" min="25" max="1500" step="25" value="100" class="form-range" data-on-input="onGeofenceRadiusSlider(this.value)" />
+            <span>1,5 km</span>
+          </div>
+          <input type="hidden" id="gfRadius" value="100" />
+        </div>
+
+        <!-- Charging point and the alerts of this geofence (each one decides; the account's alert switches filter on top) -->
+        <div class="form-group full gf-switches">
+          <label class="switch-row" for="gfIsCharging">
+            <span>Punto de carga</span>
+            <span class="ios-switch"><input type="checkbox" id="gfIsCharging" data-on-change="toggleGeofenceChargingOptions()" /><span class="ios-slider"></span></span>
+          </label>
+          <label class="switch-row" for="gfNotifyEnter">
+            <span>Avisar al entrar</span>
+            <span class="ios-switch"><input type="checkbox" id="gfNotifyEnter" checked /><span class="ios-slider"></span></span>
+          </label>
+          <label class="switch-row" for="gfNotifyExit">
+            <span>Avisar al salir</span>
+            <span class="ios-switch"><input type="checkbox" id="gfNotifyExit" checked /><span class="ios-slider"></span></span>
+          </label>
+        </div>
+
+        <!-- Electricity cost, only for a charging point (geofences.js shows it) -->
+        <div class="gf-tariff u-display-none" id="gfChargingOptionsSection">
+          <div class="form-group">
+            <label for="gfCostMode">Tarifa</label>
+            <select id="gfCostMode" class="form-control" data-on-change="onGeofenceCostModeChange()">
+              <option value="fixed">Tarifa fija (€/kWh)</option>
+              <option value="free">Gratis</option>
+              <option value="time_of_use">Por horas (2.0TD: valle, llano y punta)</option>
+              <option value="pvpc">PVPC (precio regulado por horas)</option>
+            </select>
+          </div>
+
+          <!-- Panel 1: fixed -->
+          <div id="gfModeFixedPanel">
+            <div class="form-group">
+              <label for="gfCostPerKwh">Precio (€/kWh)</label>
+              <input type="number" step="0.001" id="gfCostPerKwh" class="form-control" placeholder="0.150" value="0.150" />
+            </div>
+          </div>
+
+          <!-- Panel 2: free -->
+          <p class="vp-hint u-display-none" id="gfModeFreePanel">Las cargas aquí cuentan como gratis.</p>
+
+          <!-- Panel 3: 2.0TD time-of-use -->
+          <div class="u-display-none" id="gfModeTouPanel">
+            <div class="gf-cols gf-cols-3">
+              <div class="form-group">
+                <label for="gfCostValle">Valle (€)</label>
+                <input type="number" step="0.001" id="gfCostValle" class="form-control" placeholder="0.080" value="0.080" />
+              </div>
+              <div class="form-group">
+                <label for="gfCostLlano">Llano (€)</label>
+                <input type="number" step="0.001" id="gfCostLlano" class="form-control" placeholder="0.140" value="0.140" />
+              </div>
+              <div class="form-group">
+                <label for="gfCostPunta">Punta (€)</label>
+                <input type="number" step="0.001" id="gfCostPunta" class="form-control" placeholder="0.220" value="0.220" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: regulated PVPC -->
+          <div class="u-display-none" id="gfModePvpcPanel">
+            <div class="gf-cols">
+              <div class="form-group">
+                <label for="gfPvpcZone">Zona</label>
+                <select id="gfPvpcZone" class="form-control">
+                  <option value="Peninsula">Península</option>
+                  <option value="Canarias">Canarias</option>
+                  <option value="Baleares">Baleares</option>
+                  <option value="Ceuta">Ceuta</option>
+                  <option value="Melilla">Melilla</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="gfCostMargin">Margen (€/kWh)</label>
+                <input type="number" step="0.001" id="gfCostMargin" class="form-control" placeholder="0.000" value="0.000" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="closeGeofenceModal()">Cancelar</button>
+        <button type="button" class="btn-primary" data-on-click="submitGeofenceModal()">Guardar</button>
+      </div>
+    </div>
+  </div>

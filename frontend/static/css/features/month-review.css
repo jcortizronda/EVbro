@@ -1,0 +1,84 @@
+/* EVbro — «Tu mes» (features/month-review.js) and the window that shows a picture before sharing it (features/review-share.js).
+   The window, the deck and the dots are «Tu año»'s (features/year-review.css); this adds the charts. Chart colours are the chart
+   tokens (tokens.css): electric, petrol and «no data»; the accent only draws one-series charts. */
+.modal-card h3.mr-title { text-align: center; font-size: var(--fs-lg); }
+/* With large text a long title wraps instead of pushing the buttons out (.modal-card h3 does not shrink) */
+.modal-card .year-head h3 { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.year-head .icon-btn { flex-shrink: 0; }
+.year-head .icon-btn:disabled { opacity: 0.3; }
+.mr-deck .year-slide { justify-content: flex-start; min-height: 430px; position: relative; overflow: hidden; }
+/* Each card is a poster in EVbro's colours (the website's: night navy, blue, cyan and violet), the same in the light and the dark
+   theme, so the page's colours are set again inside it: light text, and the dark theme's chart colours, which read on navy. */
+.mr-deck { background: #080c18; border-color: #222b48; }
+.mr-deck .year-slide { --text-primary: #f4f7ff; --text-secondary: rgba(234, 240, 255, 0.76); --border-color: rgba(234, 240, 255, 0.16);
+  --surface-secondary: rgba(255, 255, 255, 0.07); --chart-ev: #30d158; --chart-fuel: #ff9f0a; --chart-neutral: #8490b0;
+  --accent-bright: #35d6f0; color: var(--text-primary);
+  background: radial-gradient(120% 75% at 0% 0%, rgba(31, 79, 224, 0.9), transparent 62%),
+    radial-gradient(90% 60% at 100% 100%, rgba(122, 61, 240, 0.6), transparent 68%), #0b1020; }
+.mr-deck .mr-tone-ev { background: radial-gradient(120% 75% at 0% 0%, rgba(21, 128, 61, 0.85), transparent 62%),
+    radial-gradient(90% 60% at 100% 100%, rgba(53, 214, 240, 0.42), transparent 68%), #07141a; }
+.mr-deck .mr-tone-fuel { background: radial-gradient(120% 75% at 0% 0%, rgba(122, 61, 240, 0.75), transparent 62%),
+    radial-gradient(90% 60% at 100% 100%, rgba(255, 159, 10, 0.4), transparent 68%), #110d1f; }
+.mr-deck .mr-tone-violet { background: radial-gradient(120% 75% at 0% 0%, rgba(122, 61, 240, 0.9), transparent 62%),
+    radial-gradient(90% 60% at 100% 100%, rgba(31, 79, 224, 0.6), transparent 68%), #0d0b20; }
+.mr-deck .year-label { color: var(--accent-bright); }
+.yr-year { font-size: clamp(4rem, 24vw, 6.2rem); }
+.yr-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+.yr-tile { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1); min-width: 0; }
+.yr-tile b { font-size: 1.9rem; font-weight: 800; line-height: 1.1; color: var(--text-primary); overflow-wrap: anywhere; }
+.yr-tile span { color: var(--text-secondary); font-size: var(--fs-sm, 0.85rem); }
+.mr-kick { font-size: var(--fs-sm, 0.8rem); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.mr-big { hyphens: auto; font-size: clamp(2.4rem, 12vw, 3.4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--text-primary);
+  overflow-wrap: anywhere; }
+.mr-big small, .mr-mid small { font-size: 0.45em; color: var(--text-secondary); font-weight: 700; }
+.mr-mid { font-size: 2.2rem; font-weight: 800; line-height: 1.1; color: var(--text-primary); }
+.mr-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 8px; }
+.mr-row b { font-size: 1.6rem; color: var(--text-primary); }
+.mr-row span { color: var(--text-secondary); font-size: var(--fs-base); }
+.mr-h { font-weight: 700; color: var(--text-primary); margin: 14px 0 6px; }
+.year-slide p.mr-small { font-size: var(--fs-sm, 0.85rem); }
+.mr-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.mr-chart text { font-family: inherit; }
+.mr-axis { font-size: 11px; fill: var(--text-secondary); }
+.mr-bar-val { font-size: 13px; font-weight: 700; fill: var(--text-primary); }
+.mr-cal-on { fill: var(--accent-bright); }
+.mr-cal-off { fill: var(--surface-secondary); stroke: var(--border-color); stroke-width: 1; }
+.mr-cal-top { stroke: var(--text-primary); stroke-width: 2.5; }
+.mr-cal-num { font-size: 13px; font-weight: 600; fill: var(--text-secondary); }
+.mr-cal-num-strong { font-size: 13px; font-weight: 700; fill: #081026; }     /* dark ink on the cyan of a busy day */
+.mr-ev { fill: var(--chart-ev); background: var(--chart-ev); }
+.mr-fuel { fill: var(--chart-fuel); background: var(--chart-fuel); }
+.mr-unknown { fill: var(--chart-neutral); background: var(--chart-neutral); }
+.mr-empty { fill: var(--border-color); }
+.mr-acc { fill: var(--accent-bright); }
+.mr-week { fill: var(--chart-neutral); fill-opacity: 0.55; }
+.mr-hit { fill: transparent; }
+.mr-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: var(--fs-sm, 0.85rem); color: var(--text-secondary); }
+.mr-legend i { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.mr-donut-row { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+.mr-donut { flex: 0 0 auto; width: min(42%, 170px); height: auto; }
+.mr-donut circle { fill: none; stroke-linecap: round; }
+.mr-ring-ev { stroke: var(--chart-ev); }
+.mr-ring-fuel { stroke: var(--chart-fuel); }
+.mr-donut-big { font-size: 34px; font-weight: 800; fill: var(--text-primary); }
+.mr-donut-small { font-size: 14px; fill: var(--text-secondary); }
+.mr-delta { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 12px; font-weight: 700; font-size: var(--fs-sm, 0.85rem); }
+.mr-delta.is-good { color: var(--chart-ev); background: color-mix(in srgb, var(--chart-ev) 15%, transparent); }
+.mr-delta.is-bad { color: var(--chart-fuel); background: color-mix(in srgb, var(--chart-fuel) 15%, transparent); }
+.mr-saving { margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, var(--chart-ev) 13%, transparent); }
+.mr-saving-big { font-size: 2rem; font-weight: 800; color: var(--chart-ev); }
+.mr-saving p { margin: 2px 0 0; }
+.mr-cmp { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 10px; font-size: var(--fs-sm, 0.85rem);
+  color: var(--text-secondary); }
+.mr-cmp b { color: var(--text-primary); white-space: nowrap; }
+.mr-cmp b.mr-muted { color: var(--text-secondary); font-weight: 600; }
+.mr-cmp-track { display: block; width: 100%; height: 14px; }
+
+.rs-sheet { max-width: 460px; }
+.rs-note { margin: 0; color: var(--text-secondary); font-size: var(--fs-sm, 0.85rem); }
+.rs-preview { display: block; width: 100%; max-width: 360px; margin: 4px auto; border-radius: 14px; aspect-ratio: 4 / 5; background: #0b0d12; }
+.rs-options-title { font-weight: 700; margin-top: 4px; }
+.rs-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 4px 0;
+  border-bottom: 1px solid var(--border-color); cursor: pointer; }
+.rs-option:last-child { border-bottom: 0; }

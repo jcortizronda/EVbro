@@ -1,0 +1,15 @@
+  <div id="dockModal" class="modal-overlay" data-outside="close">
+    <div class="modal-card">
+      <h3>Barra inferior</h3>
+      <p class="vp-hint">Elige hasta 4 secciones para el centro.</p>
+      <div class="dock-edit-label">En la barra</div>
+      <div id="dockChosen" class="dock-edit-list"></div>
+      <div class="dock-edit-label">Para añadir</div>
+      <p class="vp-hint dock-full" id="dockFull" hidden>La barra ya tiene 6 iconos: quita uno para añadir otro.</p>
+      <div id="dockFree" class="dock-edit-list"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary is-apart" data-on-click="Dock.reset()">Restablecer</button>
+        <button type="button" class="btn-primary" data-on-click="Dock.close()">Hecho</button>
+      </div>
+    </div>
+  </div>

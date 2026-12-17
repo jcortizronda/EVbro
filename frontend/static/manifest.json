@@ -1,0 +1,101 @@
+{
+  "name": "EVbro — El compañero de tu coche",
+  "short_name": "EVbro",
+  "description": "EVbro, el compañero de tu coche Ebro: telemetría en directo, viajes, control remoto, mantenimiento y costes, sin suscripciones. Proyecto independiente: no es de Ebro ni de Chery.",
+  "start_url": "/",
+  "id": "/",
+  "display": "standalone",
+  "background_color": "#0a0e17",
+  "theme_color": "#000000",
+  "orientation": "any",
+  "lang": "es",
+  "categories": [
+    "auto",
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cerrar el coche",
+      "short_name": "Cerrar",
+      "description": "Abre EVbro y pide confirmación para cerrar el coche.",
+      "url": "/?go=lock",
+      "icons": [
+        {
+          "src": "/static/icons/shortcut-lock.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Encender el clima",
+      "short_name": "Clima",
+      "description": "Abre Confort y pide confirmación para encender el clima.",
+      "url": "/?go=climate_on",
+      "icons": [
+        {
+          "src": "/static/icons/shortcut-climate.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Carga",
+      "short_name": "Carga",
+      "description": "Batería, carga y carga programada.",
+      "url": "/?go=charges",
+      "icons": [
+        {
+          "src": "/static/icons/shortcut-energy.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Viajes",
+      "short_name": "Viajes",
+      "description": "Los últimos viajes del coche.",
+      "url": "/?go=drives",
+      "icons": [
+        {
+          "src": "/static/icons/shortcut-trips.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ]
+}

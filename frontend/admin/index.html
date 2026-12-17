@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>EVbro · Consola de administración</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"></span><strong>EVbro</strong><span class="sub">Consola de administración</span></div>
+    <div class="who" id="who" hidden>
+      <span id="whoName"></span>
+      <select id="adminLanguage" class="lang" data-i18n-skip title="Idioma" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select>
+      <button type="button" class="ghost" id="btnPassword">Cambiar contraseña</button>
+      <span class="who-gap" aria-hidden="true"></span>
+      <button type="button" class="logout" id="btnLogout">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sign-in -->
+    <section id="viewAuth" class="card narrow" hidden>
+      <h1 id="authTitle">Iniciar sesión</h1>
+      <p class="hint" id="authHint"></p>
+      <form id="authForm" novalidate>
+        <label id="rowCode" hidden><span>Código de configuración</span><input id="authCode" autocomplete="off" spellcheck="false"></label>
+        <label><span>Usuario</span><input id="authUser" autocomplete="username" spellcheck="false"></label>
+        <label><span>Contraseña</span><input id="authPass" type="password" autocomplete="current-password"></label>
+        <label id="rowPass2" hidden><span>Repite la contraseña</span><input id="authPass2" type="password" autocomplete="new-password"></label>
+        <fieldset class="choices" id="rowCatalog" hidden>
+          <legend>Catálogo de consumibles</legend>
+          <p class="hint">Qué aceite, filtros, escobillas o neumáticos lleva cada coche. Lo puedes cambiar después en la consola («Origen del catálogo de este servidor»).</p>
+          <label class="choice"><input type="radio" name="setupCatalog" value="online" checked><span><strong>El del proyecto, en línea</strong> (recomendado). Se descarga a diario el catálogo que comparten los propietarios, y las piezas que propongan tus usuarios llegan también a él, sin su nombre. Este servidor se da de alta solo en <span id="setupCatalogServer">el catálogo del proyecto</span>.</span></label>
+          <label class="choice"><input type="radio" name="setupCatalog" value="own"><span><strong>No conectar.</strong> Este servidor no se conecta a nadie.</span></label>
+        </fieldset>
+        <fieldset class="choices" id="rowTelemetry" hidden>
+          <legend>¿Ayudas a mejorar EVbro?</legend>
+          <p class="hint">Este servidor puede enviar una vez al día un informe anónimo al proyecto: versión, qué funciones se usan y los fallos que haya registrado. Sirve para encontrar y corregir errores. No lleva nombres, usuarios, matrículas, VIN, posiciones, viajes ni importes. Dentro puedes ver el informe exacto y cambiarlo cuando quieras en la pestaña Servidor.</p>
+          <label class="choice"><input type="radio" name="setupTelemetry" value="yes"><span><strong>Sí, enviar informes anónimos</strong></span></label>
+          <label class="choice"><input type="radio" name="setupTelemetry" value="no"><span><strong>No, gracias</strong></span></label>
+        </fieldset>
+        <p class="error" id="authError" role="alert" hidden></p>
+        <button type="submit" class="primary" id="authSubmit">Entrar</button>
+      </form>
+    </section>
+
+    <!-- Console -->
+    <div id="viewApp" hidden>
+      <nav class="tabs" role="tablist" aria-label="Secciones">
+        <button type="button" role="tab" class="tab is-active" id="tabBtnManagers" aria-controls="tabManagers" data-tab="managers" data-order="10" aria-selected="true">Gestores</button>
+        <button type="button" role="tab" class="tab" id="tabBtnServer" aria-controls="tabServer" data-tab="server" data-order="50" aria-selected="false">Servidor</button>
+        <button type="button" role="tab" class="tab" id="tabBtnCatalog" aria-controls="tabCatalog" data-tab="catalog" data-order="60" aria-selected="false">Catálogo</button>
+        <button type="button" role="tab" class="tab" id="tabBtnAudit" aria-controls="tabAudit" data-tab="audit" data-order="90" aria-selected="false">Registro</button>
+      </nav>
+
+      <div class="card notice" id="catalogAsk" hidden>
+        <h2>¿Conectas al catálogo del proyecto?</h2>
+        <p class="hint">El catálogo de consumibles (qué aceite, filtros o escobillas lleva cada coche) puede ser solo el de este servidor o el que comparten los propietarios de EVbro. Si lo conectas, se descarga una vez al día y las piezas que propongan tus usuarios llegan también a él, sin su nombre. Este servidor se da de alta solo, con un clic, y lo puedes cambiar cuando quieras en «Origen del catálogo de este servidor».</p>
+        <div class="actions"><button type="button" class="primary" id="btnCatYes">Sí, conectar</button> <button type="button" class="ghost" id="btnCatNo">No conectar</button></div>
+      </div>
+
+      <div class="card notice" id="telemetryAsk" hidden>
+        <h2>¿Ayudas a mejorar EVbro?</h2>
+        <p class="hint">Este servidor puede enviar una vez al día un informe anónimo al proyecto: versión, qué funciones se usan, cómo responde la nube de los coches a las lecturas y a las órdenes, y los fallos que haya registrado. Sirve para encontrar y corregir errores. No lleva nombres, usuarios, matrículas, VIN, posiciones, viajes ni importes. Antes de decidir puedes ver el informe exacto.</p>
+        <div class="actions"><button type="button" class="primary" id="btnTelYes">Sí, enviar informes</button> <button type="button" class="ghost" id="btnTelPreviewAsk">Ver qué se envía</button> <button type="button" class="ghost" id="btnTelNo">No, gracias</button></div>
+      </div>
+
+      <section id="tabManagers" class="pane" role="tabpanel" aria-labelledby="tabBtnManagers">
+        <div class="card">
+          <div class="row-between"><h2>Gestores</h2><button type="button" class="primary" id="btnNewManager">Crear gestor</button></div>
+          <p class="hint">Un gestor tiene los coches y crea sus cuentas asociadas. <strong>Aquí no ves sus coches</strong>: solo cuántos tiene, si su cuenta del coche conecta y los límites que le pones.</p>
+          <form id="formManager" class="inline-form" hidden>
+            <label><span>Usuario</span><input id="mgrUser" autocomplete="off" spellcheck="false"></label>
+            <label><span>Contraseña (mín. 10)</span><input id="mgrPass" type="text" autocomplete="off"></label>
+            <label><span>Coches (-1 sin límite)</span><input id="mgrVeh" type="number" min="-1" max="1000" value="2"></label>
+            <label><span>Cuentas asociadas</span><input id="mgrMem" type="number" min="-1" max="1000" value="5"></label>
+            <label><span>Espacio (MB)</span><input id="mgrSto" type="number" min="-1" max="1000000" placeholder="Por defecto"></label>
+            <div class="actions"><button type="submit" class="primary">Crear</button><button type="button" class="ghost" id="btnCancelManager">Cancelar</button></div>
+          </form>
+          <div class="table-wrap" tabindex="0"><table id="tblManagers"><thead><tr>
+            <th data-sort="text">Usuario</th><th data-sort="num">Coches</th><th data-sort="num">Cuentas asociadas</th><th data-sort="num">Espacio</th><th data-sort="text">Cuenta del coche</th><th data-sort="date">Caduca</th><th data-sort="date">Último acceso</th><th data-sort="text">Estado</th><th><span class="sr-only">Acciones</span></th>
+          </tr></thead><tbody></tbody></table></div>
+          <p class="empty" id="emptyManagers" hidden>Todavía no hay gestores. Crea uno con «Crear gestor».</p>
+        </div>
+        <div class="card">
+          <h2>Por qué se borran las cuentas</h2>
+          <p class="hint">Lo que contestan, si quieren, los gestores que borran su propia cuenta desde la app. Es lo único que queda de la cuenta, con su nombre de usuario.</p>
+          <div class="exit-reasons" id="exitReasons"></div>
+          <div class="table-wrap" tabindex="0"><table id="tblExit"><thead><tr><th>Cuándo</th><th>Usuario</th><th>Motivos</th><th>Comentario</th><th>Tenía</th><th>Antigüedad</th></tr></thead><tbody></tbody></table></div>
+          <p class="empty" id="emptyExit" hidden>Nadie ha contestado todavía.</p>
+        </div>
+      </section>
+
+      <section id="tabServer" class="pane" role="tabpanel" aria-labelledby="tabBtnServer" hidden>
+        <div class="card">
+          <h2>Historial guardado</h2>
+          <p class="hint">Días que se conserva cada tipo de dato (0 = para siempre). Es una política de todo el servidor. La telemetría en bruto es lo que más crece. De las entradas y salidas de zonas se guarda siempre la última de cada coche.</p>
+          <form id="formRetention" class="inline-form">
+            <label><span>Viajes (días)</span><input id="retTrips" type="number" min="0" max="3650"><small id="retTripsInfo"></small></label>
+            <p class="field-help" data-help-for="retTrips" hidden>Los viajes ya terminados, con su ruta. Un viaje borrado desaparece de «Viajes», de la «Cronología» y de las estadísticas y los costes que usan sus kilómetros. Con 0 no se borra ninguno.</p>
+            <label><span>Cargas (días)</span><input id="retCharges" type="number" min="0" max="3650"><small id="retChargesInfo"></small></label>
+            <p class="field-help" data-help-for="retCharges" hidden>Las cargas ya terminadas, también las apuntadas a mano, con su curva y su coste. Una carga borrada desaparece de «Carga», de la «Cronología» y de los costes y las estadísticas (gasto, salud de la batería, lugares de carga). Con 0 no se borra ninguna.</p>
+            <label><span>Telemetría en bruto (días)</span><input id="retSnap" type="number" min="0" max="3650"><small id="retSnapInfo"></small></label>
+            <p class="field-help" data-help-for="retSnap" hidden>Cada lectura completa que llega del coche, y las posiciones que llegan de Traccar. Ninguna pantalla enseña lecturas antiguas y los viajes y las cargas guardan su propia copia, así que borrarlas no cambia nada de lo que se ve: solo sirven para que una actualización pueda recalcular datos pasados. Es lo que más ocupa; con 0 crece sin parar.</p>
+            <label><span>Órdenes al coche (días)</span><input id="retCommands" type="number" min="0" max="3650"><small id="retCommandsInfo"></small></label>
+            <p class="field-help" data-help-for="retCommands" hidden>El registro de cada orden enviada a un coche (cerrar, abrir, climatizar, localizar…): cuándo, quién la mandó, desde qué IP y qué respondió el coche. Al borrarse desaparece de la «Cronología» del coche; con 0 se guarda siempre.</p>
+            <label><span>Historial de avisos (días)</span><input id="retNotices" type="number" min="0" max="3650"><small id="retNoticesInfo"></small></label>
+            <p class="field-help" data-help-for="retNotices" hidden>Los avisos ya enviados a cada cuenta (carga terminada, coche sin cerrar, entrada en una geocerca…), que cada uno ve en la campana de la app. Al borrarse desaparecen de esa campana; los avisos nuevos siguen llegando igual. Con 0 se guardan siempre.</p>
+            <label><span>Entradas y salidas de zonas (días)</span><input id="retGeoEvents" type="number" min="0" max="3650"><small id="retGeoEventsInfo"></small></label>
+            <p class="field-help" data-help-for="retGeoEvents" hidden>Cada vez que un coche entra en una geocerca o sale de ella, con la hora y la batería. Al borrarse desaparece de «Geocercas» y de la «Cronología», pero la última de cada coche se guarda siempre: con ella sabe EVbro en qué geocerca está el coche al reiniciarse. Con 0 se guardan todas.</p>
+            <label><span>Registro de la consola (días)</span><input id="retAdminAudit" type="number" min="0" max="3650"><small id="retAdminAuditInfo"></small></label>
+            <p class="field-help" data-help-for="retAdminAudit" hidden>Lo que han hecho los administradores en esta consola (entradas, gestores creados o borrados, límites, ajustes), con su IP: es la pestaña «Registro». Al borrarse, esas líneas desaparecen de ella y no afecta a nadie más; con 0 se guarda siempre.</p>
+            <label><span>Enlaces de contraseña usados o caducados (días)</span><input id="retResets" type="number" min="0" max="3650"><small id="retResetsInfo"></small></label>
+            <p class="field-help" data-help-for="retResets" hidden>Los enlaces de «¿Olvidaste la contraseña?» que ya se usaron o caducaron (cada uno vale 30 minutos), con la fecha y la IP desde la que se pidieron. Solo sirven para saber cuándo se pidió uno: borrarlos no afecta a nadie y los que aún valen no se tocan. Con 0 se guardan siempre.</p>
+            <label><span>Uso diario de la nube (días)</span><input id="retCloudUsage" type="number" min="0" max="3650"><small id="retCloudUsageInfo"></small></label>
+            <p class="field-help" data-help-for="retCloudUsage" hidden>Un recuento por día de las veces que este servidor pregunta a la nube de los coches (lecturas con datos, vacías o fallidas, y otras consultas), sin nada de ninguna cuenta. Sirve para vigilar cuánto se le pide y cuánto falla; borrarlo solo quita días antiguos del recuento y no afecta a los coches. Con 0 se guarda siempre.</p>
+            <label><span>Direcciones ya consultadas (días)</span><input id="retGeocode" type="number" min="0" max="3650"><small id="retGeocodeInfo"></small></label>
+            <p class="field-help" data-help-for="retGeocode" hidden>Las direcciones (calle y localidad) que el buscador de direcciones devolvió para los sitios por los que han pasado los coches, sin decir de quién son; se guardan para no volver a preguntarlas. Borrarlas solo hace que se pregunten otra vez cuando hagan falta: las ya puestas en viajes, cargas y repostajes no cambian. Con 0 no se borran nunca, pero guardarlas más de 180 días no sirve de nada: a esa edad se vuelven a preguntar igualmente.</p>
+            <div class="actions"><button type="submit" class="primary">Guardar y aplicar</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Consultas a la nube</h2>
+          <p class="hint">Cada cuánto se consulta a la nube según el estado del coche. Consultar no despierta el coche, pero compite con las otras aplicaciones que usan la misma cuenta del coche: no lo bajes sin motivo. Los cambios valen hasta que se reinicia el servidor; después vuelven los de su configuración.</p>
+          <form id="formPolling" class="inline-form">
+            <label><span>Aparcado (min)</span><input id="polParked" type="number" min="0" max="1440"></label>
+            <p class="field-help" data-help-for="polParked" hidden>El coche apagado, sin enchufar. Bajarlo enseña antes lo que cambie con el coche quieto (cierre, batería, posición), a cambio de más consultas a la nube. 0 no apaga las consultas: se lee cada hora.</p>
+            <label><span>Enchufado (min)</span><input id="polPlugged" type="number" min="1" max="1440"></label>
+            <p class="field-help" data-help-for="polPlugged" hidden>Enchufado pero sin cargar, por ejemplo esperando la hora de una carga programada (a esa hora EVbro ya lee el coche por su cuenta). Bajarlo hace que se note antes una carga que empieza, a cambio de más consultas; nunca se lee más de una vez por minuto.</p>
+            <label><span>Cargando (min)</span><input id="polCharging" type="number" min="1" max="1440"></label>
+            <p class="field-help" data-help-for="polCharging" hidden>Cargando. Cada lectura añade un punto a la curva de la carga y comprueba el objetivo de batería: con más minutos la curva tiene menos puntos y la carga puede pasarse más del objetivo antes de pararse.</p>
+            <label><span>En marcha (min)</span><input id="polDriving" type="number" min="1" max="1440"></label>
+            <p class="field-help" data-help-for="polDriving" hidden>El coche en movimiento. Cada lectura añade un punto a la ruta del viaje: subirlo ahorra consultas, pero la ruta sale con menos puntos (más recta en las curvas) y la app se actualiza menos a menudo.</p>
+            <label><span>Parado encendido (min)</span><input id="polIdle" type="number" min="1" max="1440"></label>
+            <p class="field-help" data-help-for="polIdle" hidden>El coche encendido pero quieto (un semáforo, un atasco, esperando con la climatización puesta). Subirlo ahorra consultas en las esperas largas; bajarlo hace que se note antes que vuelve a moverse.</p>
+            <div class="actions"><button type="submit" class="primary">Guardar intervalos</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Informes anónimos para el proyecto</h2>
+          <p class="hint">Una vez al día, si los activas: versión, tamaño del servidor por tramos, modelos de coche, qué funciones se usan, cómo responde la nube de los coches a las lecturas y a las órdenes, y los fallos registrados (sin datos personales: los mensajes se limpian de números, VIN, direcciones y claves). Nunca nombres, usuarios, matrículas, posiciones, viajes ni importes.</p>
+          <p class="hint" id="telStatus"></p>
+          <div class="actions">
+            <button type="button" class="primary" id="btnTelToggle">Activar</button>
+            <button type="button" class="ghost" id="btnTelPreview">Ver qué se envía</button>
+            <button type="button" class="ghost" id="btnTelSend">Enviar ahora</button>
+            <button type="button" class="ghost" id="btnTelNewId">Nuevo identificador</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tabCatalog" class="pane" role="tabpanel" aria-labelledby="tabBtnCatalog" hidden>
+        <div class="card">
+          <h2>Catálogo compartido de consumibles</h2>
+          <p class="hint">Los gestores proponen referencias (aceite, filtros, pastillas, neumáticos…) desde la ficha de su coche. Solo lo aprobado lo ven los demás dueños del mismo modelo. Una propuesta igual a una entrada aprobada (modelo, categoría, marca y referencia) cuenta como confirmación de esa entrada. Con «Añadir pieza» la publicas tú directamente, ya aprobada.</p>
+          <div class="inline-form">
+            <label><span>Ver</span><select id="catStatus"><option value="pending">Pendientes</option><option value="approved">Aprobadas</option><option value="rejected">Rechazadas</option><option value="all">Todas</option></select></label>
+            <div class="actions"><button type="button" class="primary" id="btnCatalogAdd">Añadir pieza</button> <a class="ghost" id="btnCatalogExport" href="/api/admin/catalog/export" download="evbro-catalogo.json">Exportar aprobadas (JSON)</a></div>
+          </div>
+          <div class="table-wrap" tabindex="0"><table id="tblCatalog"><thead><tr><th>Coches</th><th>Pieza</th><th>Marca · ref. marca</th><th>Detalles</th><th>Propuesta por</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead><tbody></tbody></table></div>
+          <p class="empty" id="emptyCatalog" hidden>No hay piezas en este estado.</p>
+        </div>
+        <div class="card" id="cardCatalogSource">
+          <h2>Origen del catálogo de este servidor</h2>
+          <p class="hint">Qué aceite, filtros, escobillas o neumáticos lleva cada coche, según los propietarios de EVbro. «Propio»: este servidor no se conecta a nadie y tú revisas las propuestas de tus usuarios en la lista de arriba. «En línea»: se descarga a diario el catálogo del proyecto y las propuestas de tus usuarios se envían a su cola (también las ves arriba). Para conectarte basta con el botón «Conectar»; si ya tienes una clave (<code>ebc_…</code>), pégala en el campo y guarda. La clave se guarda cifrada y no se vuelve a mostrar. Sin clave válida, el servidor sigue con su catálogo propio.</p>
+          <form id="formCatalogSource" class="inline-form">
+            <label><span>Origen</span><select id="srcMode"><option value="own">Propio</option><option value="remote">En línea</option></select></label>
+            <label class="wide"><span>Clave o enlace del catálogo en línea</span><input id="srcLink" type="text" autocomplete="off" placeholder="ebc_…"><small id="srcLinkInfo"></small></label>
+            <div class="actions"><button type="submit" class="primary">Guardar</button> <button type="button" class="ghost" id="btnCatalogSync">Sincronizar ahora</button></div>
+          </form>
+          <p class="actions" id="rowCatalogConnect" hidden><button type="button" class="primary" id="btnCatalogConnect">Conectar con el catálogo del proyecto</button> <small class="hint">Un clic: este servidor se da de alta solo y no hace falta pedir ninguna clave.</small></p>
+          <p class="hint" id="srcStatus"></p>
+        </div>
+      </section>
+
+      <section id="tabAudit" class="pane" role="tabpanel" aria-labelledby="tabBtnAudit" hidden>
+        <div class="card">
+          <h2>Registro de acciones</h2>
+          <p class="hint" id="auditHint">Lo que han hecho los administradores en esta consola: entradas, gestores creados o borrados, límites y ajustes del servidor. No se borra desde aquí.</p>
+          <div class="table-wrap" tabindex="0"><table id="tblAudit"><thead><tr><th>Cuándo</th><th>Quién</th><th>Acción</th><th>Sobre</th><th>Detalle</th><th>IP</th></tr></thead><tbody></tbody></table></div>
+          <p class="empty" id="emptyAudit" hidden>Todavía no hay acciones registradas.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="dlgLimits">
+    <form id="formLimits" method="dialog">
+      <h2 id="limTitle">Límites</h2>
+      <p class="hint">Se aplican a la cuenta del gestor y a sus cuentas asociadas. -1 es sin límite; 0, ninguno.</p>
+      <label><span>Coches</span><input id="limVeh" type="number" min="-1" max="1000"></label>
+      <label><span>Cuentas asociadas</span><input id="limMem" type="number" min="-1" max="1000"></label>
+      <label><span>Espacio (MB)</span><input id="limSto" type="number" min="-1" max="1000000"><small>-1 = sin límite; vacío = el valor por defecto del servidor. Cuentan los documentos, las facturas y las fotos de sus coches.</small></label>
+      <label><span>Caduca el (vacío = nunca)</span><input id="limExp" type="date"></label>
+      <label class="check"><input id="limRo" type="checkbox"><span>Solo lectura: toda la cuenta del gestor deja de poder escribir</span></label>
+      <!-- One checkbox per preview of app/previews.py (name="preview", value = its name); hidden while there is none -->
+      <fieldset class="choices" id="limPreviews" hidden>
+        <legend>Funciones en vista previa</legend>
+        <p class="hint">Funciones aún no abiertas a todos. Las ven este gestor y sus cuentas asociadas.</p>
+      </fieldset>
+      <div class="actions"><button type="submit" class="primary">Guardar</button><button type="button" class="ghost" id="btnLimCancel">Cancelar</button></div>
+    </form>
+  </dialog>
+
+  <!-- The console's own dialog (instead of the browser's alert / confirm / prompt; ask() in admin.js) -->
+  <dialog id="dlgAsk">
+    <form id="formAsk" method="dialog">
+      <h2 id="askTitle">Confirmar</h2>
+      <p class="hint" id="askMessage"></p>
+      <label id="askField" hidden><span id="askLabel"></span><input id="askInput" type="text" autocomplete="off"></label>
+      <div class="actions"><button type="button" class="ghost" id="askCancel">Cancelar</button> <button type="submit" class="primary" id="askOk">Aceptar</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgCatalog" class="dlg-wide">
+    <form id="formCatalog" method="dialog">
+      <h2 id="catTitle">Editar propuesta</h2>
+      <p class="hint" id="catHint">Completa o corrige lo que haga falta; el tipo de pieza no cambia. Lo que dejes vacío se borra.</p>
+      <label id="catCategoryWrap" hidden><span>Tipo de pieza</span><select id="catCategory"></select></label>
+      <fieldset class="fits">
+        <legend>Coches a los que vale</legend>
+        <div class="fit-head" aria-hidden="true"><span>Marca del coche</span><span>Modelo</span><span>Años</span><span>Ref. fabricante</span><span></span></div>
+        <div id="catFits"></div>
+        <div class="fits-foot"><button type="button" class="ghost" id="btnFitAdd">Añadir coche</button>
+          <small>La misma referencia suele valer para varios modelos; el primero es el principal. La ref. fabricante es el número de pieza de esa marca (el de Ebro en un Ebro) y puede faltar.</small></div>
+      </fieldset>
+      <div class="dlg-grid">
+        <label><span>Nombre o modelo</span><input id="catName" maxlength="150"></label>
+        <label id="catPositionWrap" hidden><span>Posición</span><select id="catPosition"></select></label>
+        <label><span>Marca de la pieza</span><input id="catBrand" maxlength="80"></label>
+        <label><span>Ref. marca</span><input id="catRef" maxlength="120"></label>
+        <label><span id="catSpecLabel">Especificación</span><input id="catSpec" maxlength="120"></label>
+        <label><span id="catQtyLabel">Cantidad</span><input id="catQty" type="number" min="0" step="0.01"></label>
+      </div>
+      <label><span>Notas</span><textarea id="catNotes" rows="3" maxlength="2000"></textarea></label>
+      <div class="actions"><button type="submit" class="primary">Guardar</button><button type="button" class="ghost" id="btnCatCancel">Cancelar</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgTelemetry" class="dlg-wide">
+    <form method="dialog">
+      <h2 id="telDlgTitle">Informe que se enviaría ahora</h2>
+      <p class="hint">Exactamente esto, en el formato en que viaja. Las cantidades van por tramos para que no se pueda saber quién es quién.</p>
+      <pre class="json" id="telPreview"></pre>
+      <div class="actions"><button type="submit" class="primary">Cerrar</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="/assets/admin.js"></script>
+</body>
+</html>

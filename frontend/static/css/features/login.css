@@ -1,0 +1,77 @@
+/* EVbro — EVbro sign-in screen.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ==================== Acceso a EVbro (login) ==================== */
+[hidden] { display: none !important; }
+
+body.auth-open { overflow: hidden; }
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;                       /* above any modal */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 1rem;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: var(--fs-xl);
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.auth-brand-copy { display: grid; gap: 1px; line-height: 1.15; }
+.auth-tagline { font-size: var(--fs-sm); font-weight: 500; color: var(--text-secondary); }
+
+.auth-logo { width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+
+.auth-card h2 { font-size: var(--fs-2xl); margin-bottom: 0.4rem; color: var(--text-primary); }
+.auth-sub { color: var(--text-secondary); font-size: var(--fs-base); line-height: 1.45; margin-bottom: 1.1rem; }
+
+.auth-field { display: block; margin-bottom: 0.9rem; text-align: left; }
+.auth-field > span { display: block; font-size: var(--fs-sm); font-weight: 600; color: var(--text-muted); margin-bottom: 0.3rem; text-transform: uppercase; }
+.auth-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.9rem;
+  font-size: var(--fs-lg);                     /* 16px: avoids iOS auto-zoom on focus */
+  color: var(--text-primary);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  outline: none;
+}
+.auth-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+.auth-error {
+  margin: 0.25rem 0 0.9rem;
+  padding: 0.65rem 0.8rem;
+  font-size: var(--fs-base);
+  color: var(--accent-red);
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 12px;
+}
+
+.auth-card .btn-primary { width: 100%; min-height: 46px; }
+
+/* «¿Olvidaste la contraseña?» and the new password: they take the place of the sign-in form */
+.auth-card form[hidden] { display: none; }
+#authForgotSent { margin: 0 0 0.9rem; text-align: left; }

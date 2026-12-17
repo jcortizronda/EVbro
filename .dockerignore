@@ -1,0 +1,14 @@
+# Contexto de build = raíz del repo: solo hacen falta backend/ y frontend/
+.git
+docs
+deploy
+tools
+.devcontainer
+backend/.venv
+backend/tests
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.env
+backend/data
+data

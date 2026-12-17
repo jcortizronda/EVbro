@@ -1,0 +1,17 @@
+/* EVbro — «Compartir la posición» window (features/share-position.js). */
+.share-intro { color: var(--text-secondary); font-size: var(--fs-base); margin: 0 0 1rem; line-height: 1.45; }
+.share-create, .share-result { display: grid; gap: 0.85rem; }
+.share-create[hidden], .share-result[hidden] { display: none; }
+.share-result-note { margin: 0; color: var(--text-secondary); font-size: var(--fs-md); }
+.share-result input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; font: inherit; font-size: var(--fs-md);
+  color: var(--text-primary); background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
+.share-result-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.share-result-actions > * { flex: 1 1 120px; min-height: 44px; }
+.share-result-actions > [hidden] { display: none; }
+.share-list-title { margin: 1.2rem 0 0.3rem; font-size: var(--fs-md); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.share-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border-color); }
+.share-row:first-child { border-top: 0; }
+.share-row-main { display: flex; flex-direction: column; min-width: 0; }
+.share-row-main strong { overflow-wrap: anywhere; }
+.share-row-main small { color: var(--text-muted); font-size: var(--fs-sm); }
+.share-empty { margin: 0; color: var(--text-muted); font-size: var(--fs-md); }

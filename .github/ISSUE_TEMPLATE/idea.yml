@@ -1,0 +1,20 @@
+name: Propuesta · Idea
+description: Algo que EVbro podría hacer · Something EVbro could do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qué problema resuelve · What problem it solves
+      description: Cuéntalo desde el uso, no desde la solución · Describe it from use, not from the solution
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Cómo lo imaginas · How you picture it
+  - type: dropdown
+    id: car
+    attributes:
+      label: Coche · Car
+      options: [S900, S800, S700, Cualquiera · Any]

@@ -1,0 +1,131 @@
+/* EVbro — Trips: filters and period summary.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ========================================================
+   DRIVES FILTERS & PERIOD SUMMARY CARDS
+   ======================================================== */
+/* Trip filters, folded (index.html #drivesFilters): one line that says what is applied; open, the usual filter bar */
+.drives-filters { margin-bottom: 1.25rem; background: var(--surface); border: 1px solid var(--border-color); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card); }
+.drives-filters-head { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; cursor: pointer; list-style: none; }
+.drives-filters-head::-webkit-details-marker { display: none; }
+.drives-filters-title { font-weight: 700; color: var(--text-primary); }
+.drives-filters-sum { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-base);
+  color: var(--text-secondary); text-align: right; }
+.drives-filters[open] > .filters-bar { margin: 0; border: 0; box-shadow: none; background: transparent; padding-top: 0; }
+.filters-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.filter-input,
+.filter-select {
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.5rem 0.85rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  outline: none;
+  transition: var(--transition);
+}
+
+.filter-input:focus,
+.filter-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.filter-group label {
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: var(--fs-sm);
+}
+
+/* theme colours (a fixed dark background left the text unreadable in the light theme, 25-11-2026) */
+.filter-input, .filter-select {
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--fs-base);
+  outline: none;
+  transition: var(--transition);
+}
+
+.filter-input:focus, .filter-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.filter-input[type="number"] {
+  width: 75px;
+}
+
+/* Summary of this period */
+.period-summary {
+  margin-bottom: 1.5rem;
+}
+
+.period-summary-title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.summary-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 1025px) { .summary-cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* the tile itself is the common figure tile (components/figure-tiles.css, widgets audit M4) */
+
+/* Incomplete Drives Banner */
+.incomplete-drives-card {
+  margin-top: 2rem;
+  border: 1px dashed color-mix(in srgb, var(--accent-amber) 45%, transparent);
+  background: color-mix(in srgb, var(--accent-amber) 5%, transparent);
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+}
+.incomplete-drives-card .card-title { color: var(--accent-amber); margin: 0 0 0.5rem; }
+/* a list row that is not tapped as a whole: its button does the work */
+.tl-row.is-static { cursor: default; }
+.tl-row.is-static:hover { background: var(--surface-secondary); }
+.tl-row .tl-action { grid-column: 2 / -1; justify-self: start; margin-top: 6px; }
+.tl-row .tl-actions { display: flex; flex-wrap: wrap; gap: 8px; }        /* «Cerrar» and «Corregir» of an open trip */
+
+/* Frequent places (Viajes) */
+.places-card { padding: 14px 16px; margin-bottom: 12px; }
+.places-card[hidden] { display: none; }
+.place-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border-color); }
+.place-main { display: flex; flex-direction: column; min-width: 0; }
+.place-main strong { font-size: var(--fs-base); overflow-wrap: anywhere; }
+.place-main small { font-size: var(--fs-sm); color: var(--text-muted); }
+.place-row .btn-sm { flex: none; min-height: 40px; }
+.drives-filters-head .vp-chev { flex: 0 0 auto; margin-left: 0; }
+.drives-filters[open] .vp-chev { transform: rotate(-135deg); }

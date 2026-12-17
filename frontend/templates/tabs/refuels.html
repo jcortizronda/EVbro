@@ -1,0 +1,72 @@
+    <section id="tabRefuels" class="tab-content" data-needs-car>
+      <div class="native-app-container">
+        <div class="native-section-header">
+          <span class="section-tag">COMBUSTIBLE</span>
+          <h2 class="section-title">Repostajes</h2>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-6px-0-0">Consumo real, coste por 100 km y precio medio del litro. Los repostajes se detectan automáticamente; puedes añadir los que falten e indicar su importe.</p>
+        </div>
+        <!-- Fuel stations around the car with the price of one fuel (the Ministry's list; features/fuel-stations.js) -->
+        <!-- Folded by default (the owner opens it when needed; remembered on this device); nothing is asked of the server while folded -->
+        <details class="glass fs-card" id="fsCard">
+          <summary class="fs-summary"><span class="fs-summary-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path><path d="M3 22h12M5 10h8"></path><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0v-7l-2.5-2.5"></path></svg></span>Gasolineras cercanas<span class="fs-chev" aria-hidden="true"></span></summary>
+          <div class="fs-head">
+            <!-- the petrols shown, ticked on this device (features/fuel-stations.js): each station with the first ticked one it sells -->
+            <div class="fs-fuels" id="fsFuels" role="group" aria-label="Combustibles que se muestran">
+              <label class="fs-fuel-chip"><input type="checkbox" value="g95e5" data-on-change="FuelStations.toggleFuel(this)"><span>95 E5</span></label>
+              <label class="fs-fuel-chip"><input type="checkbox" value="g95e10" data-on-change="FuelStations.toggleFuel(this)"><span>95 E10</span></label>
+              <label class="fs-fuel-chip"><input type="checkbox" value="g95e5p" data-on-change="FuelStations.toggleFuel(this)"><span>Premium</span></label>
+              <label class="fs-fuel-chip"><input type="checkbox" value="g98e5" data-on-change="FuelStations.toggleFuel(this)"><span>98</span></label>
+            </div>
+          </div>
+          <div class="fs-map-wrap">
+            <div class="fs-map" id="fsMap"></div>
+            <button type="button" class="fs-big-btn" aria-pressed="false" aria-label="Ampliar" title="Ampliar" data-on-click="FuelStations.toggleBig()"><svg class="fs-big-in" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><svg class="fs-big-out" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"></path></svg></button>
+            <button type="button" class="fs-here" id="fsHere" hidden data-on-click="FuelStations.searchHere()">Buscar en esta zona</button>
+          </div>
+          <div class="fs-tools">
+            <button type="button" class="btn-secondary btn-sm" data-on-click="FuelStations.nearCar()">Junto al coche</button>
+            <button type="button" class="btn-secondary btn-sm" data-on-click="FuelDiscounts.open()">Mis descuentos</button>
+          </div>
+          <p class="fs-stale" id="fsStale" role="status" hidden></p>
+          <p class="fs-status" id="fsStatus" hidden></p>
+          <ol class="fs-list" id="fsList"></ol>
+          <!-- the price history of the zone, and of a station when one is tapped (features/fuel-stations.js, services/fuel_history.py) -->
+          <section class="fs-history" id="fsHistory" hidden>
+            <h4 class="fs-history-title" id="fsHistoryTitle"></h4>
+            <div class="fs-history-chart" id="fsHistoryChart"></div>
+            <p class="fs-history-legend" id="fsHistoryLegend"></p>
+            <p class="fs-history-note" id="fsHistoryNote" hidden></p>
+          </section>
+          <p class="fs-source" id="fsSource"></p>
+        </details>
+        <div id="refuelsPeriod"></div>
+        <div class="glass costs-hero rf-hero">
+          <span class="costs-hero-label" id="rfHeroLabel">Consumo Combustible Combinado</span>
+          <strong class="costs-hero-value" id="rfHeroValue">--</strong>
+          <span class="rf-hero-hev" id="rfHeroHev" hidden></span>
+          <span class="costs-hero-sub" id="rfHeroSub"></span>
+          <div class="rf-kpis">
+            <div><small>Gasolina por 100 km</small><strong id="rfCostPer100">--</strong></div>
+            <div><small>Precio medio del litro</small><strong id="rfPriceLiter">--</strong></div>
+            <div><small>Días entre repostajes</small><strong id="rfDaysBetween">--</strong></div>
+            <div><small>Km entre repostajes</small><strong id="rfKmBetween">--</strong></div>
+          </div>
+          <div class="rf-totals"><span>Litros: <strong id="rfTotalLiters">--</strong></span><span>Gastado: <strong id="rfTotalCost">--</strong></span><span id="rfCount"></span></div>
+        </div>
+        <div class="glass costs-chart-card">
+          <div class="card-title u-margin-bottom-6px">Litros por mes</div>
+          <div class="costs-bars" id="rfBars"></div>
+        </div>
+        <!-- A fold like the charge history's: closed by default, remembered on this device (features/history-list.js) -->
+        <details class="glass fs-card hist-fold" id="rfListCard" data-fold-key="evbro_fold_refuels">
+          <summary class="fs-summary"><span class="fs-summary-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path><path d="M3 22h12M5 10h8"></path><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0v-7l-2.5-2.5"></path></svg></span><span class="hist-fold-title"><span>Historial de repostajes</span><small id="rfFoldCount"></small></span><span class="fs-chev" aria-hidden="true"></span></summary>
+          <!-- Refuels typed one by one or brought from a spreadsheet (features/refuels.js) -->
+          <div class="rf-actions needs-edit">
+            <button type="button" class="btn-primary" data-on-click="openRefuelModal()">Añadir repostaje</button>
+            <button type="button" class="btn-secondary" data-on-click="DataImport.open('refuels')">Importar</button>
+          </div>
+          <p class="costs-hint">Toca uno para editarlo. Marca «Depósito lleno» cuando llenes: entre dos llenados el consumo es exacto. Los litros de un repostaje detectado son estimados (% del depósito × litros del depósito): corrígelos con el ticket.</p>
+          <div id="rfList"></div>
+        </details>
+      </div>
+    </section>

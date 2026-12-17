@@ -1,0 +1,18 @@
+/* EVbro — Scheduled charging status.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* Scheduled charging status (Energía): a block with colour and label, not a line of text */
+.sched-status {
+  --sched: var(--text-secondary);   /* the badge's ink on its tint: --text-muted gave 4.1:1 (accessibility audit §3, measured with axe) */
+  border: 1px solid var(--border-color); border-left: 4px solid var(--sched);
+  border-radius: var(--radius-sm); background: var(--bg-glass-inset);
+  padding: 12px 14px; margin: 4px 0 14px;
+}
+.sched-status[data-state="on"] { --sched: var(--accent-green); }
+.sched-status[data-state="external"] { --sched: var(--primary); }
+.sched-status[data-state="paused"] { --sched: var(--accent-amber); }
+.sched-badge { --tone: var(--sched); }                   /* the common badge (components/badges.css) in the state's colour */
+.sched-main { margin-top: 8px; font-size: var(--fs-2xl); font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.sched-status[data-state="off"] .sched-main, .sched-status[data-state="unknown"] .sched-main { color: var(--text-secondary); font-size: var(--fs-xl); }
+.sched-sub { margin-top: 2px; font-size: var(--fs-md); color: var(--text-secondary); line-height: 1.4; }
+#btnScheduleClear[hidden] { display: none !important; }

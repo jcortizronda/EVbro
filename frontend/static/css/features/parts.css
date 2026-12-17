@@ -1,0 +1,62 @@
+/* EVbro — Consumables and part numbers (car sheet) and the parts picker of interventions.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+.vp-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin-bottom: 12px; background: var(--surface-secondary); border: 1px solid var(--border-color); border-radius: 16px; }
+.vp-seg-btn { min-height: 44px; font: inherit; font-weight: 600; font-size: var(--fs-base); color: var(--text-secondary); background: transparent; border: 0; border-radius: 12px; cursor: pointer; }
+.vp-seg-btn.is-active { color: var(--text-primary); background: var(--surface); outline: 2px solid var(--accent-bright); outline-offset: -2px; }
+#vpPaneData[hidden], #vpPaneParts[hidden] { display: none; }
+
+.parts-head { padding: 14px 16px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+.parts-head input[type="search"] { min-height: 44px; }
+.parts-head > button { min-height: 44px; }
+#partsSuggestWrap[hidden] { display: none; }
+#partsSuggestWrap small { display: block; font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: 6px; }
+.part-group { padding: 6px 16px 8px; margin-bottom: 12px; }
+.part-group-title { margin: 8px 0 2px; font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+.part-item { display: block; width: 100%; padding: 12px 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid var(--border-color); cursor: pointer; min-height: 56px; }
+.part-group .part-item:first-of-type { border-top: 0; }
+.part-item-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.part-item-main strong { font-size: var(--fs-base); }
+.part-item-main span { font-size: var(--fs-base); overflow-wrap: anywhere; }
+.part-item-main small { font-size: var(--fs-sm); color: var(--text-muted); overflow-wrap: anywhere; }
+.part-item-main .part-when { color: var(--text-secondary); }
+
+/* Part editor (car sheet modal and intervention picker) */
+.part-row { position: relative; padding: 12px 0; border-top: 1px solid var(--border-color); }
+.part-row:first-child { border-top: 0; padding-top: 0; }
+.part-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.part-grid label { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.part-grid label > span { font-size: var(--fs-sm); font-weight: 600; color: var(--text-secondary); }
+.part-grid .form-control { width: 100%; box-sizing: border-box; min-height: 44px; }
+.part-grid [hidden] { display: none; }
+.part-wide { grid-column: 1 / -1; }
+.part-remove { margin-bottom: 8px; min-height: 36px; padding: 0 12px; font: inherit; font-size: var(--fs-md); font-weight: 600; color: var(--accent-red); background: none; border: 1px solid var(--border-color); border-radius: 10px; cursor: pointer; }
+
+.parts-picker { padding: 12px; border: 1px dashed var(--border-color); border-radius: 14px; }
+.parts-picker-head { display: flex; flex-direction: column; margin-bottom: 8px; }
+.parts-picker-head small { font-size: var(--fs-sm); color: var(--text-muted); }
+.parts-add { width: 100%; min-height: 44px; margin-top: 4px; }
+.parts-update { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: var(--fs-md); color: var(--text-secondary); }
+.parts-update input { width: 20px; height: 20px; }
+.maint-parts { display: block; margin-top: 4px; font-size: var(--fs-sm); color: var(--text-secondary); }
+
+/* Shared catalogue: status of my proposals and suggestions when adding a part */
+.part-tag { margin-left: 6px; }                          /* the common badge (components/badges.css) */
+.part-tag-pending { --tone: var(--accent-amber); }
+.part-tag-approved { --tone: var(--accent-green); }
+.part-tag-rejected { --tone: var(--accent-red); }
+.part-tag-local { --tone: var(--text-secondary); }
+.part-tag-catalog { --tone: var(--accent-bright); }
+
+/* «Ver catálogo online»: approved entries of the shared catalogue for this model, listed under my own parts */
+.parts-online { min-height: 40px; }
+.parts-online-note { margin: -4px 0 0; }
+.parts-online-note[hidden], .part-replace-note[hidden] { display: none; }
+.part-item-catalog .part-item-main strong { color: var(--text-secondary); }
+.part-item-catalog .part-use { font-size: var(--fs-sm); font-weight: 600; color: var(--accent-bright); }
+.part-item[disabled] { cursor: default; }
+.part-replace-note { margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; background: var(--surface-secondary); }
+.part-suggest { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 2px; padding: 10px 12px; border-radius: 12px; background: var(--surface-secondary); border: 1px solid var(--border-color); }
+.part-suggest[hidden] { display: none; }
+.part-suggest-title { flex: 0 0 100%; font-size: var(--fs-sm); font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.03em; }
+.part-suggest .maint-chip small { opacity: 0.7; }

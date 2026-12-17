@@ -1,0 +1,22 @@
+    <section id="tabTimeline" class="tab-content" data-needs-car>
+      <div class="native-app-container">
+        <div class="native-section-header">
+          <span class="section-tag">HISTORIAL</span>
+          <h2 class="section-title">Cronología</h2>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-4px-0-0">Historial completo del coche. La búsqueda abarca todos tus coches.</p>
+          <p class="history-note" data-history-note></p>
+        </div>
+
+        <div class="glass ex-card">
+          <div class="tl-search">
+            <input type="text" id="tlSearch" class="form-control" placeholder="Buscar: referencia, taller, gasto, documento, gasolinera…" data-on-input="onTimelineSearchInput()" aria-label="Buscar en todos los coches" autocomplete="off" />
+            <button type="button" class="tl-clear" data-on-click="clearTimelineSearch()" aria-label="Borrar la búsqueda" title="Borrar">✕</button>
+          </div>
+          <div class="ex-chips" id="tlChips" role="group" aria-label="Tipo"></div>
+          <div id="tlPeriod" class="u-margin-top-10px"></div>
+          <div class="costs-list-head u-margin-top-10px" id="tlTitleRow" hidden><div class="card-title u-margin-0" id="tlTitle"></div></div>
+          <div class="tl-list" id="tlList"><div class="hist-empty">Cargando…</div></div>
+          <button type="button" class="btn-secondary hist-more" id="tlMore" data-on-click="loadTimeline(false)" hidden>Ver más</button>
+        </div>
+      </div>
+    </section>

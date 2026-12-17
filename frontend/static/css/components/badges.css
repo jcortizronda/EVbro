@@ -1,0 +1,176 @@
+/* EVbro — Status badges and chips.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ========================================================
+   HABRO STATUS BADGES & PILL CHIPS
+   ======================================================== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.status-badge.driving {
+  background: rgba(45, 106, 79, 0.14);
+  color: #2e7d32;
+  border-color: rgba(46, 125, 50, 0.25);
+}
+
+[data-theme="dark"] .status-badge.driving {
+  background: rgba(48, 209, 88, 0.16);
+  color: #30d158;
+  border-color: rgba(48, 209, 88, 0.3);
+}
+
+/* On and stopped (high voltage active, no speed): different from «en marcha» and «estacionado» */
+.status-badge.ready {
+  background: rgba(0, 122, 135, 0.12);
+  color: #00707c;
+  border-color: rgba(0, 122, 135, 0.28);
+}
+
+[data-theme="dark"] .status-badge.ready {
+  background: rgba(100, 210, 255, 0.14);
+  color: #64d2ff;
+  border-color: rgba(100, 210, 255, 0.3);
+}
+
+.status-badge.charging {
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent);
+  border-color: rgba(var(--accent-rgb), 0.25);
+  animation: pulseCharge 2.4s infinite ease-in-out;
+}
+
+[data-theme="dark"] .status-badge.charging {
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent);
+  border-color: rgba(var(--accent-rgb), 0.3);
+}
+
+.status-badge.parked {
+  background: rgba(138, 100, 40, 0.12);
+  color: var(--warning);
+  border-color: rgba(138, 100, 40, 0.25);
+}
+
+[data-theme="dark"] .status-badge.parked {
+  background: rgba(255, 214, 10, 0.14);
+  color: #ffd60a;
+  border-color: rgba(255, 214, 10, 0.25);
+}
+
+.status-badge.asleep {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .status-badge.asleep {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted-light);
+}
+
+.vehicle-vin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+  font-family: -apple-system-monospaced, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+@keyframes pulseCharge {
+  0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.35); }
+  70% { box-shadow: 0 0 0 8px rgba(var(--accent-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+}
+
+/* Main Container - Full Width Screen Utilization */
+.container {
+  max-width: 1440px;
+  margin: 0.75rem auto;
+  padding: 0 1.5rem 5.5rem 1.5rem;
+  width: 100%;
+  flex: 1;
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Overview Layout - HABRO 3-Column Responsive Grid */
+
+@media (max-width: 1240px) {
+}
+
+/* Vehicle Primary Gauge Card */
+
+/* Circular Battery Ring - Apple Watch Aesthetic */
+
+/* Over the header photo the state badge needs its own solid background: tinted and translucent, it measured 2.1–3.7:1 against the
+   picture in the light theme (widgets and accessibility audits, 27-11-2026). Same colours as everywhere, on an opaque base. */
+.page-banner .status-badge,
+#chargeHeroStateBadge {
+  background-color: var(--bg-modal, var(--surface));
+  background-image: linear-gradient(var(--badge-tint, transparent), var(--badge-tint, transparent));
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* ========================================================
+   ONE BADGE (widgets audit M3, 28-11-2026)
+   The same meaning looks the same on every screen: a tinted pill whose colour is its tone, and a solid one only for what needs
+   acting on now. New code writes <span class="badge" data-tone="ok|warn|bad|info|neutral">, adding `is-solid` for the urgent;
+   the screen-specific classes below are aliases that only set their tone (the header state badge, .status-badge, keeps its own size).
+   ======================================================== */
+/* the tint behind a badge's text: lighter in the light theme, where 13 % left amber and grey inks at 4.1–4.4:1 (accessibility audit §3) */
+[data-theme="light"] { --badge-on-solid: #fff; --badge-mix: 9%; }
+[data-theme="dark"] { --badge-on-solid: #000; --badge-mix: 13%; }
+
+:is(.badge, .ma-pill, .maint-pill, .sched-badge, .geofence-card-badge, .rf-tag, .acc-badge, .ex-due-chip, .maint-category-badge, .maint-status-pill, .hist-tag, .part-tag) {
+  --tone: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) var(--badge-mix, 13%), transparent);
+  border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);
+}
+:is(.badge, .ma-pill, .maint-pill, .sched-badge, .geofence-card-badge, .rf-tag, .acc-badge, .ex-due-chip, .maint-category-badge, .maint-status-pill, .hist-tag, .part-tag)[data-tone="ok"] { --tone: var(--accent-green); }
+:is(.badge, .ma-pill, .maint-pill, .sched-badge, .geofence-card-badge, .rf-tag, .acc-badge, .ex-due-chip, .maint-category-badge, .maint-status-pill, .hist-tag, .part-tag)[data-tone="warn"] { --tone: var(--accent-amber); }
+:is(.badge, .ma-pill, .maint-pill, .sched-badge, .geofence-card-badge, .rf-tag, .acc-badge, .ex-due-chip, .maint-category-badge, .maint-status-pill, .hist-tag, .part-tag)[data-tone="bad"] { --tone: var(--accent-red); }
+:is(.badge, .ma-pill, .maint-pill, .sched-badge, .geofence-card-badge, .rf-tag, .acc-badge, .ex-due-chip, .maint-category-badge, .maint-status-pill, .hist-tag, .part-tag)[data-tone="info"] { --tone: var(--accent-bright); }
+:is(.badge, .ma-pill, .maint-pill, .sched-badge, .geofence-card-badge, .rf-tag, .acc-badge, .ex-due-chip, .maint-category-badge, .maint-status-pill, .hist-tag, .part-tag)[data-tone="neutral"] { --tone: var(--text-secondary); }
+:is(.badge, .ma-pill, .maint-pill, .sched-badge, .geofence-card-badge, .rf-tag, .acc-badge, .ex-due-chip, .maint-category-badge, .maint-status-pill, .hist-tag, .part-tag).is-solid { background: var(--tone); border-color: var(--tone); color: var(--badge-on-solid); }

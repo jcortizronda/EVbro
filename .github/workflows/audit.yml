@@ -1,0 +1,23 @@
+name: Dependencias
+
+# Known vulnerabilities in the exact versions the image runs, every Monday even when nobody pushes (release audit of 27-11-2026, M3:
+# the check only ran with a push, so a project at rest never heard of a new one). Under a minute. A red run means: bump the
+# version in backend/requirements.lock (its header says how).
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: pip install pip-audit
+      - run: pip-audit -r backend/requirements.lock $([ -f backend/requirements-extensions.lock ] && echo -r backend/requirements-extensions.lock) --progress-spinner off

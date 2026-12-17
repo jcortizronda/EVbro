@@ -1,0 +1,74 @@
+name: Imagen Docker
+
+# Publishes the server image to the GitHub Container Registry so people can self-host without the source tree:
+#   ghcr.io/<owner>/evbro:latest   (every push to main)
+#   ghcr.io/<owner>/evbro:2026.12.1 (every release tag vAAAA.MM.N, without the «v») and :sha-<short>
+# for linux/amd64 and linux/arm64 (Raspberry Pi 4/5 and other 64-bit ARM boards).
+# It runs as the last job of ci.yml, only when every check passed (a red commit is never published), or by hand.
+# A new package is private until it is made public once in GitHub → Packages → evbro → Package settings → Change visibility.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+# two pushes in a row: the second waits for the first, so `latest` never ends on the older one
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0                                  # the tags, for git describe
+      # `version` goes into the image (EVBRO_VERSION: Ajustes → Sistema); `label` is the same without the «v», for the OCI label,
+      # and 0.0.0+dev (what the app says) when no release tag exists yet
+      - id: version
+        run: |
+          v="$(git describe --tags --match 'v[0-9]*' 2>/dev/null || true)"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          l="${v#v}"
+          echo "label=${l:-0.0.0+dev}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1  # v4.4.0  (builds the arm64 image on the amd64 runner)
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/evbro
+          # one tag rule per line, and no commas inside a pattern: the action splits each line on them (a {1,2} broke it)
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=match,pattern=v(\d{4}\.\d+\.\d+),group=1
+            type=sha,prefix=sha-
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: ${{ steps.meta.outputs.tags }}
+          # metadata-action sets org.opencontainers.image.version to the first tag, `latest` on main (release audit B2); the real
+          # version goes last, and of two labels with the same key the last one wins
+          labels: |
+            ${{ steps.meta.outputs.labels }}
+            org.opencontainers.image.version=${{ steps.version.outputs.label }}
+          build-args: |
+            EVBRO_COMMIT=${{ github.sha }}
+            EVBRO_VERSION=${{ steps.version.outputs.version }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          # No provenance or SBOM attestations: each one is an untagged version in the GitHub package, and deleting the untagged
+          # versions there (the usual clean-up) left the index of 0.1.0 pointing at a manifest that no longer exists: on Docker with
+          # the containerd image store (the default on new installs) `docker pull …:latest` then failed (rehearsal of 04-12-2026)
+          provenance: false
+          sbom: false

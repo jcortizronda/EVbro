@@ -1,0 +1,14 @@
+  <div id="carTimerModal" class="modal-overlay" data-outside="keep" role="dialog" aria-modal="true" aria-labelledby="carTimerTitle">
+    <!-- «Avísame» (features/car-timers.js, services/car_timers.py): a notice some time after the car was parked or the charge began -->
+    <div class="modal-card">
+      <h3 id="carTimerTitle">Avisarme</h3>
+      <p class="ct-intro" id="carTimerIntro"></p>
+      <div class="ct-options" id="carTimerOptions" role="radiogroup" aria-labelledby="carTimerTitle"></div>
+      <label class="auth-field ct-at"><span>O a una hora</span><input type="time" id="carTimerAt" data-on-input="CarTimers.pickTime()"></label>
+      <p class="ct-note">Te llegará como tus otros avisos (en este dispositivo, Telegram…), según los tengas en Ajustes → Avisos. Si el coche se mueve o la carga termina antes, el aviso se quita solo.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="CarTimers.close()">Cancelar</button>
+        <button type="button" class="btn-primary" id="carTimerSave" data-on-click="CarTimers.save()">Avisarme</button>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,38 @@
+    <section id="tabObd" class="tab-content">
+      <!-- Reading the car through a Bluetooth (BLE) OBD adapter, from the browser (Más → Lectura OBD; features/obd.js). Only reads:
+           the commands it can send are a closed list. Shown only to accounts with the «obd» preview (app/previews.py). A page since
+           16-12-2026 (it was a window in Coches); leaving it cuts the link with the adapter. -->
+      <div class="native-app-container">
+        <div class="native-section-header">
+          <span class="section-tag">COCHE</span>
+          <h2 class="section-title">Lectura OBD</h2>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-4px-0-0">Datos del coche en tiempo real mediante un adaptador OBD Bluetooth.</p>
+        </div>
+        <div class="glass details-card obd-page">
+          <p class="obd-intro">Conecta un adaptador OBD Bluetooth a la toma de diagnóstico del coche para consultar sus datos en tiempo real. El acceso es de solo lectura: no se borran códigos de avería ni se modifica ningún ajuste del coche.</p>
+          <p class="obd-intro obd-muted">Requisitos: un adaptador con Bluetooth de bajo consumo (BLE) y el navegador Chrome o Edge, en Android o en un ordenador. El adaptador no debe estar vinculado a otro dispositivo.</p>
+          <p class="obd-intro obd-muted" id="obdTested">Adaptadores probados: <strong>Vgate iCar Pro 2S</strong> (recomendado). También son compatibles los adaptadores ELM327 con Bluetooth de bajo consumo (BLE).</p>
+          <p class="obd-status" id="obdStatus" aria-live="polite" data-tone="">Sin conexión.</p>
+          <div class="obd-actions">
+            <button type="button" class="btn-primary" id="obdConnect" data-on-click="Obd.connect()">Conectar</button>
+            <button type="button" class="btn-secondary" id="obdRead" data-on-click="Obd.readOnce()" hidden>Leer una vez</button>
+            <button type="button" class="btn-secondary" id="obdLive" data-on-click="Obd.toggleLive()" hidden>En directo</button>
+            <button type="button" class="btn-secondary" id="obdDisconnect" data-on-click="Obd.disconnect()" hidden>Desconectar</button>
+          </div>
+          <p class="obd-muted obd-awake" id="obdAwake" hidden>La pantalla permanece encendida mientras dura la conexión.</p>
+          <!-- The chosen figures, each as text, a bar, half a dial or a dial, and the chart of the last minutes (built by features/obd.js) -->
+          <div class="obd-board" id="obdBoard"></div>
+          <p class="obd-muted obd-sign-hint" id="obdSignHint" hidden>Potencia negativa: la batería recibe energía (frenada regenerativa o carga).</p>
+          <button type="button" class="btn-secondary obd-pick-open" id="obdPickOpen" data-on-click="Obd.openPicker()">Elegir sensores</button>
+          <details class="obd-log-box">
+            <summary>Registro de la conexión</summary>
+            <p class="obd-muted">Órdenes enviadas al adaptador y sus respuestas: el inicio de cada conexión y los últimos diez minutos. Sirve para diagnosticar problemas de conexión. Aquí se muestran las últimas líneas; la copia y la descarga incluyen el registro completo.</p>
+            <div class="obd-log-actions">
+              <button type="button" class="btn-secondary btn-sm" data-on-click="Obd.copyLog()">Copiar registro</button>
+              <button type="button" class="btn-secondary btn-sm" data-on-click="Obd.downloadLog()">Descargar registro</button>
+            </div>
+            <pre class="obd-log" id="obdLog"></pre>
+          </details>
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,84 @@
+    <a class="legal-back" href="/">← Volver a EVbro</a>
+    <h1>Aviso legal y privacidad</h1>
+    <p class="legal-version">Versión del texto: {{ legal_version }}</p>
+    <p class="legal-lead">EVbro es un programa de código abierto para seguir y controlar un coche Ebro. Esta instalación la gestiona
+      <strong>{{ operator or "el administrador de este servidor" }}</strong>{% if host %} en <code>{{ host }}</code>{% endif %}. Este texto explica, sin letra pequeña, qué datos guarda, para qué, quién los recibe y qué puedes pedir.</p>
+    <p class="legal-note"><strong>EVbro no es un producto de Ebro ni de Chery</strong>, ni está respaldado, autorizado o mantenido por ellas. «Ebro» y los nombres de sus modelos son marcas de sus titulares y aquí solo se usan para decir con qué coches funciona.</p>
+
+    <h2 id="responsable">Quién responde de tus datos</h2>
+    <p>{{ operator or "La persona que administra este servidor" }} es quien decide cómo se usan los datos que guarda esta instalación (en términos legales, el <em>responsable del tratamiento</em>).
+      {% if contact %}Para cualquier petición sobre tus datos escribe a <a href="mailto:{{ contact }}">{{ contact }}</a>.{% else %}Para cualquier petición sobre tus datos, habla con el administrador de este servidor.{% endif %}</p>
+
+    <h2 id="datos">Qué se guarda</h2>
+    <ul>
+      <li><strong>Tu cuenta de EVbro:</strong> usuario, contraseña (solo un resumen del que no se puede sacar la contraseña), fecha de alta y de último acceso, la fecha en que aceptaste este texto y qué versión, la clave pública de la huella si la activas, tus preferencias (idioma, zona horaria, tema, orden de los paneles) y, si lo pones, tu <strong>email</strong>: solo sirve para mandarte un enlace cuando olvidas la contraseña y un aviso si se cambia.</li>
+      <li><strong>Tu cuenta de Ebro:</strong> el teléfono y la contraseña con los que entras en la app oficial, la sesión que abre la nube de Ebro y el PIN si decides guardarlo. El teléfono, la contraseña, el PIN y la sesión se guardan <strong>cifrados</strong>. Mientras el servidor está encendido, la sesión está además en su memoria, nunca en el disco. Con todo ello el servidor consulta tu coche y le manda órdenes en tu nombre, también con la aplicación cerrada. Darle a un tercero la contraseña de tu cuenta de Ebro es una decisión tuya: piensa a quién se la das.</li>
+      <li><strong>Tu coche:</strong> bastidor, matrícula, ficha, las lecturas que da el coche (posición, velocidad, batería, gasolina, odómetro, puertas, ventanillas…) y el historial que se construye con ellas: viajes con su ruta, horas y velocidades, cargas, repostajes, mantenimiento, gastos, lugares, y los documentos y fotos que subas (cifrados).</li>
+      <li><strong>Avisos:</strong> si los activas, los canales que configures (Telegram, Pushover, webhook, notificaciones del navegador o del móvil), con sus claves, la dirección del webhook y las suscripciones del navegador cifradas (el número del chat de Telegram, sin cifrar), y un historial de lo enviado.</li>
+      <li><strong>Partes amistosos:</strong> si haces uno, los datos del accidente y de los dos vehículos y conductores (también los del otro conductor), el croquis, las fotos y las firmas, todo <strong>cifrado</strong>. El PDF firmado se guarda con los documentos del coche. Un parte sin terminar que nadie toca en 30 días se borra.</li>
+      <li><strong>Técnico:</strong> la dirección IP y el navegador de cada sesión y de cada orden enviada al coche (quién la mandó), y los registros del servidor: los accesos fallidos con el usuario y la IP, los fallos técnicos (a veces con el bastidor del coche) y, en un registro de accesos aparte, cada petición que recibe con su IP y la dirección pedida (sin lo que va detrás del «?» y con el bastidor recortado a sus seis últimos caracteres).</li>
+    </ul>
+    <p><strong>Si otras personas conducen tu coche</strong> o le das acceso a otra cuenta, EVbro también registra sus viajes (rutas, horas, velocidades). Es tu responsabilidad decírselo antes. Una cuenta asociada ve, la primera vez que entra, de quién es la cuenta, qué ve quien se la creó y que se registran la posición y los viajes del coche.</p>
+
+    <h2 id="finalidad">Para qué</h2>
+    <p>Solo para darte el servicio: enseñarte el estado del coche, construir tus históricos, avisarte de lo que pidas y ejecutar las órdenes que mandes. No hay publicidad, no se venden datos y no hay analítica ni seguimiento.</p>
+
+    <h2 id="destinatarios">Quién más recibe algo</h2>
+    <ul>
+      <li><strong>La nube de Ebro</strong> (del fabricante): tu teléfono, contraseña y PIN para entrar, el bastidor y las órdenes que mandes. Es lo que permite hablar con el coche.</li>
+      <li><strong>Los servidores de mapas de OpenStreetMap</strong> (y, si fallan, los de OpenStreetMap France): tu navegador les pide las imágenes del mapa, así que ven tu dirección IP y la zona que miras.</li>
+      {% if geocoder_host %}<li>{% if geocoder_host == "nominatim.openstreetmap.org" %}<strong>El buscador de direcciones de OpenStreetMap</strong> (Nominatim){% else %}<strong>El buscador de direcciones</strong> que ha elegido el administrador (<code>{{ geocoder_host }}</code>){% endif %}: el servidor le envía las coordenadas del inicio y el final de viajes, cargas y repostajes{% if geocoder_rounding %}, redondeadas a unos {{ geocoder_rounding }},{% else %}, sin redondear,{% endif %} para poner la dirección, y lo que buscas o marcas en el mapa al crear una zona.</li>{% endif %}
+      <li><strong>El proveedor de correo</strong> de este servidor: tu email y los enlaces para restablecer la contraseña, cuando hay que mandarlos.</li>
+      <li><strong>Los servicios de notificaciones</strong> de tu navegador o móvil (Google, Mozilla o Apple) entregan los avisos; su contenido va cifrado y no lo pueden leer. <strong>Telegram y Pushover</strong>, si los configuras, reciben el texto del aviso (nombre del coche, lugares, batería) y tienen sus servidores fuera de la Unión Europea.</li>
+      <li><strong>Tu propio Home Assistant o Traccar</strong>, si los conectas, reciben el estado y la posición del coche.</li>
+      {% if catalog_host %}<li><strong>El catálogo de piezas en línea</strong> (<code>{{ catalog_host }}</code>), al que el administrador ha conectado este servidor: de allí se descarga el catálogo y, cuando propones una pieza, se le envía la pieza (tipo, marca, referencias, especificación, cantidad) y la marca, el modelo y los años de los coches a los que vale, sin tu nombre, la matrícula ni el bastidor.</li>
+      {% endif %}{% for item in extension_legal.recipients %}<li>{{ item }}</li>
+      {% endfor %}<li>Para los precios de la luz, de las gasolineras y de los puntos de recarga se descargan datos públicos (Red Eléctrica, Ministerio, DGT) <strong>sin enviar nada tuyo</strong>.</li>
+    </ul>
+    <p>Si el administrador de este servidor lo activa, una vez al día se envía al proyecto EVbro un informe anónimo con cifras del servidor (versión, número de cuentas por tramos, funciones en uso) y fallos técnicos (también los de la página en tu navegador), sin ningún dato tuyo: ni nombres, ni matrículas, ni posiciones, ni viajes.</p>
+
+    <h2 id="acceso">Quién lo ve</h2>
+    <ul>
+      <li><strong>Tú</strong>, y las cuentas asociadas a las que des acceso a un coche, con el nivel que elijas (ver, anotar, controlar).</li>
+      <li><strong>El otro conductor de un parte amistoso</strong>, si le enseñas el QR: ve ese parte entero (como en el papel), rellena sus datos, lo firma y puede descargar el PDF firmado durante 7 días; nada más del coche ni de tu cuenta. El enlace deja de servir a los 30 minutos sin usarse o cuando sigues el parte en tu móvil.</li>
+      <li><strong>Quien tenga un enlace de posición</strong>, si compartes la de un coche: ve en un mapa dónde está y cuándo se leyó esa posición, hasta que el enlace termine o lo cortes; nada más del coche ni de tu cuenta. El servidor borra los enlaces 30 días después de que terminen.</li>
+      <li><strong>El administrador del servidor</strong> ve cuántos coches y cuentas tienes y si tu cuenta de Ebro está conectada; <strong>no</strong> ve el nombre, la matrícula ni el bastidor de tus coches, su posición ni tus históricos desde la consola. Sí puede poner una contraseña nueva a tu cuenta (por ejemplo, si la olvidas) y, con ella, entrar en ella. Quien tenga acceso completo al servidor y a su clave maestra podría, técnicamente, leer la base de datos, incluidas las credenciales de Ebro: usa solo un servidor de alguien en quien confíes.</li>
+      {% for item in extension_legal.access %}<li>{{ item }}</li>
+      {% endfor %}
+      <li><strong>Las copias de seguridad</strong>: si el administrador usa el guion de copias de EVbro, cada copia guarda, junto a los datos, la clave que los descifra, salvo que la tenga en otro sitio. Quien consiga una copia completa podría leerlo todo, también las credenciales de Ebro.</li>
+      <li><strong>Si propones una pieza al catálogo</strong>, el administrador la ve con tu nombre de usuario para revisarla; una vez aprobada, la ven todas las cuentas de este servidor, sin tu nombre, y se queda aunque borres tu cuenta.</li>
+    </ul>
+
+    <h2 id="plazos">Cuánto tiempo</h2>
+    <p>Mientras tengas cuenta, con los plazos que ha fijado el administrador de este servidor (puede cambiarlos y borrar antes desde su consola):
+      las <strong>lecturas en bruto del coche</strong> {% if snapshots_days %}se borran a los {{ snapshots_days }} días{% else %}no se borran solas{% endif %};
+      los <strong>viajes</strong> con su ruta {% if trips_days %}se borran a los {{ trips_days }} días{% else %}no se borran solos{% endif %};
+      y las <strong>cargas</strong> {% if charges_days %}se borran a los {{ charges_days }} días{% else %}no se borran solas{% endif %}.</p>
+    {% if geocoder_host %}<p>Las <strong>direcciones</strong> que devuelve el buscador de direcciones se guardan en el servidor unidas solo al punto que se le envió, sin cuenta ni coche, así que no se borran con tu cuenta: {% if geocode_cache_days %}se borran a los {{ geocode_cache_days }} días de pedirlas{% else %}no se borran solas{% endif %}.</p>{% endif %}
+    {% for item in extension_legal.retention %}<p>{{ item }}</p>
+    {% endfor %}
+    <p>Los <strong>registros del servidor</strong> no caducan por fecha: el fichero de registro de EVbro guarda como mucho unos {{ log_mb }} MB, y el de accesos unos {{ access_log_mb }} MB más, y cada uno, al llenarse, descarta lo más antiguo, así que lo que duran depende de la actividad del servidor. Si EVbro funciona con Docker, como se instala normalmente, Docker guarda además lo que el programa escribe en pantalla, también con un tope de tamaño, hasta que el contenedor se vuelve a crear (por ejemplo, al actualizar). Las <strong>copias de seguridad</strong> se conservan unas semanas.</p>
+
+    <h2 id="derechos">Lo que puedes pedir y hacer tú</h2>
+    <ul>
+      <li><strong>Descargar</strong> en Ajustes → Cuenta → «Tus datos» un ZIP con tus coches, sus históricos, gastos, mantenimiento y ficheros y, aparte, tus datos personales: la cuenta, las sesiones abiertas, tus avisos, las órdenes, las cuentas asociadas y sus permisos, el teléfono de tu cuenta de Ebro, los enlaces con Home Assistant y Traccar y las lecturas en bruto de los últimos {{ readings_days }} días. Una cuenta asociada descarga ahí lo suyo; el historial del coche es de la cuenta que lo comparte. Lo que no esté en ese ZIP puedes pedirlo {% if contact %}en <a href="mailto:{{ contact }}">{{ contact }}</a>{% else %}al administrador{% endif %}.</li>
+      {% for item in extension_legal.rights %}<li>{{ item }}</li>
+      {% endfor %}
+      <li><strong>Corregir</strong> cualquier dato desde la propia aplicación.</li>
+      <li><strong>Desconectar tu cuenta de Ebro</strong> cuando quieras: se borran su contraseña, su PIN y su sesión.</li>
+      <li><strong>Borrar tu cuenta</strong> entera, con todo lo suyo, en Ajustes → Cuenta → «Borrar la cuenta». Quedan, hasta que caducan, las copias de seguridad y los registros del servidor; y, si contestas la encuesta opcional de por qué te vas, esa respuesta con tu nombre de usuario, que lee el administrador.</li>
+      <li>Si crees que tus datos se tratan mal, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</li>
+    </ul>
+
+    <h2 id="avisos">Cosas que debes saber</h2>
+    <ul>
+      <li>EVbro usa la misma conexión que la app oficial, <strong>sin acuerdo con Ebro ni con Chery</strong>. Ebro admite una sola sesión por cuenta: al usar EVbro puede que la app oficial te pida entrar de nuevo, y al revés. Ebro podría cambiar o cortar su servicio y dejar EVbro sin funcionar, o limitar o bloquear una cuenta que se usa así.</li>
+      <li>Por defecto, las órdenes que abren el coche piden el PIN cada vez; puedes cambiarlo en Ajustes. Eres responsable de lo que ordenes y de a quién des acceso.</li>
+      <li>Los consumos, kWh, litros y costes son estimaciones a partir de lo que informa el coche.</li>
+      <li>Esta web usa una cookie para saber que eres tú y otra para recordar tu idioma, y guarda en tu navegador tus preferencias y una copia de los últimos datos para poder abrirla sin conexión (se borra al cerrar la sesión). No hay cookies de seguimiento.</li>
+      <li>Un parte amistoso guarda datos del otro conductor: úsalos solo para ese accidente y para tramitarlo con las aseguradoras.</li>
+    </ul>
+
+    <p class="legal-foot" id="codigo">EVbro se distribuye con la Elastic License 2.0. Código fuente: <a href="{{ source_url }}">{{ source_label }}</a>. Versión que funciona aquí: {{ version or "sin número (desarrollo)" }}{% if commit %}, compilación <code>{{ commit }}</code>{% endif %}.
+      {% if source_is_public %}Cada versión publicada lleva en ese repositorio la etiqueta <code>v</code> y su número.{% else %}Ese enlace lo ha puesto el administrador de este servidor para su versión de EVbro.{% endif %}{% for item in extension_legal.source %} {{ item }}{% endfor %}
+      Lo que EVbro incluye de otros, con su licencia, está en {% if notices_url %}<a href="{{ notices_url }}">THIRD-PARTY-NOTICES.md</a>{% else %}el fichero THIRD-PARTY-NOTICES.md de ese código{% endif %}.</p>

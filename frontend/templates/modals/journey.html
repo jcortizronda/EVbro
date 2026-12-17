@@ -1,0 +1,17 @@
+  <div id="journeyModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card">
+      <h3 id="jnFormTitle">Nuevo viaje largo</h3>
+      <div class="form-grid">
+        <div class="form-group full"><label for="jnName">Nombre</label><input type="text" id="jnName" class="form-control" maxlength="120" placeholder="Ej. Vacaciones Asturias 2026" /></div>
+        <div class="form-group"><label for="jnStart">Inicio</label><input type="datetime-local" id="jnStart" class="form-control" data-on-change="Journeys.schedulePreview()" /></div>
+        <div class="form-group"><label for="jnEnd">Final</label><input type="datetime-local" id="jnEnd" class="form-control" data-on-change="Journeys.schedulePreview()" /></div>
+        <div class="form-group full"><label for="jnNotes">Notas</label><textarea id="jnNotes" class="form-control" rows="2" placeholder="Con quién, por dónde, qué tal fue…"></textarea></div>
+      </div>
+      <div id="jnPreview" aria-live="polite"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary u-color-var-accent-red_margin-right-auto" id="jnDelete" data-on-click="Journeys.remove()" hidden>Borrar</button>
+        <button type="button" class="btn-secondary" data-on-click="Journeys.close('journeyModal')">Cancelar</button>
+        <button type="button" class="btn-primary" data-on-click="Journeys.save()">Guardar</button>
+      </div>
+    </div>
+  </div>

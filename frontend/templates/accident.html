@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- The other driver's side of an accident statement (app/public_accident.py): public, the token in the address is the credential -->
+  <title>{{ texts.title }} · EVbro</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg">
+  <link rel="stylesheet" href="/static/css/base/tokens.css?v={{ v['/static/css/base/tokens.css'] }}">
+  <link rel="stylesheet" href="/static/css/features/accident.css?v={{ v['/static/css/features/accident.css'] }}">
+  <script src="/static/share/theme.js?v={{ v['/static/share/theme.js'] }}"></script>
+  <script type="application/json" id="i18nData">{{ i18n_json|safe }}</script>
+  <script src="/static/js/core/i18n.js?v={{ v['/static/js/core/i18n.js'] }}"></script>
+</head>
+<body class="acc-page">
+  <main>
+    <header class="acc-page-head">
+      <h1>{{ texts.heading }}</h1>
+      {% if alive %}
+      <p>{{ texts.intro }}</p>
+      {% endif %}
+    </header>
+    <div id="accPage">
+      {% if not alive %}
+      <div class="acc-panel"><h2>{{ texts.gone }}</h2><p>{{ texts.gone_text }}</p></div>
+      {% endif %}
+    </div>
+    <p class="acc-foot">EVbro</p>
+  </main>
+  {% if alive %}
+  <script src="/static/js/features/accident-form.js?v={{ v['/static/js/features/accident-form.js'] }}"></script>
+  <script src="/static/accident/page.js?v={{ v['/static/accident/page.js'] }}"></script>
+  {% endif %}
+</body>
+</html>

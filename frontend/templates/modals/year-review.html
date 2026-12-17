@@ -1,0 +1,17 @@
+  <div id="yearReviewModal" class="modal-overlay year-modal" data-outside="close" role="dialog" aria-modal="true" aria-labelledby="yearModalTitle">
+    <!-- «Tu año» (features/year-review.js, services/year_review.py): cards to swipe, and the whole year as a picture -->
+    <div class="modal-card year-sheet">
+      <div class="year-head">
+        <h3 id="yearModalTitle">Tu año</h3>
+        <button type="button" class="icon-btn" aria-label="Cerrar" data-on-click="YearReview.close()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="year-chips" id="yearChips" role="group" aria-label="Año"></div>
+      <div class="year-deck mr-deck" id="yearDeck" tabindex="0" aria-live="polite"></div>
+      <div class="year-dots" id="yearDots" aria-hidden="true"></div>
+      <div class="year-actions">
+        <button type="button" class="btn-primary" id="yearShareBtn" data-on-click="YearReview.share()">Compartir</button>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,145 @@
+/* EVbro — Large text (accessibility audit item 41, WCAG 1.4.4 and 1.4.10).
+   Every font size is a step of the type scale in rem (base/tokens.css), so the text size the person chose in the browser or the
+   phone reaches the whole page. From 140 % on, core/theme-boot.js marks <html data-text="large"> and these rules give the crowded
+   places room: what never wrapped (buttons, badges, one-line rows with «…») takes as many lines as it needs, and on a phone the
+   rows of two or three blocks become one column. At the normal size none of this applies.
+   Standalone sheet: the load ORDER (templates/index.html) matters; it goes after the feature sheets, before utilities.css. */
+
+/* ───────── What never wrapped: buttons, badges, segmented controls ───────── */
+html[data-text="large"] :is(.btn-primary, .btn-secondary, .btn-danger, .status-badge, .range-pct-badge, .theme-seg-btn, .vp-seg-btn, .costs-period-btn,
+  .maint-mode-btn, .charge-seg button, .sub-nav-btn, .ex-chip, .maint-chip, .csched-day, .link-btn) {
+  max-width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; hyphens: auto; text-align: center; line-height: 1.2;   /* «Cam-biar», with its hyphen */
+}
+html[data-text="large"] :is(.btn-primary, .btn-secondary, .btn-danger) { height: auto; padding-top: 0.4em; padding-bottom: 0.4em; }
+
+/* ───────── One-line rows cut with «…»: the whole text, on as many lines as it needs ───────── */
+html[data-text="large"] :is(.hist-when, .hist-place, .tl-main strong, .tl-main small, .jn-row-main strong, .jn-item span, .gf-address,
+  .fs-row-name, .fs-row-sub, .vdoc-name, .drives-filters-sum, .page-banner .section-title, .side-item span) {
+  white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
+}
+/* Page banners (Inicio, Carga, Confort): the title and its state on two lines when they do not fit on one */
+html[data-text="large"] .page-banner { height: auto; }
+html[data-text="large"] .page-banner .page-head-main { flex-wrap: wrap; }
+html[data-text="large"] .page-banner .page-head-meta { flex-wrap: wrap; }
+html[data-text="large"] .page-banner .status-badge.status-badge { flex-shrink: 1; }
+
+/* ───────── On a phone: one column ───────── */
+@media (max-width: 600px) {
+  html[data-text="large"] :is(.native-dual-range, .native-action-grid .action-row-top, .native-action-grid .action-row-bottom,
+    .native-action-grid .action-row-pair, .charge-buttons, .charge-kpis-grid, .kpi-triplet, .comfort-seats, .comfort-chips,
+    .costs-hero-kpis, .costs-grid, .costs-loan-tiles, .costs-loan-rows, .theme-seg, .hw-temps, .hw-buttons, .tpms-grid, .rf-kpis, .st-totals, .summary-cards-grid, .jn-kpis,
+    .gf-cols, .gf-cols-3, .gf-shortcuts, .field-pair, .cc-pair, .part-grid, .form-grid, .maint-mode-switch, .vp-seg, .ci-map,
+    .modal-actions.notice-actions, .filters-bar, .vp-grid, .vdoc-form, .charge-seg, .sub-nav-bar) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-text="large"] :is(.kpi-span-2, .sub-nav-bar .sub-nav-btn:last-child:nth-child(odd)) { grid-column: auto; }
+  html[data-text="large"] .hw-temps { grid-auto-flow: row; }       /* its figures add columns of their own: here, one under the other */
+  html[data-text="large"] .fs-fuels { grid-template-columns: repeat(2, minmax(0, 1fr)); }     /* the four petrol boxes, two by two */
+  /* Ajustes: the five sections one under the other, icon beside the name */
+  html[data-text="large"] .settings-sub-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  html[data-text="large"] .settings-sub-nav .sub-nav-btn { flex-direction: row; justify-content: flex-start; padding: 8px 12px; text-align: left; }
+  html[data-text="large"] .csched-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Spacing in rem doubles with the text and eats the width the text needs: the big cards keep a phone's padding */
+  html[data-text="large"] .details-card { padding: 16px 14px; }
+  /* Sensores: the value under its name, not squeezed beside it */
+  html[data-text="large"] .sensor-row { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; }
+  html[data-text="large"] .sensor-value { justify-self: start; max-width: 100%; padding-left: 0; text-align: left; }
+  html[data-text="large"] .sensor-group-head { flex-wrap: wrap; }
+  html[data-text="large"] #allSensorsListContainer:not(#u1):not(#u2):not(#u3) { padding: 4px; }   /* beats its utility class */
+  /* Rows of the histories (trips, charges, interventions): date, place, figure and note one under the other */
+  html[data-text="large"] .hist-row > summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "when chev" "place chev" "big chev" "small chev"; }
+  html[data-text="large"] :is(.hist-big, .hist-small) { justify-self: start; }
+  /* Mantenimiento: each recommendation's buttons one per row; the steps of the plan as wide as their text */
+  html[data-text="large"] .ma-actions > :is(.btn-primary, .btn-secondary) { flex: 1 1 100%; white-space: normal; }
+  html[data-text="large"] .ma-head { flex-wrap: wrap; }
+  html[data-text="large"] .maint-steps { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); }
+}
+
+/* A page title longer than the screen (one word: «Mantenimiento») breaks instead of going past the edge */
+html[data-text="large"] .section-title { hyphens: auto; overflow-wrap: anywhere; }
+
+/* The figures of Inicio (range, odometer, speed): as many per row as fit */
+html[data-text="large"] .native-kpi-row { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+
+/* Fields: their own width (20 characters by default) no longer pushes the row past the screen */
+html[data-text="large"] :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+
+/* ───────── Single places ───────── */
+/* Header and bottom bar: their text grows to the whole size the person asked for (audit item 41b; they stopped at 20 and 16 px,
+   which WCAG 1.4.4 does not allow, and at 200 % the car picker read «E.»). They get the room by growing taller, not by cutting. */
+/* Header: the car's name at its full size. On a computer it stays in its row, with more width */
+html[data-text="large"] .vehicle-select { max-width: 20rem; }
+@media (max-width: 768px) {
+  /* On a phone, two rows: the mark and the three round buttons on top, the car picker under them with the whole width */
+  html[data-text="large"] .navbar-main { height: auto; min-height: 56px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px; row-gap: 6px; }
+  html[data-text="large"] .navbar-left { display: contents; }
+  html[data-text="large"] .vehicle-selector-wrapper { order: 3; flex: 1 1 100%; min-width: 0; }
+  html[data-text="large"] .vehicle-select { flex: 1 1 auto; width: 100%; max-width: none; }
+}
+/* Bottom bar: every name whole, at its size. The sections that fit share one row, as always; when they do not (five or six, or
+   long names) the bar takes another row instead of shrinking or cutting them. The page leaves the room the bar really takes
+   (--dock-h, measured by features/dock.js). */
+html[data-text="large"] .native-bottom-dock { flex-wrap: wrap; row-gap: 6px; }
+html[data-text="large"] .native-bottom-dock .dock-item { flex: 1 1 auto; min-width: auto; padding: 4px 6px; letter-spacing: normal; }
+html[data-text="large"] .native-bottom-dock .dock-item span { max-width: none; overflow: visible; text-overflow: clip; }
+@media (max-width: 600px) {
+  html[data-text="large"] .tab-content { padding-bottom: calc(var(--dock-h, 62px) + 34px); }
+}
+html[data-text="large"] .home-edit-bar { bottom: calc(var(--dock-h, 62px) + 8px); }
+/* Coches: «Elegido» goes under the car's name when both do not fit */
+html[data-text="large"] .car-pick { flex-wrap: wrap; }
+/* An icon beside a text that now wraps keeps its size */
+html[data-text="large"] :is(button, .btn-primary, .btn-secondary, .vp-section-title) > svg { flex-shrink: 0; }
+html[data-text="large"] .vehicle-vin-badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+/* A section title with its state badge (Ajustes, the car sheet): the badge goes under the name when both do not fit */
+html[data-text="large"] .vp-section-title { flex-wrap: wrap; row-gap: 4px; }
+/* Confort: the temperature bubble grows with its figure; each button's state goes under its name when it does not fit beside it */
+html[data-text="large"] .native-climate-panel .climate-bubble { width: 7.75rem; height: 7.75rem; }
+html[data-text="large"] .comfort-tile { flex-wrap: wrap; }
+html[data-text="large"] .comfort-tile .comfort-text { flex: 1 1 8rem; }
+
+/* ───────── Windows (audit item 41b): each one seen at 390 px with the text at 150 % and 200 % (tools/e2e/large_text.py) ───────── */
+/* A title of one long word breaks instead of going past the window */
+html[data-text="large"] .modal-card h3 { overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 600px) {
+  /* Padding in rem doubles with the text and eats the width the text needs: the window and its fields keep a phone's padding */
+  html[data-text="large"] .modal-overlay { padding: 8px 6px; }
+  html[data-text="large"] .modal-card { padding: 18px 14px; }
+  html[data-text="large"] .modal-card :is(.form-control, .pin-input, .auth-field input, .auth-field textarea, .switch-row, .ad-survey, .auth-error, .gf-tariff) {
+    padding-left: 12px; padding-right: 12px;
+  }
+  html[data-text="large"] .modal-card .gf-search-field input.form-control { padding-left: calc(0.7rem + 22px); }      /* its magnifying glass */
+  /* A field and the button beside it («Mostrar», «Buscar»): the button goes under the field */
+  html[data-text="large"] :is(.acc-password-row, .gf-search) { flex-wrap: wrap; }
+  html[data-text="large"] :is(.acc-password-row, .gf-search) > :is(.btn-secondary, .acc-password-show) { flex: 1 1 100%; }
+  /* «Qué tiene acceso a tu cuenta»: «Cerrar» or «Quitar» under the name of what it removes */
+  html[data-text="large"] .aa-row { flex-wrap: wrap; }
+  html[data-text="large"] .aa-row > div { flex: 1 1 12rem; }
+  /* The trip's replay: its button, the bar and the instant, one under the other */
+  html[data-text="large"] .route-replay { flex-wrap: wrap; }
+  html[data-text="large"] .route-replay > * { flex: 1 1 100%; }
+  html[data-text="large"] .route-replay-info { text-align: left; }
+  /* A long trip, day by day: the date and its km on one line, the bar under them */
+  html[data-text="large"] .jn-day { grid-template-columns: minmax(0, 1fr) auto; }
+  html[data-text="large"] .jn-day .jn-day-bar { grid-column: 1 / -1; grid-row: 2; }
+  /* A geofence's map: the address of the point goes under the map, not over half of it */
+  html[data-text="large"] .gf-map { height: auto; }
+  html[data-text="large"] #geofenceModalMap { height: 200px; }
+  html[data-text="large"] .geofence-address-pill { position: static; flex-direction: column; align-items: flex-start; gap: 2px; border-width: 1px 0 0; border-radius: 0; box-shadow: none; }
+  /* Fuses: the two views one per line when they do not fit, and what a fuse feeds never covers more than a third of the window */
+  html[data-text="large"] .fz-views { flex-wrap: wrap; }
+  html[data-text="large"] .fz-detail { max-height: 34vh; overflow-y: auto; }
+  /* «Borrar la cuenta»: each reason apart from the next one */
+  html[data-text="large"] .ad-survey-opt { padding: 6px 0; line-height: 1.25; }
+}
+/* A closed list writes one line and cannot wrap: an option longer than the window ends in «…» instead of going under the arrow */
+html[data-text="large"] select { text-overflow: ellipsis; }
+/* «Elegir archivo»: the browser's button on one line and the file's name under it */
+html[data-text="large"] .modal-card input[type="file"] { height: auto; }
+html[data-text="large"] .modal-card input[type="file"]::file-selector-button { display: block; margin: 0 0 6px; font: inherit; }
+
+/* ───────── Charts (audit item 41b) ───────── */
+/* The canvas charts write with the person's text size (charge-charts.js, stats.js): the two of a charge get the height their taller
+   axis labels take, so the plot keeps its own */
+html[data-text="large"] .charge-canvas-container { height: calc(215px + 2.2rem); min-height: 0; }
+html[data-text="large"] .charge-curve-canvas-container { height: calc(170px + 1.9rem); min-height: 0; }

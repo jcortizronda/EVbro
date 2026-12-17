@@ -1,0 +1,190 @@
+    <section id="tabMore" class="tab-content">
+      <div class="native-app-container">
+        
+        <div class="u-margin-bottom-1p25rem">
+          <span class="u-font-size-var-fs-xs_font-weight-800_letter-spacing-0p08em_text-transform-uppercase_color-var-text-secondary">MÁS OPCIONES</span>
+          <h2 class="u-font-size-var-fs-3xl_font-weight-800_margin-4px-0-0_color-var-text-primary">Menú principal</h2>
+        </div>
+
+        <div class="native-action-grid">
+          <div class="action-row-top u-grid-template-columns-1fr-1fr">
+            <!-- Carga and Confort: in the bottom bar by default; here only when the bar does not have them (features/dock.js) -->
+            <button type="button" class="native-card-btn" data-on-click="switchTab('charges')">
+              <div class="card-icon-wrap tone-green">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Carga</strong>
+                <span class="card-subtitle">Batería, ciclo de carga, programación e historial</span>
+              </div>
+            </button>
+            <button type="button" class="native-card-btn" data-on-click="switchTab('climate')">
+              <div class="card-icon-wrap tone-info">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"></path></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Confort</strong>
+                <span class="card-subtitle">Clima, desempañado y asientos</span>
+              </div>
+            </button>
+          </div>
+          <div class="action-row-single">
+            <!-- Statistics -->
+            <button type="button" class="native-card-btn" data-feature="stats" data-on-click="switchTab('stats')">
+              <div class="card-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-5 4 3 5-7"></path></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Estadísticas</strong>
+                <span class="card-subtitle">Gráficas de kilómetros, energía, dinero, consumo y salud de la batería</span>
+              </div>
+            </button>
+          </div>
+          <div class="action-row-single">
+            <!-- Timeline and search -->
+            <button type="button" class="native-card-btn" data-on-click="switchTab('timeline')">
+              <div class="card-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M11 7v4l2.5 1.5"></path></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Cronología y búsqueda</strong>
+                <span class="card-subtitle">Todo el historial del coche en una lista; busca una referencia, un taller o una factura</span>
+              </div>
+            </button>
+          </div>
+          <div class="action-row-top u-grid-template-columns-1fr-1fr">
+            <!-- Trips -->
+            <button type="button" class="native-card-btn" data-on-click="switchTab('drives')">
+              <div class="card-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Historial de viajes</strong>
+                <span class="card-subtitle">Tus viajes, con mapa y consumo</span>
+              </div>
+            </button>
+
+            <!-- Maintenance -->
+            <button type="button" class="native-card-btn" data-feature="maintenance" data-on-click="switchTab('maintenance')">
+              <div class="card-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Mantenimiento</strong>
+                <span class="card-subtitle">Revisiones, aceite y filtros</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="action-row-top u-grid-template-columns-1fr-1fr_margin-top-10px">
+            <!-- Geofences -->
+            <button type="button" class="native-card-btn" data-on-click="switchTab('geofences')">
+              <div class="card-icon-wrap tone-info">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Geocercas y tarifas</strong>
+                <span class="card-subtitle">Tus lugares y el precio de cargar en cada uno</span>
+              </div>
+            </button>
+
+            <!-- Refuels -->
+            <button type="button" class="native-card-btn" data-on-click="switchTab('refuels')">
+              <div class="card-icon-wrap tone-amber">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M3 22h12M5 10h8"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0v-7l-2.5-2.5"/></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Repostajes</strong>
+                <span class="card-subtitle">Consumo real, precio del litro y coste por 100 km</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="action-row-top u-grid-template-columns-1fr-1fr_margin-top-10px">
+            <!-- Expenses -->
+            <button type="button" class="native-card-btn" data-feature="costs" data-on-click="switchTab('expenses')">
+              <div class="card-icon-wrap tone-amber">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Gastos</strong>
+                <span class="card-subtitle">Seguro, impuestos, garaje y más</span>
+              </div>
+            </button>
+
+            <!-- Costs -->
+            <button type="button" class="native-card-btn" data-feature="costs" data-on-click="switchTab('costs')">
+              <div class="card-icon-wrap tone-green">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Costes</strong>
+                <span class="card-subtitle">Balance de todo lo que cuesta</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="action-row-top u-grid-template-columns-1fr-1fr_margin-top-10px">
+            <!-- Car sheet -->
+            <button type="button" class="native-card-btn" data-on-click="openVehicleSettings()">
+              <div class="card-icon-wrap tone-info">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3v-5l2-5h12l3 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M5 12h14"/></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Coches</strong>
+                <span class="card-subtitle">Elegir coche, ficha, seguro, documentos y consumibles</span>
+              </div>
+            </button>
+
+            <!-- The car book (PDF), beside the cars; only for who may edit the car -->
+            <button type="button" class="native-card-btn needs-edit" data-feature="book" data-on-click="CarBook.open()">
+              <div class="card-icon-wrap tone-violet">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M9 7h7M9 11h5"></path></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Libro del coche</strong>
+                <span class="card-subtitle">Todo tu coche en un PDF</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="action-row-single u-margin-top-10px">
+            <!-- Lectura OBD: the car's data through a Bluetooth OBD adapter (features/obd.js); only with the «obd» preview -->
+            <button type="button" class="native-card-btn" id="moreObdCard" data-on-click="switchTab('obd')">
+              <div class="card-icon-wrap tone-green">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-2 9H6z"/><path d="M8 11v3M12 11v3M16 11v3"/><path d="M9 8V5h6v3"/></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Lectura OBD</strong>
+                <span class="card-subtitle">Datos del coche en tiempo real mediante un adaptador OBD Bluetooth</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="action-row-top u-grid-template-columns-1fr-1fr_margin-top-10px">
+            <!-- Full HA sensor inspector -->
+            <button type="button" class="native-card-btn" data-on-click="switchTab('sensors')">
+              <div class="card-icon-wrap tone-green">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Sensores</strong>
+                <span class="card-subtitle">Todos los datos del coche, en directo</span>
+              </div>
+            </button>
+            <!-- Settings -->
+            <button type="button" class="native-card-btn" data-on-click="switchTab('settings')">
+              <div class="card-icon-wrap tone-violet">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              </div>
+              <div class="card-text-block">
+                <strong class="card-title">Ajustes y cuenta</strong>
+                <span class="card-subtitle">Cuenta, compartir, avisos y tema</span>
+              </div>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="btn-secondary home-customize dock-customize" id="dockCustomize" data-on-click="Dock.open()">Personalizar barra inferior</button>
+
+      </div>
+    </section>

@@ -1,0 +1,19 @@
+  <div id="chargeCostModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card">
+      <h3 class="u-margin-0-0-4px">Coste de la carga</h3>
+      <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-0-0-14px" id="chargeCostIntro"></p>
+      <!-- Either figure: writing one works out the other over the kWh of the charge (features/charge-sessions.js) -->
+      <div class="cc-pair">
+        <label class="vp-field"><span>Total pagado (€)</span><input type="number" id="chargeCostTotal" class="form-control" min="0" step="0.01" inputmode="decimal" /></label>
+        <label class="vp-field"><span>Precio (€/kWh)</span><input type="number" id="chargeCostPrice" class="form-control" min="0" max="5" step="0.001" inputmode="decimal" /></label>
+      </div>
+      <small class="vp-hint" id="chargeCostBase"></small>
+      <label class="vp-field u-margin-top-12px"><span>kWh de tu contador o cargador (opcional)</span><input type="number" id="chargeCostMeter" class="form-control" min="0" step="0.01" inputmode="decimal" />
+        <small class="vp-hint">Lo que marcó el cargador. Si lo pones, el coste se calcula sobre esos kWh.</small></label>
+      <p class="cc-note">El precio por kWh puede salir algo más alto que el del cargador: EVbro cuenta la energía que llega a la batería, un 10-15 % menos.</p>
+      <div class="modal-actions u-margin-top-16px">
+        <button type="button" class="btn-secondary" data-on-click="closeChargeCostModal()">Cancelar</button>
+        <button type="button" class="btn-primary" data-on-click="saveChargeCost()">Guardar</button>
+      </div>
+    </div>
+  </div>

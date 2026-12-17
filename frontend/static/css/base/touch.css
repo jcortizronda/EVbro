@@ -1,0 +1,23 @@
+/* EVbro — Immediate touch feedback.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ==========================================================
+   GLOBAL TOUCH & CLICK RESPONSIVENESS
+   Ensures instantaneous tap response without 300ms mobile delay
+   ========================================================== */
+button, 
+.btn, 
+.btn-primary, 
+.btn-secondary, 
+.nav-btn, 
+.sub-nav-btn, 
+.native-card-btn, 
+.dock-item, 
+.action-sheet-btn,
+.acc-header,
+[role="button"] {
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}

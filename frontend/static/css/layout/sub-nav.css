@@ -1,0 +1,152 @@
+/* EVbro — Section submenus (Energía and Ajustes).
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ==========================================================
+   SECTION SUBMENUS (CHARGES & SETTINGS)
+   ========================================================== */
+.sub-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  padding: 6px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+[data-theme="dark"] .sub-nav-bar {
+  background: var(--surface-secondary);          /* the theme's colour, not a fixed #151518 (widgets audit M6) */
+  border-color: var(--border-color);
+}
+
+.sub-nav-bar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.sub-nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: var(--fs-md);
+  font-weight: 650;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  white-space: normal;
+  text-align: center;
+  user-select: none;
+  flex: 1 1 auto;
+}
+
+.sub-nav-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* The chosen one looks like every other segmented control (Oficial / Personalizado, the period, the theme): surface, shadow and a
+   2 px accent outline (widgets audit M6) */
+.sub-nav-btn.active {
+  color: var(--text-primary);
+  background: var(--surface);
+  border-color: transparent;
+  box-shadow: var(--shadow-pill);
+  outline: 2px solid var(--accent-bright);
+  outline-offset: -2px;
+  font-weight: 750;
+}
+
+@media (max-width: 840px) {
+  .sub-nav-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .sub-nav-bar .sub-nav-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0.75rem 0.5rem;
+    font-size: var(--fs-md);
+    box-sizing: border-box;
+  }
+  .sub-nav-bar .sub-nav-btn:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .sub-nav-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    padding: 5px;
+  }
+  .sub-nav-bar .sub-nav-btn {
+    font-size: var(--fs-sm);
+    padding: 0.65rem 0.35rem;
+    gap: 0.35rem;
+  }
+}
+
+.sub-tab-panel {
+  display: none;
+  animation: fadeInSubTab 0.22s ease-out forwards;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sub-tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeInSubTab {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* VIN badge on the main card */
+.vehicle-vin-badge {
+  font-family: 'JetBrains Mono', monospace, Consolas;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: 0.75px;
+  background: rgba(var(--accent-rgb), 0.06);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  color: var(--primary);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  transition: var(--transition);
+}
+
+[data-theme="light"] .vehicle-vin-badge {
+  background: rgba(var(--accent-rgb), 0.08);
+  border-color: rgba(var(--accent-rgb), 0.3);
+  color: var(--primary);
+}

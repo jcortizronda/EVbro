@@ -1,0 +1,77 @@
+/* EVbro — One figure tile (widgets audit M4, 29-11-2026).
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; it goes after the feature sheets it replaces.
+
+   Six screens drew «a label, a figure and a note» six ways: centred with a 9 px label (Inicio, Carga), a coloured left edge and a
+   20 px figure (Viajes), white with a note (Costes), no box at all (Estadísticas), grey with a coloured figure (detail of a charge)
+   and the 25.6 px figure of the added widgets. Now there is one tile, the Costes one:
+
+     <div class="fig-tile"><small>Label</small><strong>Figure</strong><span>Note</span></div>
+
+   a card of its own (surface, border, card radius), or `.is-inset` inside another card (the inset box: --surface-secondary, the small
+   radius, no shadow). The label is small capitals in the secondary ink, the figure 17.6 px bold in tabular numbers, the note in the
+   secondary ink. The figure that is the point of a widget is `.fig-big` (the added widgets' `.hw-big`).
+   The older classes are aliases: they keep their markup and only their grid or their own extras live in their sheets. */
+
+:is(.fig-tile, .native-kpi-box, .summary-card, .costs-card, .charge-kpi-card, .st-totals > div) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 14px;
+  text-align: left;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* inside another card: the inset box, without a second shadow */
+:is(.fig-tile.is-inset, .charge-kpi-card, .st-totals > div) {
+  background: var(--surface-secondary);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+
+/* label */
+:is(.fig-tile, .costs-card, .st-totals > div) > small, .native-kpi-box .kpi-lbl, .summary-card .card-lbl, .charge-kpi-card .kpi-label {
+  display: block;
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* figure */
+:is(.fig-tile, .costs-card, .st-totals > div) > strong, .native-kpi-box .kpi-val, .summary-card .card-val, .charge-kpi-card .kpi-value {
+  font-size: var(--fs-xl);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* note */
+:is(.fig-tile, .costs-card) > span, .summary-card .card-subval, .charge-kpi-card .kpi-subtext {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+/* A row of three tiles across a phone (Inicio «Cifras», Carga): the same tile, tighter, so «KILÓMETROS» and «12.345 km» fit in a
+   third of 360 px without breaking */
+.native-kpi-row > .native-kpi-box { padding: 10px; }
+.native-kpi-row > .native-kpi-box .kpi-lbl { letter-spacing: 0.02em; overflow-wrap: normal; }
+.native-kpi-row > .native-kpi-box .kpi-val { font-size: var(--fs-lg); }
+
+/* the figure that is the point of a widget (the last trip, the last charge, the month's cost) */
+:is(.fig-big, .hw-big) { font-size: var(--fs-3xl); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+:is(.fig-big, .hw-big) small { font-size: var(--fs-base); font-weight: 600; color: var(--text-secondary); }

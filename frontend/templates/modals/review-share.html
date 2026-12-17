@@ -1,0 +1,19 @@
+  <div id="reviewShareModal" class="modal-overlay" data-outside="close" role="dialog" aria-modal="true" aria-labelledby="reviewShareTitle">
+    <!-- The picture of «Tu mes» or «Tu año» before it leaves the phone (features/review-share.js): what it shows and what to leave out -->
+    <div class="modal-card year-sheet rs-sheet">
+      <div class="year-head">
+        <h3 id="reviewShareTitle">Compartir</h3>
+        <button type="button" class="icon-btn" aria-label="Cerrar" data-on-click="ReviewShare.close()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="rs-note">Así se verá la imagen. Solo lleva cifras: nunca lugares ni direcciones.</p>
+      <img id="reviewSharePreview" class="rs-preview" alt="La imagen que vas a compartir">
+      <div class="rs-options-title" id="reviewShareOptionsTitle">Qué incluir</div>
+      <div class="rs-options" id="reviewShareOptions" role="group" aria-labelledby="reviewShareOptionsTitle"></div>
+      <div class="year-actions">
+        <button type="button" class="btn-secondary" data-on-click="ReviewShare.save()">Guardar imagen</button>
+        <button type="button" class="btn-primary" id="reviewShareBtn" data-on-click="ReviewShare.share()">Compartir</button>
+      </div>
+    </div>
+  </div>

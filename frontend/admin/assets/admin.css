@@ -1,0 +1,231 @@
+/* EVbro — admin console (desktop). No inline styles: the console's CSP does not allow them. */
+:root {
+  --bg: #f4f5f7; --card: #fff; --text: #14161a; --muted: #5d6573; --line: #dfe2e8; --accent: #0a6cff; --danger: #c62828; --ok: #187536; --warn: #8a5a00;
+  --chip: #eef0f4; color-scheme: light dark;
+  /* The app's type scale (frontend/static/css/base/tokens.css), copied: the console is served from its own port and does not get
+     that sheet. In rem, so the text size chosen in the browser reaches the whole console (accessibility audit item 41b: the body
+     was 15 px, and the buttons, fields and tables stayed small while the titles doubled). A new size uses a step. */
+  --fs-xs: 0.6875rem; --fs-sm: 0.75rem; --fs-md: 0.8125rem; --fs-base: 0.875rem; --fs-lg: 1rem; --fs-xl: 1.125rem; --fs-2xl: 1.375rem; --fs-3xl: 1.75rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #101215; --card: #181b20; --text: #eceff4; --muted: #9aa3b2; --line: #2a2f38; --accent: #4c9aff; --danger: #ff6961; --ok: #5ed283; --warn: #ffd60a; --chip: #232832; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: var(--fs-base)/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand .sub { color: var(--muted); }
+.logo { width: 26px; height: 26px; border-radius: 7px; background: url(/assets/logo.svg) center/cover no-repeat; }
+.who { display: flex; align-items: center; gap: 10px; }
+.who-gap { width: 28px; height: 28px; border-left: 1px solid var(--line); margin-left: 8px; }          /* keeps «Cerrar sesión» away from the other buttons */
+button.logout { background: none; border-color: var(--danger); color: var(--danger); }
+main { max-width: 1480px; margin: 24px auto; padding: 0 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
+.card.narrow { max-width: 420px; margin: 8vh auto; }
+h1 { margin: 0 0 6px; font-size: var(--fs-2xl); } h2 { margin: 0 0 6px; font-size: var(--fs-xl); }
+.hint { color: var(--muted); margin: 4px 0 14px; max-width: 78ch; } .hint strong { color: var(--text); }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.tab { padding: 10px 16px; font: inherit; font-weight: 600; color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
+.tab.is-active { color: var(--text); border-bottom-color: var(--accent); }
+label { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-md); font-weight: 600; color: var(--muted); }
+input, select { font: inherit; padding: 8px 10px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+small { font-size: var(--fs-sm); font-weight: 400; color: var(--muted); }      /* a step, not the browser's «smaller» (10.8 px) */
+code { overflow-wrap: anywhere; }                  /* an address or a key breaks instead of widening the page on a phone */
+form label + label { margin-top: 10px; }
+.inline-form { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin: 12px 0 16px; padding: 14px; background: var(--bg); border-radius: 10px; }
+.inline-form label { margin: 0 !important; width: 190px; } .inline-form label.wide { width: 320px; }
+.inline-form[hidden] { display: none; }
+.actions { display: flex; gap: 8px; }
+button { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.ghost { background: none; } button.danger { color: var(--danger); border-color: var(--danger); background: none; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.error { color: var(--danger); margin: 8px 0 0; }
+.table-wrap { position: relative; overflow-x: auto; }   /* relative: the `.sr-only` header names stay inside its clip */
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+th { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+/* Sortable tables (sortableTable in admin.js): the name of a column is a button that sorts by it. Its triangle is drawn here, not
+   written (the header's text stays its name alone): faint and pointing the way the first click sorts until the table is sorted by
+   that column, when the `<th>` says so with `aria-sort`. The triangle follows the last word of a name that wraps and never drops to
+   a line of its own (it sits in the button's right padding). 24 px tall at least, 28 on a phone (WCAG 2.5.8), without making the
+   row taller. */
+.th-sort { display: inline-block; min-height: 24px; margin: -4px 0; padding: 0 14px 0 0; font: inherit; letter-spacing: inherit; text-transform: inherit;
+  text-align: left; white-space: inherit; color: inherit; background: none; border: 0; border-radius: 4px; }
+.th-sort:hover, th[aria-sort] .th-sort { color: var(--text); }
+.th-sort::after { content: ""; display: inline-block; margin: 0 -14px 0 6px; vertical-align: middle; border: 4px solid transparent; border-bottom: 0;
+  border-top: 6px solid currentColor; opacity: 0.4; }
+th[data-sort="text"] .th-sort::after, th[aria-sort="ascending"] .th-sort::after { border-top: 0; border-bottom: 6px solid currentColor; }
+th[aria-sort="descending"] .th-sort::after { border-bottom: 0; border-top: 6px solid currentColor; }
+th[aria-sort] .th-sort::after { opacity: 1; color: var(--accent); }
+td .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+td .row-actions button { padding: 5px 10px; font-size: var(--fs-sm); }
+/* Managers: the whole table in sight, with no sideways scroll on a computer screen. Long user names and headers wrap, the state
+   chips stack, and the four actions sit two by two instead of in one long row. */
+#tblManagers th, #tblManagers td { padding: 9px 6px; }
+#tblManagers th { font-size: var(--fs-xs); letter-spacing: 0.02em; }
+#tblManagers th { white-space: normal; line-height: 1.25; }
+#tblManagers td:first-child { white-space: normal; overflow-wrap: anywhere; min-width: 110px; max-width: 200px; }
+#tblManagers td:nth-child(8) { white-space: normal; }
+#tblManagers td:nth-child(8) .chip { display: inline-block; margin: 2px 4px 2px 0; }
+#tblManagers .row-actions { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); justify-content: start; }
+#tblManagers .row-actions { gap: 4px; min-width: max-content; }      /* never narrower than its buttons: the headers wrap first */
+#tblManagers .row-actions button { white-space: nowrap; padding: 4px 8px; font-size: var(--fs-sm); }
+.chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: var(--fs-sm); font-weight: 700; background: var(--chip); color: var(--muted); }
+.chip.ok { color: var(--ok); } .chip.off { color: var(--danger); } .chip.warn { color: var(--warn); }
+.limit { font-variant-numeric: tabular-nums; }
+.limit-edit { display: inline-flex; gap: 6px; align-items: center; } .limit-edit input { width: 76px; padding: 4px 6px; }
+.empty { color: var(--muted); text-align: center; padding: 18px 0 4px; }
+.token { margin-top: 6px; padding: 14px; border: 1px dashed var(--accent); border-radius: 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.token code { font-size: var(--fs-base); padding: 8px 10px; background: var(--bg); border-radius: 8px; user-select: all; word-break: break-all; }
+.token-link { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; align-items: flex-start; width: 100%; }
+.token[hidden], .toast[hidden], [hidden] { display: none !important; }
+.toast { position: fixed; right: 20px; bottom: 20px; max-width: 420px; padding: 12px 16px; border-radius: 10px; background: var(--text); color: var(--bg); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+.toast.error { background: var(--danger); color: #fff; }
+@media (max-width: 700px) { .top { padding: 10px 12px; } .inline-form label, .inline-form label.wide { width: 100%; } }
+/* A phone (390 px): the page never scrolls sideways (WCAG 1.4.10, accessibility audit). The header's buttons wrap under the brand,
+   the section tabs scroll inside their own strip and the tables inside their `.table-wrap`. */
+@media (max-width: 700px) {
+  .top { flex-wrap: wrap; }
+  .brand { min-width: 0; flex-wrap: wrap; }
+  .who { flex-wrap: wrap; gap: 6px 8px; }
+  .who-gap { display: none; }
+  .tabs { overflow-x: auto; scrollbar-width: thin; }
+  .tab { flex: none; padding: 10px 12px; white-space: nowrap; }
+  main { margin: 16px auto; padding: 0 12px; }
+  .card { padding: 16px 14px; }
+  .row-between, .actions { flex-wrap: wrap; }
+  .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .grid2 > *, .kpis > * { min-width: 0; }
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .toast { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+}
+
+/* Statistics */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+.grid2 .card { margin-bottom: 0; }
+.grid2 + .grid2, .grid2 + .card { margin-top: 18px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 10px; }
+.kpi { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: var(--bg); border-radius: 10px; }
+.kpi-v { font-size: var(--fs-3xl); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpis.small .kpi-v { font-size: var(--fs-2xl); }
+.kpi-l { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
+.kpi.is-warn { box-shadow: inset 4px 0 0 #b45309; }                  /* the disk 70 % full or more (operations audit A6) */
+.kpi.is-warn .kpi-v { color: #b45309; }
+.kpi.is-bad { box-shadow: inset 4px 0 0 var(--danger); }            /* a failed backup or rehearsal, the Ebro cloud down (A8) */
+.kpi.is-bad .kpi-v { color: var(--danger); }
+.kpi-n { font-size: var(--fs-sm); color: var(--muted); }
+.chart { display: block; width: 100%; height: auto; font-size: var(--fs-sm); }     /* drawn in the page's pixels (admin.js): its text is this size */
+.chart .bar { fill: var(--accent); } .chart .axis { fill: var(--muted); } .chart .val { fill: var(--text); font-weight: 700; }
+/* Limits dialog */
+dialog { width: min(440px, calc(100vw - 32px)); padding: 22px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+dialog form { display: flex; flex-direction: column; gap: 12px; }
+dialog label.check { flex-direction: row; align-items: flex-start; gap: 8px; font-weight: 400; color: var(--text); }
+dialog label.check input { margin-top: 3px; }
+@media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* ask(): message with line breaks; the danger button for deletions */
+#askMessage { white-space: pre-wrap; }
+#askOk.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+.who select.lang { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
+
+/* Catalogue entry dialog: wide, with one row of fields per car the part fits */
+dialog.dlg-wide { width: min(820px, calc(100vw - 32px)); }
+dialog select, dialog textarea { font: inherit; padding: 8px 10px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+dialog textarea { resize: vertical; }
+.fits { min-width: 0; margin: 0; padding: 12px 14px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.fits legend { padding: 0 6px; font-size: var(--fs-md); font-weight: 700; color: var(--text); }
+.fit-head, .fit-row { display: grid; grid-template-columns: 1fr 1.3fr 0.9fr 1.3fr 36px; gap: 8px; align-items: end; }
+.fit-head span { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
+#catFits { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.fit-row label { margin: 0 !important; min-width: 0; }
+.fit-row input, .dlg-grid input, .dlg-grid select, dialog.dlg-wide > form > label > * { width: 100%; }
+.fit-row .fit-label { display: none; }
+.fit-del { padding: 6px 0; font-size: var(--fs-xl); line-height: 1; color: var(--danger); }
+.fits-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.fits-foot small { flex: 1 1 280px; }
+.dlg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+.dlg-grid label { margin: 0 !important; }
+/* Catalogue table: each car on its own line instead of one long comma-separated run */
+#tblCatalog td { white-space: normal; vertical-align: top; }
+#tblCatalog td.cell-fits { min-width: 260px; }
+.fit-line strong { white-space: nowrap; }
+.fit-years { margin-left: 6px; white-space: nowrap; color: var(--muted); }
+.fit-line + .fit-line { margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.fit-line small { display: block; }
+@media (max-width: 640px) {
+  .fit-head { display: none; }
+  .fit-row { grid-template-columns: 1fr 1fr; padding: 10px; background: var(--bg); border-radius: 8px; }
+  .fit-row .fit-label { display: block; }
+  .fit-del { grid-column: 1 / -1; justify-self: end; padding: 4px 12px; }
+  .dlg-grid { grid-template-columns: 1fr; }
+}
+
+/* Anonymous reports (services/usage_reports.py): the question on top, the preview and the project's «Informes» tab */
+.card.notice { border-left: 4px solid var(--accent, #7c5cff); }
+pre.json { max-height: 60vh; overflow: auto; margin: 10px 0; padding: 12px; background: var(--bg); border-radius: 8px; font-size: var(--fs-sm); line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+.rep-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 16px; }
+.rep-cols h3 { margin: 0 0 6px; font-size: var(--fs-base); }
+.rep-list { list-style: none; margin: 0; padding: 0; font-size: var(--fs-md); }
+.rep-list li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--line, rgba(127,127,127,.18)); }
+.rep-list li span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+label.check { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; font-weight: 400; }
+.err-msg { display: block; color: var(--muted); font-size: var(--fs-sm); word-break: break-word; }
+.err-frames { margin: 6px 0 0; padding-left: 16px; font-size: var(--fs-sm); color: var(--muted); }
+td.where { font-family: ui-monospace, monospace; font-size: var(--fs-sm); word-break: break-all; }
+
+/* First-run questions in the «create the administrator» form */
+fieldset.choices { border: 1px solid var(--line, #2a2f3a); border-radius: 12px; padding: 12px 14px; margin: 14px 0 0; }
+fieldset.choices legend { font-weight: 700; padding: 0 6px; }
+fieldset.choices .hint { margin: 0 0 8px; }
+label.choice { display: flex !important; flex-direction: row !important; gap: 10px; align-items: flex-start; margin: 8px 0 0; font-weight: 400; }
+label.choice input { width: auto; margin-top: 4px; flex: 0 0 auto; }
+label.choice > span { display: block; font-weight: 400; color: var(--text); }
+label.choice > span span { display: inline; font-weight: inherit; color: inherit; margin: 0; }
+
+/* Messages to the accounts */
+.msg-form { display: flex; flex-direction: column; gap: 4px; max-width: 720px; }
+.msg-form textarea { font: inherit; padding: 8px 10px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; resize: vertical; min-height: 110px; }
+.msg-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.msg-form small { align-self: flex-end; font-variant-numeric: tabular-nums; }
+.msg-form .hint { margin: 12px 0 6px; }
+.msg-managers { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 4px 26px; }
+.msg-managers[hidden] { display: none; }
+.msg-managers label.choice { margin: 0; }
+#tblMessages td { white-space: normal; vertical-align: top; }
+#tblMessages td.msg-cell { min-width: 260px; max-width: 520px; }
+#tblMessages td.msg-cell strong { display: block; }
+#tblMessages td.msg-cell span { display: block; color: var(--muted); font-size: var(--fs-md); white-space: pre-line; overflow-wrap: anywhere; }
+#tblMessages td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Why accounts are deleted (exit survey) */
+.exit-reasons { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 12px; }
+.exit-reasons:empty { display: none; }
+.exit-reasons .chip strong { color: var(--text); margin-left: 6px; }
+#tblExit td { white-space: normal; vertical-align: top; }
+#tblExit td.exit-comment { min-width: 240px; max-width: 520px; white-space: pre-line; overflow-wrap: anywhere; }
+#tblExit td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#tblExit ul { margin: 0; padding-left: 18px; }
+
+/* Accessibility audit B-6: names for empty headers (screen readers only), a ring on the scrollable tables (now reachable with Tab) */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* A phone: fields at 16 px, as in the app (below that, iOS zooms into the field when it takes the focus) */
+@media (max-width: 700px) { input, select, textarea, dialog select, dialog textarea, .msg-form textarea, .who select.lang { font-size: var(--fs-lg); } }
+
+/* Field help (fieldHelp in admin.js): a round «?» after a field's name opens its explanation under the field. In an `.inline-form`
+   the explanation takes a whole row (under the row of its field on a computer, right under it on a phone, where its name is not
+   repeated). 24 px at least, 28 on a phone (WCAG 2.5.8). */
+.label-row { display: inline-flex; align-items: center; gap: 6px; }
+.help-btn { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; font-size: var(--fs-sm); line-height: 1; color: var(--accent); background: none; border: 1px solid currentColor; }
+.help-btn[aria-expanded="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.field-help { flex: 1 0 100%; margin: 0; padding: 8px 12px; font-size: var(--fs-md); font-weight: 400; color: var(--text); background: var(--card); border-left: 3px solid var(--accent); border-radius: 6px; }
+.field-help-name { font-weight: 700; }
+.field-help + label { margin-top: 10px; }
+@media (max-width: 700px) { .help-btn { width: 28px; height: 28px; } .field-help-name { display: none; } }
+@media (max-width: 700px) { .th-sort { min-height: 28px; } }

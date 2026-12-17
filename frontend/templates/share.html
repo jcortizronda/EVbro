@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Shared position (services/share_links.py): only the map and when the position was read. Public: the token in the address is the credential -->
+  <title>{{ texts.title }} · EVbro</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg">
+  <link rel="stylesheet" href="/static/css/base/tokens.css?v={{ v['/static/css/base/tokens.css'] }}">
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css?v={{ v['/static/vendor/leaflet/leaflet.css'] }}">
+  <link rel="stylesheet" href="/static/share/share.css?v={{ v['/static/share/share.css'] }}">
+  <script src="/static/share/theme.js?v={{ v['/static/share/theme.js'] }}"></script>
+</head>
+<body>
+  <main class="share" id="share" data-state="{{ 'on' if alive else 'ended' }}"
+        data-tiles="{{ map_tiles }}" data-attribution="{{ map_attribution }}"
+        data-t-now="{{ texts.now }}" data-t-min="{{ texts.min }}" data-t-at="{{ texts.at }}" data-t-until="{{ texts.until }}"
+        data-t-stop="{{ texts.stop }}" data-t-ended="{{ texts.ended }}" data-t-none="{{ texts.none }}" data-t-offline="{{ texts.offline }}">
+    <header class="share-head">
+      <h1>{{ texts.title }}</h1>
+      <p id="shareWhen" class="share-when" role="status">{{ texts.loading if alive else texts.ended }}</p>
+    </header>
+    <div id="shareMap" class="share-map" {% if not alive %}hidden{% endif %} aria-label="{{ texts.map }}"></div>
+    <p id="shareUntil" class="share-until"></p>
+    <p class="share-foot">EVbro</p>
+  </main>
+  <script src="/static/vendor/leaflet/leaflet.js?v={{ v['/static/vendor/leaflet/leaflet.js'] }}"></script>
+  <script src="/static/share/share.js?v={{ v['/static/share/share.js'] }}"></script>
+</body>
+</html>

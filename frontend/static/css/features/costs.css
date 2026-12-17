@@ -1,0 +1,93 @@
+/* EVbro — Costs (Más → Costes).
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+.costs-period-btn { min-height: 44px; font: inherit; font-weight: 600; font-size: var(--fs-base); color: var(--text-secondary); background: transparent; border: 0; border-radius: 12px; cursor: pointer; }
+.costs-period-btn.is-active { color: var(--text-primary); background: var(--surface); box-shadow: var(--shadow-pill); outline: 2px solid var(--accent-bright); outline-offset: -2px; }
+
+.costs-hero { padding: 18px 16px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 2px; }
+.costs-hero-label { font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+.costs-hero-value { font-size: var(--fs-4xl); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.costs-hero-sub { font-size: var(--fs-md); color: var(--text-secondary); }
+.costs-hero-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); }
+.costs-hero-kpis small { display: block; font-size: var(--fs-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.costs-hero-kpis strong { font-size: var(--fs-lg); font-variant-numeric: tabular-nums; }
+
+.costs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+/* .costs-card is the common figure tile (components/figure-tiles.css, widgets audit M4) */
+
+/* The car's loan (services/financing.py): how much is paid, the whole loan in one bar, two tiles, the saving and a fold */
+.costs-loan { padding: 14px 16px; margin-bottom: 12px; }
+.costs-loan[hidden] { display: none; }
+.costs-loan .card-title { margin-bottom: 2px; }
+.costs-loan-sub { margin: 0 0 12px; font-size: var(--fs-md); color: var(--text-secondary); }
+.costs-loan-pct { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.costs-loan-pct strong { font-size: var(--fs-3xl); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.costs-loan-pct span { font-size: var(--fs-md); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.costs-loan-total { margin: 4px 0 0; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.costs-loan-bar { display: flex; height: 18px; margin: 10px 0 6px; border-radius: 8px; overflow: hidden; background: var(--bg-glass-inset); }
+.costs-loan-bar i { display: block; height: 100%; flex: none; }
+.loan-cap { background: var(--loan-cap); } .loan-int { background: var(--loan-int); }
+.loan-cap-pend { background: var(--loan-cap-pend); } .loan-int-pend { background: var(--loan-int-pend); }
+.loan-saved { background: repeating-linear-gradient(45deg, var(--loan-save) 0 4px, transparent 4px 8px); }
+.costs-loan-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: var(--fs-sm); color: var(--text-secondary); }
+.costs-loan-legend > span { white-space: nowrap; }
+.costs-loan-legend > span[hidden] { display: none; }
+.costs-loan-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.costs-loan-legend .dot + .dot { margin-left: -2px; }
+.costs-loan-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.costs-loan-tile { min-width: 0; padding: 10px 12px; border-radius: 14px; background: var(--surface-secondary); display: flex; flex-direction: column; gap: 2px; }
+.costs-loan-tile small { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-muted); }
+.costs-loan-tile strong { font-size: var(--fs-xl); font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.costs-loan-tile span { font-size: var(--fs-sm); color: var(--text-secondary); overflow-wrap: anywhere; }
+.costs-loan-saved { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: var(--loan-save-bg); display: flex; flex-direction: column; gap: 2px; }
+.costs-loan-saved[hidden] { display: none; }
+.costs-loan-saved strong { font-size: var(--fs-xl); font-weight: 800; color: var(--loan-save); font-variant-numeric: tabular-nums; }
+.costs-loan-saved span { font-size: var(--fs-sm); color: var(--text-secondary); }
+.costs-loan-more { margin-top: 10px; }
+.costs-loan-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; font-weight: 700; color: var(--accent-bright); }
+.costs-loan-more-hint { font-weight: 400; color: var(--text-muted); font-size: var(--fs-sm); }
+.costs-loan-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin: 6px 0 0; padding-top: 10px; border-top: 1px solid var(--border-color); }
+.costs-loan-rows > div { min-width: 0; }
+.costs-loan-rows dt { font-size: var(--fs-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.costs-loan-rows dd { margin: 0; font-size: var(--fs-base); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.costs-loan .costs-hint { margin: 10px 0 0; }
+.costs-loan .loan-subtitle { margin-top: 12px; }
+.costs-loan .loan-events { margin-bottom: 0; }
+.costs-loan .loan-actions { margin-top: 10px; }
+.costs-loan .loan-subtitle[hidden], .costs-loan .loan-events[hidden], .costs-loan .loan-actions[hidden] { display: none; }
+
+.costs-pending { padding: 12px 14px; margin-bottom: 12px; font-size: var(--fs-base); line-height: 1.4; border-left: 4px solid var(--accent-amber); }
+.costs-pending[hidden] { display: none; }
+
+.costs-chart-card { padding: 14px 16px; margin-bottom: 12px; }
+.costs-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: var(--fs-sm); color: var(--text-secondary); margin: -2px 0 10px; }
+.costs-legend > span { white-space: nowrap; }   /* each swatch stays with its word (widgets audit B4) */
+.costs-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; }
+/* the chart tokens, the same series colours as Estadísticas (widgets audit M8) */
+.c-charges { background: var(--chart-ev); } .c-refuels { background: var(--chart-fuel); } .c-maint { background: var(--chart-maint); }
+.c-loan { background: var(--chart-loan); }
+.costs-bars { display: flex; align-items: flex-end; gap: 6px; height: 170px; overflow-x: auto; padding-bottom: 2px; }
+/* no bars, just «Sin … en este periodo»: one line, not 170 px of blank (widgets audit A5h; Costes and Repostajes) */
+.costs-bars:has(> .costs-empty:only-child) { height: auto; justify-content: center; }
+.costs-bar { flex: 1 0 34px; max-width: 64px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; }
+.costs-bar-stack { width: 100%; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 6px; overflow: hidden; background: var(--bg-glass-inset); }
+.costs-bar-stack i { display: block; width: 100%; }
+.costs-bar-stack i.is-top { border-radius: 6px 6px 0 0; }   /* the top of each column, not only of the tallest one */
+.costs-bar-total { font-size: var(--fs-xs); color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.costs-bar-label { font-size: var(--fs-sm); font-weight: 600; text-transform: capitalize; }
+
+.costs-list-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.costs-list-head button { min-height: 44px; }
+.costs-list-head[hidden] { display: none; }
+.costs-hint { margin: 8px 0 6px; font-size: var(--fs-sm); line-height: 1.4; color: var(--text-muted); }
+.costs-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border-color); width: 100%; text-align: left; }
+.costs-row-btn { font: inherit; color: inherit; background: none; border-left: 0; border-right: 0; border-bottom: 0; cursor: pointer; min-height: 56px; }
+.costs-row-main { display: flex; flex-direction: column; min-width: 0; }
+.costs-row-main strong { font-size: var(--fs-base); overflow-wrap: anywhere; }
+.costs-row-main small { font-size: var(--fs-sm); color: var(--text-muted); overflow-wrap: anywhere; }
+.costs-row-amount { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+.costs-row-amount.is-pending { font-size: var(--fs-sm); font-weight: 700; color: var(--accent-amber); }
+.costs-empty { padding: 18px 8px; text-align: center; color: var(--text-muted); font-size: var(--fs-base); }
+
+/* Ajustes → Sistema → saved history */
+@media (min-width: 700px) {}

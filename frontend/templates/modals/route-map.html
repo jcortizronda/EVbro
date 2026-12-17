@@ -1,0 +1,16 @@
+  <div id="routeMapModal" class="modal-overlay" data-outside="close">
+    <div class="modal-card large">
+      <h3 id="routeModalTitle">Ruta del viaje</h3>
+      <div class="u-display-flex_gap-1p5rem_margin-top-0p5rem_font-size-var-fs-base_color-var-text-secondary" id="routeModalStats"></div>
+      <div id="routeModalMap"></div>
+      <div class="route-chart" id="routeChart" hidden><canvas id="routeChartCanvas"></canvas></div>
+      <div class="route-replay" id="routeReplay" hidden>
+        <button type="button" class="btn-secondary btn-sm" id="routeReplayBtn" data-on-click="toggleRouteReplay()">Reproducir</button>
+        <input type="range" id="routeReplaySlider" min="0" max="0" value="0" aria-label="Posición en el viaje" data-on-input="seekRouteReplay(this.value)">
+        <span id="routeReplayInfo" class="route-replay-info"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" data-on-click="closeRouteModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>

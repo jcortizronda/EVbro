@@ -1,0 +1,34 @@
+# Entorno / secretos
+.env
+*.env.local
+deploy/.env
+deploy/.ci-token
+# deploy/rotate-key.sh: the new encryption key until a rotation ends, and the .env it is writing
+deploy/.rotate-key.pending*
+deploy/.env.rotate.part
+backend/.venv/
+.venv/
+.venv-test/
+data/
+token.json
+taskid.txt
+secret.key
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Restos locales
+scratch_*.json
+.DS_Store
+
+dist/
+
+# Copias de deploy/backup.sh (volcados de la BD, archivos del volumen y el .env con la clave): viven en el clon del servidor
+# (por ejemplo /srv/evbro/backups) y nunca deben ir a git; además, un `git clean -fdx` ya no se las lleva (auditoría de operaciones B5)
+backups/
+
+shots/

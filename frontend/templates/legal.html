@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set titles = {"es": "Aviso legal y privacidad", "en": "Legal notice and privacy", "pt": "Aviso legal e privacidade"} %}
+  <title>{{ titles[lang] }} · EVbro</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg">
+  <link rel="stylesheet" href="/static/css/base/tokens.css">
+  <link rel="stylesheet" href="/static/legal/legal.css">
+</head>
+<body>
+  <main class="legal">
+    <!-- The text, one file per language (legal/es.html is the source; services/legal_notice.py picks one and fills in the values) -->
+    <nav class="legal-langs" aria-label="Idioma · Language · Idioma">{% for code, name in languages %}{% if code == lang %}<strong lang="{{ code }}">{{ name }}</strong>{% else %}<a href="/legal?lang={{ code }}" lang="{{ code }}" hreflang="{{ code }}">{{ name }}</a>{% endif %}{% endfor %}</nav>
+{% include content %}
+  </main>
+</body>
+</html>

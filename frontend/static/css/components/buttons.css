@@ -1,0 +1,91 @@
+/* EVbro — Buttons («pill» system).
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ========================================================
+   HABRO BUTTONS: APPLE PILL SYSTEM
+   ======================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-family: inherit;
+  font-size: var(--fs-base);
+  background: #111113;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .btn-primary {
+  background: #ffffff;
+  color: #111113;
+  box-shadow: none;   /* a white shadow made a halo round the button (widgets audit B12) */
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  font-family: inherit;
+  font-size: var(--fs-base);
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.81, 0.2, 1);
+  white-space: nowrap;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.btn-sm {
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  font-size: var(--fs-sm) !important;
+}
+
+/* A button whose action is still running (core/actions.js, `holdWhile`): no second tap, and it shows it is working */
+button.is-busy {
+  cursor: progress;
+  opacity: 0.6;
+  transform: none;
+}
+
+/* Danger, two looks only (widgets audit of 27-11-2026, M2): the solid red `.btn-danger` for the last «yes» of a confirmation
+   (components/modals.css), and this one for every other button that removes or signs out: the secondary button in red. */
+.btn-secondary.is-danger, .acc-actions button.danger {
+  color: var(--accent-red); border-color: color-mix(in srgb, var(--accent-red) 35%, transparent);
+}
+.btn-secondary.is-danger:hover, .acc-actions button.danger:hover { background: color-mix(in srgb, var(--accent-red) 8%, transparent); }
+[data-theme="dark"] .btn-primary:hover { box-shadow: none; }

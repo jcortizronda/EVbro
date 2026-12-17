@@ -1,0 +1,87 @@
+    <section id="tabCosts" class="tab-content" data-needs-car>
+      <div class="native-app-container">
+        <div class="native-section-header">
+          <span class="section-tag">DINERO</span>
+          <h2 class="section-title">Costes</h2>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-4px-0-0" data-petrol>Coste total del coche: compra, energía, combustible, mantenimiento y otros gastos.</p>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-4px-0-0" data-ev-only>Coste total del coche: compra, energía, mantenimiento y otros gastos.</p>
+        </div>
+
+        <div id="costsPeriod"></div>
+
+        <div class="glass costs-hero">
+          <span class="costs-hero-label" id="costsHeroLabel">Total</span>
+          <strong class="costs-hero-value" id="costsTotal">--</strong>
+          <span class="costs-hero-sub" id="costsHeroSub"></span>
+          <div class="costs-hero-kpis">
+            <div><small>Gasto de uso</small><strong id="costsRunning">--</strong></div>
+            <div><small>Por 100 km</small><strong id="costsPer100">--</strong></div>
+            <div><small>Km recorridos</small><strong id="costsKm">--</strong></div>
+          </div>
+        </div>
+
+        <div class="costs-grid">
+          <div class="glass costs-card"><small>Compra</small><strong id="costsPurchase">--</strong><span id="costsPurchaseSub"></span></div>
+          <div class="glass costs-card"><small>Cargas</small><strong id="costsCharges">--</strong><span id="costsChargesSub"></span></div>
+          <div class="glass costs-card" data-petrol><small>Repostajes</small><strong id="costsRefuels">--</strong><span id="costsRefuelsSub"></span></div>
+          <div class="glass costs-card"><small>Mantenimiento</small><strong id="costsMaint">--</strong><span id="costsMaintSub"></span></div>
+          <div class="glass costs-card costs-card-wide"><small>Gastos</small><strong id="costsExpenses">--</strong><span id="costsExpensesSub"></span></div>
+        </div>
+
+        <!-- The car's loan as of today (whatever the period): only when the sheet has one (services/financing.py) -->
+        <div class="glass costs-loan" id="costsLoanCard" hidden>
+          <div class="card-title">Financiación</div>
+          <p class="costs-loan-sub" id="costsLoanSub"></p>
+          <div class="costs-loan-pct"><strong id="costsLoanPct">--</strong><span id="costsLoanPctSub"></span></div>
+          <p class="costs-loan-total" id="costsLoanTotal"></p>
+          <!-- the whole loan in one bar: capital and interest paid, what is pending, and the interest a repayment saved -->
+          <div class="costs-loan-bar" id="costsLoanBar" role="img"></div>
+          <div class="costs-loan-legend">
+            <span><span class="dot loan-cap"></span>Capital</span>
+            <span><span class="dot loan-int"></span>Intereses</span>
+            <span><span class="dot loan-cap-pend"></span><span class="dot loan-int-pend"></span>Pendiente</span>
+            <span id="costsLoanLegendSaved" hidden><span class="dot loan-saved"></span>Ahorrado</span>
+          </div>
+          <div class="costs-loan-tiles">
+            <div class="costs-loan-tile"><small>Pagado</small><strong id="costsLoanPaid">--</strong><span id="costsLoanPaidSub"></span></div>
+            <div class="costs-loan-tile"><small>Pendiente</small><strong id="costsLoanPending">--</strong><span id="costsLoanPendingSub"></span></div>
+          </div>
+          <div class="costs-loan-saved" id="costsLoanSaved" hidden><strong id="costsLoanSavedValue"></strong><span id="costsLoanSavedSub"></span></div>
+          <details class="costs-loan-more" id="costsLoanMore">
+            <summary>Ver detalle <span class="costs-loan-more-hint">(TIN, amortizaciones, coste total…)</span></summary>
+            <dl class="costs-loan-rows" id="costsLoanRows"></dl>
+            <div class="loan-subtitle" id="costsLoanEventsTitle" hidden>Amortizaciones</div>
+            <ul class="loan-events" id="costsLoanEvents" hidden></ul>
+            <p class="costs-hint">El capital ya está en el precio de compra: en los costes solo cuentan los intereses, las comisiones y los gastos del préstamo.</p>
+          </details>
+          <!-- outside the fold: amortizar is what the owner comes back for; both open the loan window (features/loan.js) -->
+          <div class="loan-actions" id="costsLoanActions" hidden>
+            <button type="button" class="btn-secondary" id="costsLoanRepay" data-on-click="Loan.open('partial')">Amortizar</button>
+            <button type="button" class="btn-secondary" data-on-click="Loan.open()">Editar</button>
+          </div>
+        </div>
+
+        <p class="costs-hint" id="costsLossNote" hidden>Las cargas se valoran sin contar las pérdidas de carga (en casa suelen ser un 10-15 %). <span data-petrol>Puedes indicarlas en la ficha del coche, en «Energía y combustible».</span><span data-ev-only>Puedes indicarlas en la ficha del coche.</span></p>
+
+        <div class="glass costs-pending" id="costsPending" hidden></div>
+
+        <div class="glass costs-chart-card">
+          <div class="card-title">Coste por mes</div>
+          <div class="costs-legend"><span><span class="dot c-charges"></span>Cargas</span> <span data-petrol><span class="dot c-refuels"></span>Repostajes</span> <span><span class="dot c-maint"></span>Mantenimiento</span> <span><span class="dot c-exp"></span>Gastos</span> <span id="costsLegendLoan" hidden><span class="dot c-loan"></span>Financiación</span></div>
+          <div class="costs-bars" id="costsBars"></div>
+          <!-- «Ver los datos», as under the charts of Estadísticas (features/stats.js dataTable, same .st-data look) -->
+          <details class="st-data" id="costsBarsData" hidden></details>
+        </div>
+
+        <div class="glass costs-by-cat" id="costsByCatCard">
+          <div class="card-title">Coste por categoría</div>
+          <div id="costsByCat"></div>
+        </div>
+
+        <p class="costs-hint costs-goto">Aquí solo se ve el balance. Para añadir un gasto ve a <button type="button" class="link-btn" data-on-click="switchTab('expenses')">Gastos</button><span data-petrol> y para un repostaje a <button type="button" class="link-btn" data-on-click="switchTab('refuels')">Repostajes</button></span>; las cargas se valoran en <button type="button" class="link-btn" data-on-click="switchTab('charges')">Carga</button> y las intervenciones en <button type="button" class="link-btn" data-on-click="switchTab('maintenance')" data-feature="maintenance">Mantenimiento</button>.
+          <!-- Instead of the «Últimos movimientos» list, which was the timeline again with another kind of row and no icons
+               (widgets audit, section 4) -->
+          <span class="costs-goto-line" data-petrol>Cada carga, repostaje, intervención y gasto, por fecha, está en la <button type="button" class="link-btn" data-on-click="switchTab('timeline')">Cronología</button>.</span>
+          <span class="costs-goto-line" data-ev-only>Cada carga, intervención y gasto, por fecha, está en la <button type="button" class="link-btn" data-on-click="switchTab('timeline')">Cronología</button>.</span></p>
+      </div>
+    </section>

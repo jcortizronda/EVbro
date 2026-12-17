@@ -1,0 +1,102 @@
+  <div id="loanModal" class="modal-overlay" data-outside="keep" role="dialog" aria-modal="true" aria-labelledby="loanTitle">
+    <!-- The car's loan (features/loan.js, api/routes_loan.py, services/financing.py): its terms, its early repayments and their form.
+         Opened from the car sheet («Compra») and from the «Financiación» card of Costes. Only the car's owner changes it. -->
+    <div class="modal-card">
+      <h3 id="loanTitle">Financiación</h3>
+
+      <!-- the loan as it is: a summary, its early repayments and what can be done -->
+      <div class="loan-pane" id="loanOverview" hidden>
+        <p class="loan-summary" id="loanSummary"></p>
+        <div class="loan-subtitle">Amortizaciones</div>
+        <ul class="loan-events" id="loanEvents" data-empty="Sin amortizaciones anticipadas."></ul>
+        <div class="loan-actions needs-owner">
+          <button type="button" class="btn-secondary" id="loanRepayBtn" data-on-click="Loan.showRepay('partial')">Amortizar</button>
+          <button type="button" class="btn-secondary" id="loanCancelBtn" data-on-click="Loan.showRepay('cancel')">Cancelar el préstamo</button>
+          <button type="button" class="btn-secondary" data-on-click="Loan.showTerms()">Editar condiciones</button>
+        </div>
+      </div>
+
+      <!-- the terms, as the contract says them -->
+      <div class="loan-pane" id="loanTerms" hidden data-on-input="Loan.preview(event)">
+        <div class="form-grid">
+          <div class="form-group"><label for="loanAmount">Importe financiado (€)</label><input type="number" id="loanAmount" class="form-control" min="0" max="10000000" step="0.01" inputmode="decimal" /></div>
+          <div class="form-group"><label for="loanRate">TIN (%)</label><input type="number" id="loanRate" class="form-control" min="0" max="30" step="0.01" inputmode="decimal" /></div>
+          <div class="form-group"><label for="loanMonths">Plazo (meses)</label><input type="number" id="loanMonths" class="form-control" min="1" max="120" step="1" inputmode="numeric" /></div>
+          <div class="form-group"><label for="loanBalloon">Cuota final (€, opcional)</label><input type="number" id="loanBalloon" class="form-control" min="0" step="0.01" inputmode="decimal" /></div>
+          <p class="vp-hint full">El plazo es el del contrato. Con cuota final, la última mensualidad es esa cuota: «48 meses» son 47 cuotas y la cuota final en el mes 48.</p>
+          <div class="form-group"><label for="loanSigned">Fecha de firma (opcional)</label><input type="date" id="loanSigned" class="form-control" />
+            <small class="vp-hint">El día en que te dieron el dinero: con ella se cuentan los intereses de los días hasta el primer periodo.</small></div>
+          <div class="form-group"><label for="loanFirst">Primera cuota</label><input type="date" id="loanFirst" class="form-control" />
+            <small class="vp-hint">La del primer recibo mensual; suele ser un mes después de la firma.</small></div>
+          <div class="form-group full"><label for="loanPayment">Cuota mensual (€) <span class="loan-auto-tag" id="loanPaymentAuto">calculada</span></label>
+            <div class="loan-fee-row">
+              <input type="number" id="loanPayment" class="form-control" min="0" step="0.01" inputmode="decimal" data-auto="1" />
+              <button type="button" class="btn-secondary loan-calc" id="loanPaymentCalc" data-on-click="Loan.autoPayment()" hidden>Calcular</button>
+            </div>
+            <small class="vp-hint" id="loanPaymentHint"></small></div>
+          <div class="form-group full"><label for="loanFee">Comisión de apertura (opcional)</label>
+            <div class="loan-fee-row">
+              <input type="number" id="loanFee" class="form-control" min="0" step="0.01" inputmode="decimal" />
+              <div class="charge-seg loan-fee-kind" role="radiogroup" aria-label="Comisión de apertura en porcentaje o en euros" data-on-change="Loan.preview()">
+                <label><input type="radio" name="loanOpeningKind" value="pct" checked><span>%</span></label>
+                <label><input type="radio" name="loanOpeningKind" value="eur"><span>€</span></label>
+              </div>
+            </div>
+            <small class="vp-hint" id="loanOpeningHint" aria-live="polite"></small></div>
+          <div class="form-group full"><label for="loanLinked">Seguros y otros gastos (€, opcional)</label><input type="number" id="loanLinked" class="form-control" min="0" step="0.01" inputmode="decimal" />
+            <small class="vp-hint">Los campos opcionales: déjalos vacíos si no tienes; vacío cuenta como nada.</small></div>
+          <p class="vp-hint full">La cuota final es el valor futuro garantizado de una compra con cuota final. En Costes cuentan los intereses, las comisiones y los gastos del préstamo; las cuotas no, porque el capital ya está en el precio de compra.</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary loan-remove" id="loanRemove" data-on-click="Loan.remove()" hidden>Quitar préstamo</button>
+          <button type="button" class="btn-secondary" id="loanTermsBack" data-on-click="Loan.back()">Cancelar</button>
+          <button type="button" class="btn-primary" data-on-click="Loan.saveTerms()">Guardar</button>
+        </div>
+      </div>
+
+      <!-- an early repayment: part of the capital, or the whole loan -->
+      <div class="loan-pane" id="loanRepay" hidden data-on-input="Loan.feePreview()">
+        <div class="loan-subtitle" id="loanRepayTitle">Amortizar</div>
+        <div class="form-grid">
+          <div class="form-group"><label for="loanRepayDate">Fecha</label><input type="date" id="loanRepayDate" class="form-control" data-on-change="Loan.owedOn()" /></div>
+          <div class="form-group" id="loanRepayAmountField"><label for="loanRepayAmount">Importe amortizado (€)</label><input type="number" id="loanRepayAmount" class="form-control" min="0" step="0.01" inputmode="decimal" /></div>
+          <p class="vp-hint full loan-owed" id="loanOwed" aria-live="polite"></p>
+          <div class="form-group full" id="loanPaidField" hidden><label for="loanPaid">Importe pagado (€, opcional)</label><input type="number" id="loanPaid" class="form-control" min="0" step="0.01" inputmode="decimal" />
+            <small class="vp-hint">Déjalo vacío si pagaste el capital pendiente; escríbelo si el banco te cobró otra cifra.</small></div>
+          <div class="form-group full"><label for="loanRepayFee">Comisión (opcional)</label>
+            <div class="loan-fee-row">
+              <input type="number" id="loanRepayFee" class="form-control" min="0" step="0.01" inputmode="decimal" />
+              <div class="charge-seg loan-fee-kind" role="radiogroup" aria-label="Comisión en porcentaje o en euros" data-on-change="Loan.feePreview()">
+                <label><input type="radio" name="loanFeeKind" value="pct" checked><span>%</span></label>
+                <label><input type="radio" name="loanFeeKind" value="eur"><span>€</span></label>
+              </div>
+            </div>
+            <small class="vp-hint" id="loanFeeHint" aria-live="polite"></small></div>
+          <div class="full" id="loanReduceField">
+            <div class="charge-seg" role="radiogroup" aria-label="Qué reducir">
+              <label><input type="radio" name="loanReduce" value="term" checked><span>Reducir plazo</span></label>
+              <label><input type="radio" name="loanReduce" value="payment"><span>Reducir cuota</span></label>
+            </div>
+            <small class="vp-hint" id="loanReduceHint">Reducir plazo mantiene la cuota y acaba antes; reducir cuota mantiene el plazo y paga menos cada mes.</small>
+          </div>
+          <!-- «¿Y si amortizo?»: what the repayment being typed would do, both ways side by side (the chosen one marked) and what is
+               paid that day; worked out by the server as if it were saved (POST …/loan/events/preview), nothing is kept -->
+          <div class="full loan-whatif" id="loanWhatIf" aria-live="polite" hidden>
+            <div class="loan-subtitle">¿Y si amortizo?</div>
+            <div class="loan-whatif-cols" id="loanWhatIfCols"></div>
+            <p class="loan-total" id="loanRepayTotal"></p>
+          </div>
+          <p class="full loan-whatif-issue" id="loanWhatIfIssue" aria-live="polite" hidden></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-on-click="Loan.back()">Volver</button>
+          <button type="button" class="btn-primary" id="loanRepaySave" data-on-click="Loan.saveRepay()">Guardar</button>
+        </div>
+      </div>
+
+      <p class="loan-error" id="loanError" role="alert" hidden></p>
+      <div class="modal-actions" id="loanClose">
+        <button type="button" class="btn-secondary" data-on-click="Loan.close()">Cerrar</button>
+      </div>
+    </div>
+  </div>

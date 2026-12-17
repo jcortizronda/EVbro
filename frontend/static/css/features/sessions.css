@@ -1,0 +1,5 @@
+/* EVbro — «Sesiones abiertas» (Ajustes → Cuenta; features/sessions.js).
+   The rows are the ones of the neighbouring «Acceso con huella» list (passkeys.css, loaded just before): only what differs is here. */
+
+.session-list .badge { align-self: flex-start; }       /* «Esta sesión»: a pill as wide as its text, not as the row */
+.session-list .passkey-item { min-height: 64px; }      /* the row of this session has no button: same height as the others */

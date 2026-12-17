@@ -1,0 +1,42 @@
+/* EVbro — Header with a small image.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ==========================================================================
+   Header with a SMALL image (panoramic strip; does not push the content down)
+   ========================================================================== */
+.page-banner {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 0.3rem;
+  min-height: 96px; padding: 0.7rem 0.95rem; margin-bottom: 12px; overflow: hidden; border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.18) 100%), var(--banner) center 45% / cover no-repeat, #10131a;
+}
+.page-banner .section-tag { display: none; }                       /* the title already says it; saves a line */
+.page-banner .section-title { color: #fff; font-size: var(--fs-2xl); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+.page-banner .page-head-main { gap: 0.3rem 0.5rem; }
+.page-banner .page-head-meta { margin-top: 0; gap: 0.4rem 0.55rem; }
+.page-banner .page-head-note { color: rgba(255, 255, 255, 0.85); }
+/* the details on one row, the plate at its right end (Inicio); or as lines one below the other (Carga: the two connectors) */
+.page-banner .page-head-meta { width: 100%; }
+.page-banner .page-head-meta .plate-badge { margin-left: auto; }
+.page-banner .page-head-lines { flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+.page-banner .page-head-lines .page-head-note { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+.page-banner .status-badge {
+  background: rgba(8, 10, 16, 0.72) !important; border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+/* The base above is dark in both themes, so the state colours are always the bright ones of the dark theme: the light theme's dark
+   blue, green and brown measured about 2:1 on it (widgets audit A1, checked in the browser on 28-11-2026) */
+.page-banner .status-badge.driving { color: #30d158; border-color: rgba(48, 209, 88, 0.4); }
+.page-banner .status-badge.ready { color: #64d2ff; border-color: rgba(100, 210, 255, 0.4); }
+.page-banner .status-badge.charging { color: #5ac8fa; border-color: rgba(90, 200, 250, 0.4); }
+.page-banner .status-badge.plugged { color: #5ac8fa; border-color: rgba(90, 200, 250, 0.4); }
+.page-banner .status-badge.parked { color: #ffd60a; border-color: rgba(255, 214, 10, 0.35); }
+.page-banner .status-badge.asleep { color: #c7c7cc; }
+.page-banner .vehicle-vin-badge { color: #cdeeff; background: rgba(8, 10, 16, 0.6); border-color: rgba(255, 255, 255, 0.28); }
+.page-banner .icon-btn { width: 36px; height: 36px; color: #fff; border-color: rgba(255, 255, 255, 0.45); background: rgba(8, 10, 16, 0.45); }
+/* Every header with an image (Inicio, Energía, Confort): title top left, status top right and the details (VIN, plate, note) at the bottom */
+.page-banner { justify-content: space-between; }
+.page-banner .page-head-main { width: 100%; flex-wrap: nowrap; justify-content: space-between; }
+.page-banner .section-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.page-banner .status-badge.status-badge { flex-shrink: 0; }
+@media (min-width: 700px) { .page-banner { min-height: 118px; padding: 0.9rem 1.2rem; } }

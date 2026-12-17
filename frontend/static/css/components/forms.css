@@ -1,0 +1,107 @@
+/* EVbro — Form controls shared by every screen (widgets audit of 27-11-2026, M7).
+
+   `.form-control` lived in two feature sheets (drives.css and maintenance.css, the second overriding the first); this is the rule
+   that won, unchanged, in one place. The switch (`.ios-switch` + `.ios-slider`) moved here from notifications.css: it is the control for
+   anything that is switched on and off (an alert, a climate schedule, a departure). Loaded after buttons.css and before the feature
+   sheets, so a screen can still adjust its own fields. */
+
+.form-control {
+  background: var(--bg-input, rgba(10, 14, 23, 0.8));
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* The label of a field: one look in every window (dialogs audit 2.2a). There were three: this one, upper-case and grey, the most
+   used (98 fields, and the one docs/frontend.md shows); bold and dark in «Coste de la carga» (`.vp-field`); grey without capitals in
+   «Pieza» (`.part-grid`, painted by parts.js). Inside a window the other two take this look; outside, they keep their own. */
+.form-group label,
+.modal-card .vp-field > span,
+.modal-card .auth-field > span,
+.modal-card .part-grid label > span {
+  font-size: var(--fs-md);
+  color: var(--text-muted);
+  /* as written, not in capitals: upper case turned the units into «KWH», «KM» and «€/KWH» (seen on 29-11-2026) */
+  font-weight: 600;
+}
+
+/* On / off */
+.ios-switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.ios-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ios-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.18);
+  transition: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 34px;
+}
+/* off on a light card: the white track did not show at all */
+[data-theme="light"] .ios-slider { background-color: rgba(0, 0, 0, 0.18); }
+
+.ios-slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.ios-switch input:checked + .ios-slider {
+  background-color: #30d158;
+}
+
+.ios-switch input:checked + .ios-slider:before {
+  transform: translateX(20px);
+}
+
+/* the input is invisible: the keyboard focus is shown on the track */
+.ios-switch input:focus-visible + .ios-slider { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+
+/* A setting switched on and off, as a row: its name on the left, the switch on the right, the whole row a 44 px target. Inside a
+   window it keeps the text look of a row, not that of a field label (dialogs audit V29: the geofence's 18 px checkboxes) */
+.switch-row, .form-group label.switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; box-sizing: border-box;
+  padding: 0.45rem 0.85rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-glass-inset);
+  font-size: var(--fs-base); font-weight: 600; text-transform: none; color: var(--text-primary); cursor: pointer;
+}
+
+/* One check box (widgets audit M7, A4l): 20 px in the bright accent wherever it is (they were 13, 16, 18 and 20 px in four colours);
+   the on/off switch is another control and keeps its own look */
+input[type="checkbox"]:not(.ios-switch input), input[type="radio"] { width: 20px; height: 20px; flex: none; accent-color: var(--accent-bright); }
+
+/* A wrong field and its message (core/feedback.js, fieldError; accessibility audit A3b): red edge and the reason right under it */
+[aria-invalid="true"]:is(.form-control, .filter-input, .filter-select, .pin-input, input, select, textarea) { border-color: var(--danger) !important; }
+.field-error { display: block; margin: 4px 2px 0; font-size: var(--fs-md); font-weight: 600; line-height: 1.35; color: var(--danger); }
+.field-error[hidden] { display: none; }

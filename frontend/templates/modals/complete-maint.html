@@ -1,0 +1,34 @@
+  <div id="completeMaintModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card">
+      <h3 id="completeMaintTitle">Registrar tarea realizada</h3>
+      <input type="hidden" id="completeMaintItemId" />
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="completeMaintOdo">Kilómetros</label>
+          <input type="number" id="completeMaintOdo" step="0.1" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="completeMaintCost">Coste (€)</label>
+          <input type="number" id="completeMaintCost" step="0.01" class="form-control" placeholder="0.00" />
+        </div>
+        <div class="form-group">
+          <label for="completeMaintWorkshop">Taller</label>
+          <input type="text" id="completeMaintWorkshop" class="form-control" placeholder="Taller oficial o propio" />
+        </div>
+        <div class="form-group full">
+          <label for="completeMaintNotes">Notas</label>
+          <textarea id="completeMaintNotes" class="form-control" rows="2" placeholder="Detalles de la factura o recambios…"></textarea>
+        </div>
+        <div class="form-group full" id="completeMaintPartsBox"></div>
+        <div class="form-group full">
+          <label for="completeMaintInvoice">Factura (PDF o imagen, opcional)</label>
+          <input type="file" id="completeMaintInvoice" class="form-control" accept=".pdf,image/png,image/jpeg,image/webp" />
+          <small class="u-color-var-text-muted_font-size-var-fs-sm">Hasta 15 MB.</small>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="closeCompleteMaintModal()">Cancelar</button>
+        <button type="button" class="btn-primary" data-on-click="submitCompleteMaint()">Guardar</button>
+      </div>
+    </div>
+  </div>

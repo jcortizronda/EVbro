@@ -1,0 +1,58 @@
+/* EVbro — The car's loan (modals/loan.html, features/loan.js) and its repayments in the «Financiación» card of Costes. */
+
+.loan-pane[hidden] { display: none; }
+.loan-summary { margin: 0 0 12px; font-size: var(--fs-lg); font-weight: 700; color: var(--text-primary); overflow-wrap: anywhere; }
+.loan-subtitle { margin: 4px 0 8px; font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-secondary); }
+.loan-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.loan-actions button { flex: 1 1 10rem; min-height: 44px; }
+.loan-actions button[hidden] { display: none; }
+.loan-remove { color: var(--accent-red); margin-right: auto; }
+.loan-remove[hidden] { display: none; }
+.loan-error { margin: 10px 0 0; color: var(--accent-red); font-size: var(--fs-sm); }
+.loan-error[hidden] { display: none; }
+#loanClose[hidden], #loanPaidField[hidden], #loanReduceField[hidden], #loanRepayAmountField[hidden] { display: none; }
+#loanReduceField .vp-hint { margin-top: 6px; }
+
+/* the repayments: one row each, its day, what it did and a button to delete it (owner) */
+.loan-events { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.loan-event { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-md); background: var(--surface-secondary); }
+.loan-event-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.loan-event-text strong { font-size: var(--fs-base); }
+.loan-event-sub { font-size: var(--fs-sm); color: var(--text-secondary); overflow-wrap: anywhere; }
+.loan-event-issue { font-size: var(--fs-sm); color: var(--accent-amber); overflow-wrap: anywhere; }
+.loan-event-empty { font-size: var(--fs-sm); color: var(--text-muted); }
+.loan-event-del { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--text-secondary);
+  font-size: var(--fs-xl); line-height: 1; cursor: pointer; }
+.loan-event-del:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+
+/* the early repayment fee: the figure and, beside it, whether it is a percentage (the usual form) or euros */
+.loan-fee-row { display: flex; gap: 8px; align-items: stretch; }
+.loan-fee-row .form-control { flex: 1 1 auto; min-width: 0; }
+.loan-fee-kind { flex: 0 0 7.5rem; }
+.loan-owed { font-variant-numeric: tabular-nums; }
+
+/* the monthly payment worked out by itself: a tag while it is automatic, «Calcular» to go back to it once typed over */
+.loan-auto-tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600;
+  text-transform: none; letter-spacing: 0; color: var(--accent-green); background: color-mix(in srgb, var(--accent-green) 14%, transparent); }
+.loan-auto-tag[hidden], .loan-calc[hidden] { display: none; }
+.loan-calc { flex: none; min-height: 44px; }
+
+/* what a repayment pays that day: the amount, its days' interest and the fee */
+.loan-total { margin: 0; font-size: var(--fs-sm); font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.loan-total[hidden] { display: none; }
+
+/* «¿Y si amortizo?»: the repayment being typed, both ways side by side (the chosen one marked like the segment above it), and what is
+   paid that day; dimmed while a newer answer is on its way */
+.loan-whatif { display: grid; gap: 10px; padding: 12px; border-radius: var(--radius-md); background: var(--surface-secondary); }
+.loan-whatif[hidden], .loan-whatif-issue[hidden] { display: none; }
+.loan-whatif .loan-subtitle { margin: 0; }
+.loan-whatif.is-stale .loan-whatif-cols, .loan-whatif.is-stale .loan-total { opacity: 0.55; }
+.loan-whatif-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.loan-whatif-col { min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color); font-variant-numeric: tabular-nums; }
+.loan-whatif-col.is-chosen { background: var(--surface); border-color: transparent; outline: 2px solid var(--accent-bright); outline-offset: -2px; }
+.loan-whatif-mode { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-secondary); }
+.loan-whatif-saved { margin-top: 2px; font-size: var(--fs-lg); color: var(--accent-green); overflow-wrap: anywhere; }
+.loan-whatif-label { font-size: var(--fs-xs); color: var(--text-secondary); margin-bottom: 4px; }
+.loan-whatif-line { font-size: var(--fs-sm); color: var(--text-primary); overflow-wrap: anywhere; }
+.loan-whatif-issue { margin: 0; font-size: var(--fs-sm); color: var(--accent-amber); overflow-wrap: anywhere; }

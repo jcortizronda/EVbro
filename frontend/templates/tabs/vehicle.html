@@ -1,0 +1,194 @@
+    <section id="tabVehicle" class="tab-content">
+      <div class="native-app-container">
+        <div class="native-section-header">
+          <span class="section-tag">TUS COCHES</span>
+          <h2 class="section-title">Coches</h2>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-4px-0-0">Coche activo y su ficha: datos, seguro, neumáticos, documentos y consumibles.</p>
+        </div>
+          <div class="glass acc-card" id="ownCarsCard">
+            <div class="acc-head"><div class="card-title u-margin-0">Tus coches</div>
+              <!-- Adding a car is the manager's (POST /api/vehicles): a member only chooses among the cars shared with it -->
+              <button type="button" class="btn-secondary needs-root" data-on-click="openManualVehicleModal()">Añadir coche sin cuenta conectada</button></div>
+            <div class="acc-limit" id="accCarsLimit"></div>
+            <p class="acc-hint">Toca un coche para elegirlo: la ficha y el resto de la aplicación pasan a ese coche. <span class="needs-root">Los coches con cuenta conectada se añaden en Ajustes → Cuenta. Un coche sin cuenta funciona sin sondeo ni órdenes: ficha, gastos, mantenimiento, costes y piezas.</span></p>
+            <div id="accCars"></div>
+          </div>
+          <div class="vp-seg" role="group" aria-label="Ficha del coche">
+            <button type="button" class="vp-seg-btn is-active" aria-pressed="true" data-pane="data" data-on-click="setVehiclePane('data')">Datos</button>
+            <button type="button" class="vp-seg-btn" aria-pressed="false" data-pane="parts" data-on-click="setVehiclePane('parts')">Consumibles</button>
+          </div>
+
+          <div id="vpPaneData">
+          <div class="glass details-card vp-photo-card">
+            <div class="vp-photo">
+              <img id="vpPhotoImg" alt="Foto del coche" hidden />
+              <div id="vpPhotoEmpty" class="vp-photo-empty">Sin foto</div>
+            </div>
+            <!-- The photo is the owner's to change (POST and DELETE …/photo): the rest only see it -->
+            <div class="vp-photo-actions needs-owner">
+              <button type="button" class="btn-secondary" id="vpPhotoPick">Subir foto</button>   <!-- one black button per card: «Guardar cambios» (widgets audit M2) -->
+              <button type="button" class="btn-secondary" id="vpPhotoRemove" hidden>Quitar</button>
+            </div>
+            <input type="file" id="vpPhotoInput" accept="image/jpeg,image/png,image/webp" hidden />
+            <small class="vp-hint needs-owner">JPG, PNG o WebP, hasta 6 MB. Se usa en la cabecera de Inicio.</small>
+          </div>
+
+          <div class="vp-form">
+            <!-- Car book, owner's manual and fuses: one card with a row each (widgets audit A5d: they were three cards with a
+                 full-width button each). The manual row is shown by features/vehicle-profile.js only for a model that has one, and
+                 the fuses row only when EVbro knows the model's boxes (services/fuse_boxes.py; features/fuses.js). -->
+            <div class="glass vp-tools">
+              <button type="button" class="vp-tool needs-edit" data-feature="book" data-on-click="CarBook.open()">
+                <span class="vp-tool-icon" data-tone="violet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M9 7h7M9 11h5"></path></svg></span>
+                <span class="vp-tool-text"><strong>Libro del coche</strong><span>Un PDF con la ficha, el mantenimiento, los viajes, las cargas y los gastos.</span></span>
+              </button>
+              <a class="vp-tool" id="vpManualCard" target="_blank" rel="noopener" hidden>
+                <span class="vp-tool-icon" data-tone="blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span>
+                <span class="vp-tool-text"><strong>Manual del propietario</strong><span id="vpManualText"></span></span>
+              </a>
+              <button type="button" class="vp-tool" id="vpFusesCard" data-on-click="Fuses.open()" hidden>
+                <span class="vp-tool-icon" data-tone="amber"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="12" rx="2"/><path d="M10 15v6M14 15v6M10 7v4M14 7v4"/></svg></span>
+                <span class="vp-tool-text"><strong>Fusibles</strong><span>Qué alimenta cada fusible y cuál mirar si algo deja de funcionar.</span></span>
+              </button>
+            </div>
+            <!-- The sheet of a car that is not yours is only read: its fields are disabled and there is no «Guardar cambios»
+                 (PUT /api/vehicles/{vin} is the owner's; features/vehicle-profile.js, vpLockSheet) -->
+            <p class="vp-status" id="vpReadOnlyNote" hidden>Esta ficha es de quien gestiona el coche: puedes verla, pero no cambiarla.</p>
+            <div class="vp-fold-bar"><button type="button" class="btn-secondary btn-sm" data-on-click="foldVehicleSections(true)">Desplegar todo</button><button type="button" class="btn-secondary btn-sm" data-on-click="foldVehicleSections(false)">Plegar todo</button></div>
+            <details class="glass details-card vp-section" data-tone="blue" data-key="identity">
+              <summary class="vp-section-title"><span class="vp-section-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3v-5l2-5h12l3 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M5 12h14"/></svg></span>Identidad<span class="vp-chev" aria-hidden="true"></span></summary>
+              <div class="vp-grid">
+                <label class="vp-field vp-wide"><span id="vpNameLabel">Nombre del coche</span><input type="text" id="vpName" class="form-control" placeholder="Ej. Mi Ebro" maxlength="100" /></label>
+                <label class="vp-field"><span>Marca</span>
+                  <select id="vpBrand" class="form-control"><option value="EBRO">EBRO</option><option value="Alfa Romeo">Alfa Romeo</option><option value="Audi">Audi</option><option value="BMW">BMW</option><option value="BYD">BYD</option><option value="Chery">Chery</option><option value="Citroën">Citroën</option><option value="Cupra">Cupra</option><option value="Dacia">Dacia</option><option value="DS">DS</option><option value="Fiat">Fiat</option><option value="Ford">Ford</option><option value="Honda">Honda</option><option value="Hyundai">Hyundai</option><option value="Jaecoo">Jaecoo</option><option value="Jeep">Jeep</option><option value="Kia">Kia</option><option value="Land Rover">Land Rover</option><option value="Lexus">Lexus</option><option value="Mazda">Mazda</option><option value="Mercedes-Benz">Mercedes-Benz</option><option value="MG">MG</option><option value="Mini">Mini</option><option value="Mitsubishi">Mitsubishi</option><option value="Nissan">Nissan</option><option value="Omoda">Omoda</option><option value="Opel">Opel</option><option value="Peugeot">Peugeot</option><option value="Polestar">Polestar</option><option value="Porsche">Porsche</option><option value="Renault">Renault</option><option value="Seat">Seat</option><option value="Škoda">Škoda</option><option value="Smart">Smart</option><option value="Subaru">Subaru</option><option value="Suzuki">Suzuki</option><option value="Tesla">Tesla</option><option value="Toyota">Toyota</option><option value="Volkswagen">Volkswagen</option><option value="Volvo">Volvo</option><option value="__other">Otra…</option></select>
+                  <input type="text" id="vpBrandOther" class="form-control" maxlength="50" placeholder="Escribe la marca" aria-label="Otra marca" hidden /></label>
+                <label class="vp-field"><span>Modelo</span>
+                  <select id="vpModel" class="form-control"><option value="S700 PHEV">S700 PHEV</option><option value="S800 PHEV">S800 PHEV</option><option value="S900 PHEV">S900 PHEV</option></select>
+                  <input type="text" id="vpModelText" class="form-control" maxlength="100" placeholder="Ej. Corolla" aria-label="Modelo" hidden />
+                </label>
+                <label class="vp-field"><span>Versión / acabado</span><input type="text" id="vpTrim" class="form-control" maxlength="60" placeholder="Ej. Luxury" /></label>
+                <label class="vp-field"><span>Color</span>
+                  <select id="vpColorSelect" class="form-control" aria-label="Color"></select>
+                  <input type="text" id="vpColor" class="form-control" maxlength="40" placeholder="Escribe el color" aria-label="Otro color" hidden /></label>
+                <label class="vp-field"><span>Etiqueta ambiental DGT</span>
+                  <select id="vpEnvLabel" class="form-control"><option value="">Sin indicar</option><option value="0">0 emisiones</option><option value="ECO">ECO</option><option value="C">C</option><option value="B">B</option></select>
+                </label>
+                <label class="vp-field"><span>Año</span><input type="number" id="vpYear" class="form-control" min="1990" max="2100" inputmode="numeric" placeholder="2024" /></label>
+                <label class="vp-field vp-wide"><span>Fecha de matriculación</span><input type="date" id="vpRegDate" class="form-control" />
+                  <small class="vp-hint">De ella cuenta la ITV.</small></label>
+                <label class="vp-field"><span>Matrícula</span><input type="text" id="vpPlate" class="form-control u-text-transform-uppercase is-private-id" placeholder="1234 ABC" /></label>
+                <label class="vp-field vp-wide"><span>Nº de bastidor (VIN)</span><input type="text" id="vpVin" class="form-control u-text-transform-uppercase is-private-id" readonly maxlength="17" autocapitalize="characters" spellcheck="false" />
+                  <small class="vp-hint" id="vpVinHint">Se lee de la cuenta del coche; no se puede cambiar.</small></label>
+              </div>
+            </details>
+
+            <details class="glass details-card vp-section" data-tone="green" data-key="purchase">
+              <summary class="vp-section-title"><span class="vp-section-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>Compra<span class="vp-chev" aria-hidden="true"></span></summary>
+              <div class="vp-grid">
+                <label class="vp-field"><span>Precio de compra (€)</span><input type="number" id="vpPurchasePrice" class="form-control" min="0" step="0.01" inputmode="decimal" /></label>
+                <label class="vp-field"><span>Fecha de entrega</span><input type="date" id="vpDeliveryDate" class="form-control" />
+                  <small class="vp-hint">Es la fecha de la compra. De ella cuentan los costes y los plazos en meses del plan de mantenimiento.</small></label>
+                <label class="vp-field vp-wide"><span>Kilómetros al comprarlo</span><input type="number" id="vpPurchaseOdo" class="form-control" min="0" step="1" inputmode="numeric" />
+                  <small class="vp-hint">0 si era nuevo. Con él se calcula el coste por kilómetro en Costes.</small></label>
+              </div>
+              <!-- The car's loan: one line here; its form, repayments and cancellation live in their own window (modals/loan.html) -->
+              <div class="vp-loan-row">
+                <div class="vp-loan-text"><span class="vp-loan-label">Financiación</span><span class="vp-loan-summary" id="vpLoanSummary">Sin préstamo</span></div>
+                <button type="button" class="btn-secondary vp-loan-btn" id="vpLoanBtn" data-on-click="Loan.open()" hidden>Añadir</button>
+              </div>
+              <div class="vdoc-block" data-kind="purchase_invoice">
+                <div class="vdoc-block-title">Factura de compra</div>
+                <ul class="vdoc-list" id="vdocListPurchase" data-empty="Sin factura todavía."></ul>
+                <input type="file" id="vdocFilePurchase" class="vdoc-file" accept="application/pdf,image/jpeg,image/png,image/webp" hidden data-kind="purchase_invoice" />
+                <button type="button" class="btn-secondary vdoc-add needs-owner" data-on-click="pickVehicleDocument('vdocFilePurchase')">Añadir factura</button>
+              </div>
+            </details>
+
+            <details class="glass details-card vp-section" data-tone="violet" data-key="insurance">
+              <summary class="vp-section-title"><span class="vp-section-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Seguro<span class="vp-chev" aria-hidden="true"></span></summary>
+              <div class="vp-grid">
+                <label class="vp-field"><span>Compañía de seguros</span><input type="text" id="vpInsurer" class="form-control" /></label>
+                <label class="vp-field"><span>Nº de póliza</span><input type="text" id="vpPolicy" class="form-control" /></label>
+                <label class="vp-field"><span>Cobertura</span><input type="text" id="vpInsCoverage" class="form-control" maxlength="40" list="vpCoverageList" placeholder="Ej. Todo riesgo" />
+                  <datalist id="vpCoverageList"><option value="Terceros"></option><option value="Terceros ampliado"></option><option value="Todo riesgo con franquicia"></option><option value="Todo riesgo sin franquicia"></option></datalist></label>
+                <label class="vp-field"><span>Teléfono de asistencia</span><span class="vp-phone-row"><input type="tel" id="vpInsPhone" class="form-control" maxlength="30" inputmode="tel" /><a id="vpInsPhoneCall" class="icon-btn vp-call" href="#" hidden aria-label="Llamar al teléfono de asistencia" title="Llamar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg></a></span></label>
+                <label class="vp-field vp-wide"><span>Renovación del seguro</span><input type="date" id="vpInsRenewal" class="form-control" />
+                  <small class="vp-hint">Recibirás un aviso 30 días antes (se activa en Ajustes → Avisos). El importe de la prima va en Gastos, porque cambia cada año.</small></label>
+              </div>
+              <div class="vdoc-block" data-kind="insurance_policy">
+                <div class="vdoc-block-title">Póliza del seguro</div>
+                <ul class="vdoc-list" id="vdocListPolicy" data-empty="Ningún documento de la póliza todavía."></ul>
+                <div class="vdoc-form needs-owner">
+                  <label class="vp-field"><span>Título del documento</span><input type="text" id="vdocPolicyTitle" class="form-control" maxlength="120" list="vdocPolicyTitles" placeholder="Ej. Condiciones particulares" />
+                    <datalist id="vdocPolicyTitles"><option value="Condiciones generales"></option><option value="Condiciones particulares"></option><option value="Recibo"></option><option value="Carta verde"></option></datalist></label>
+                  <input type="file" id="vdocFilePolicy" class="vdoc-file" accept="application/pdf,image/jpeg,image/png,image/webp" hidden data-kind="insurance_policy" data-title="vdocPolicyTitle" />
+                  <button type="button" class="btn-secondary vdoc-add" data-on-click="pickVehicleDocument('vdocFilePolicy')">Añadir documento de la póliza</button>
+                </div>
+              </div>
+              <div class="vdoc-block acc-entry">
+                <div class="vdoc-block-title">Parte amistoso</div>
+                <p class="vp-hint">Si tienes un accidente, rellena el parte en el móvil. El otro conductor puede rellenar sus datos en su propio móvil con un QR, y los dos firmáis en la pantalla. El PDF firmado se guarda en los documentos del coche.</p>
+                <ul class="vdoc-list acc-list" id="accidentList"></ul>
+                <button type="button" class="btn-secondary vdoc-add" data-on-click="AccidentReport.start()">Hacer un parte</button>
+              </div>
+            </details>
+
+            <details class="glass details-card vp-section" data-tone="blue" data-key="docs">
+              <summary class="vp-section-title"><span class="vp-section-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span>Documentación<span class="vp-chev" aria-hidden="true"></span></summary>
+              <div class="vdoc-block" data-kind="others">
+                <div class="vdoc-block-title">Otros documentos</div>
+                <ul class="vdoc-list" id="vdocListOther" data-empty="Ningún otro documento todavía."></ul>
+                <div class="vdoc-form needs-owner">
+                  <label class="vp-field"><span>Tipo</span>
+                    <select id="vdocOtherKind" class="form-control"><option value="registration">Permiso de circulación</option><option value="technical_sheet">Ficha técnica</option><option value="other">Otro</option></select></label>
+                  <label class="vp-field" id="vdocOtherTitleField" hidden><span>Nombre del documento</span><input type="text" id="vdocOtherTitle" class="form-control" maxlength="120" placeholder="Ej. Tarjeta ITV" /></label>
+                  <input type="file" id="vdocFileOther" class="vdoc-file" accept="application/pdf,image/jpeg,image/png,image/webp" hidden data-kind-select="vdocOtherKind" data-title="vdocOtherTitle" />
+                  <button type="button" class="btn-secondary vdoc-add" data-on-click="pickVehicleDocument('vdocFileOther')">Añadir documento</button>
+                </div>
+                <small class="vp-hint">PDF, JPG, PNG o WebP, hasta 15 MB. Se guardan al subirlos, sin tocar «Guardar cambios». Tócalos para abrirlos.</small>
+              </div>
+            </details>
+
+            <details class="glass details-card vp-section" data-tone="amber" data-key="tyres">
+              <summary class="vp-section-title"><span class="vp-section-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg></span>Neumáticos<span class="vp-chev" aria-hidden="true"></span></summary>
+              <div class="vp-grid">
+                <label class="vp-field"><span>Medida delantera</span><input type="text" id="vpTyreFrontSize" class="form-control" placeholder="235/55 R19" /></label>
+                <label class="vp-field"><span>Medida trasera</span><input type="text" id="vpTyreRearSize" class="form-control" placeholder="235/55 R19" /></label>
+                <label class="vp-field"><span>Presión delantera (bar)</span><input type="number" id="vpTyreFrontBar" class="form-control" min="0.5" max="6" step="0.05" inputmode="decimal" /></label>
+                <label class="vp-field"><span>Presión trasera (bar)</span><input type="number" id="vpTyreRearBar" class="form-control" min="0.5" max="6" step="0.05" inputmode="decimal" /></label>
+                <small class="vp-hint vp-wide">Pon la presión en frío: caliente marca hasta un 10 % más. El aviso y su margen se configuran en Ajustes, Avisos.</small>
+              </div>
+            </details>
+
+            <details class="glass details-card vp-section" data-tone="cyan" data-key="energy">
+              <summary class="vp-section-title"><span class="vp-section-icon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Energía y combustible<span class="vp-chev" aria-hidden="true"></span></summary>
+              <div class="vp-grid">
+                <label class="vp-field"><span>Motor</span><select id="vpFuelType" class="form-control"><option value="phev">Híbrido enchufable (PHEV)</option><option value="ev">Eléctrico (EV)</option><option value="gasoline">Gasolina</option><option value="diesel">Diésel</option></select></label>
+                <label class="vp-field"><span>Batería útil (kWh)</span><input type="number" id="vpCapacity" class="form-control" min="1" max="500" step="0.01" inputmode="decimal" /></label>
+                <label class="vp-field"><span>Depósito (litros)</span><input type="number" id="vpTank" class="form-control" min="5" max="200" step="0.5" inputmode="decimal" /></label>
+                <label class="vp-field"><span>Pérdidas de carga (%)</span><input type="number" id="vpChargeLoss" class="form-control" min="0" max="40" step="1" inputmode="decimal" /></label>
+                <small class="vp-hint vp-wide">Los kWh de cada viaje y de cada carga, y los litros de cada repostaje, se estiman con la batería y el depósito. Si cambias la batería, se recalculan todos los viajes y cargas guardados.</small>
+                <small class="vp-hint vp-wide">Las pérdidas de carga son la energía que se queda por el camino al cargar: en casa suelen ser un 10-15 %. Con ellas, una carga valorada con la tarifa de una geocerca cuesta lo que factura la red y no solo lo que entró en la batería. Si las cambias, se recalcula el coste de esas cargas; los precios que hayas escrito a mano no cambian.</small>
+              </div>
+            </details>
+
+            <div class="vp-actions"><button type="button" class="btn-primary" id="vpSave" data-on-click="saveVehicleProfile()">Guardar cambios</button></div>
+            <div class="acc-danger-zone needs-owner"><button type="button" class="btn-secondary is-danger" data-on-click="deleteCurrentVehicle()">Borrar coche</button></div>
+          </div>
+          </div>
+
+          <div id="vpPaneParts" hidden>
+            <div class="glass details-card parts-head">
+              <div class="card-title">Consumibles y referencias</div>
+              <p class="vp-hint">Lo que lleva tu coche, para saber a la primera qué aceite, filtro, pastillas o neumáticos necesita. Se actualiza solo cuando registras una intervención con piezas. La «Ref. fabricante» es el número de pieza de la marca del coche (el de Ebro, en un Ebro).</p>
+              <input type="search" id="partsSearch" class="form-control" placeholder="Buscar: aceite, filtro, referencia, medida…" data-on-input="renderParts()" aria-label="Buscar en los consumibles" />
+              <div id="partsSuggestWrap"><small>Sugeridas para anotar:</small><div class="maint-chips" id="partsSuggest"></div></div>
+              <!-- Shared catalogue next to my own parts (features/parts.js); the choice is remembered on this device -->
+              <label class="vp-check parts-online"><input type="checkbox" id="partsShowCatalog" data-on-change="togglePartsCatalog(this.checked)" /> Ver catálogo online</label>
+              <p class="vp-hint parts-online-note" id="partsCatalogNote" hidden></p>
+              <button type="button" class="btn-primary" data-on-click="openPartModal()">Añadir pieza</button>
+            </div>
+            <div id="partsGroups"></div>
+          </div>
+      </div>
+    </section>

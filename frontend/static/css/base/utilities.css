@@ -1,0 +1,108 @@
+/* EVbro — Utility classes, first made by tools/inline_styles.py from the old inline style="…" attributes; KEPT BY HAND since then
+   (eight rules had been edited and the «generated» header said otherwise; structure audit M9). The tool only turns a new style="…"
+   into a class. The :not(#u1):not(#u2):not(#u3) selector gives each class the priority the inline style had (beats every normal rule,
+   loses to !important and element.style). tests/test_utilities_css.py: every class used has its rule and every rule is used.
+   When a screen is touched, its one-off classes are better replaced by a named class in that feature's sheet.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; it goes last in base/. */
+.u---banner-url-static-images-banner-chargingpjpg:not(#u1):not(#u2):not(#u3) { --banner: url('/static/images/banner-charging.jpg'); }
+.u---banner-url-static-images-banner-exteriorpjpg:not(#u1):not(#u2):not(#u3) { --banner: url('/static/images/banner-exterior.jpg'); }
+.u---banner-url-static-images-banner-dashboardpjpg:not(#u1):not(#u2):not(#u3) { --banner: url('/static/images/banner-dashboard.jpg'); }
+.u-background-rgba-0-230-118-0p18_color-var-accent-green_font-size-var-fs-sm:not(#u1):not(#u2):not(#u3) { background: rgba(0,230,118,0.18); color: var(--accent-green); font-size: var(--fs-sm); }
+.u-background-rgba-128-128-128-0p18_color-var-text-secondary:not(#u1):not(#u2):not(#u3) { background: rgba(128,128,128,0.18); color: var(--text-secondary); }
+.u-background-rgba-41-151-255-0p2_color-var-primary:not(#u1):not(#u2):not(#u3) { background: rgba(var(--accent-rgb), 0.2); color: var(--primary); }
+.u-background-var-bg-glass-inset_border-1px-solid-var-border-color_border-radius-var-radius-sm_padding-1rem_margin-bottom-1p25rem:not(#u1):not(#u2):not(#u3) { background: var(--bg-glass-inset); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.25rem; }
+.u-border-radius-20px_margin-bottom-12px:not(#u1):not(#u2):not(#u3) { border-radius: 20px; margin-bottom: 12px; }
+.u-color-var-accent-red:not(#u1):not(#u2):not(#u3) { color: var(--accent-red); }
+.u-color-var-accent-red_grid-column-1-1_text-align-center:not(#u1):not(#u2):not(#u3) { color: var(--accent-red); grid-column: 1 / -1; text-align: center; }
+.u-color-var-accent-red_margin-right-auto:not(#u1):not(#u2):not(#u3) { color: var(--accent-red); margin-right: auto; }
+.u-color-var-accent-red_text-align-center_padding-1p5rem:not(#u1):not(#u2):not(#u3) { color: var(--accent-red); text-align: center; padding: 1.5rem; }
+.u-color-var-text-muted:not(#u1):not(#u2):not(#u3) { color: var(--text-muted); }
+.u-color-var-text-muted_font-size-var-fs-sm:not(#u1):not(#u2):not(#u3) { color: var(--text-muted); font-size: var(--fs-sm); }
+.u-color-var-text-muted_font-size-var-fs-sm_margin-top-0p2rem:not(#u1):not(#u2):not(#u3) { color: var(--text-muted); font-size: var(--fs-sm); margin-top: 0.2rem; }
+.u-color-var-text-muted_font-size-var-fs-md:not(#u1):not(#u2):not(#u3) { color: var(--text-muted); font-size: var(--fs-md); }
+.u-color-var-text-muted_grid-column-1-1_text-align-center:not(#u1):not(#u2):not(#u3) { color: var(--text-muted); grid-column: 1 / -1; text-align: center; }
+.u-color-var-text-primary:not(#u1):not(#u2):not(#u3) { color: var(--text-primary); }
+.u-color-var-text-secondary_font-size-var-fs-base_margin-0-0-14px:not(#u1):not(#u2):not(#u3) { color: var(--text-secondary); font-size: var(--fs-base); margin: 0 0 14px; }
+.u-color-var-text-secondary_font-size-var-fs-base_margin-bottom-1p25rem:not(#u1):not(#u2):not(#u3) { color: var(--text-secondary); font-size: var(--fs-base); margin-bottom: 1.25rem; }
+.u-color-var-text-secondary_font-size-var-fs-base_margin-bottom-1p25rem_line-height-1p5:not(#u1):not(#u2):not(#u3) { color: var(--text-secondary); font-size: var(--fs-base); margin-bottom: 1.25rem; line-height: 1.5; }
+.u-color-var-text-secondary_font-size-var-fs-base_margin-4px-0-0:not(#u1):not(#u2):not(#u3) { color: var(--text-secondary); font-size: var(--fs-base); margin: 4px 0 0; }
+.u-color-var-text-secondary_font-size-var-fs-base:not(#u1):not(#u2):not(#u3) { color: var(--text-secondary); font-size: var(--fs-base); }
+.u-color-var-text-secondary_font-size-var-fs-base_margin-6px-0-0:not(#u1):not(#u2):not(#u3) { color: var(--text-secondary); font-size: var(--fs-base); margin: 6px 0 0; }
+.u-color-var-text-secondary_font-size-var-fs-base_margin-bottom-1rem:not(#u1):not(#u2):not(#u3) { color: var(--text-secondary); font-size: var(--fs-base); margin-bottom: 1rem; }
+.u-display-flex_align-items-center_gap-0p45rem:not(#u1):not(#u2):not(#u3) { display: flex; align-items: center; gap: 0.45rem; }
+.u-display-flex_align-items-center_gap-0p5rem:not(#u1):not(#u2):not(#u3) { display: flex; align-items: center; gap: 0.5rem; }
+.u-display-flex_align-items-center_gap-0p5rem_font-size-var-fs-base_color-var-text-secondary_cursor-pointer:not(#u1):not(#u2):not(#u3) { display: flex; align-items: center; gap: 0.5rem; font-size: var(--fs-base); color: var(--text-secondary); cursor: pointer; }
+.u-display-flex_align-items-center_gap-0p5rem_margin-top-0p15rem:not(#u1):not(#u2):not(#u3) { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.15rem; }
+.u-display-flex_align-items-center_gap-0p6rem:not(#u1):not(#u2):not(#u3) { display: flex; align-items: center; gap: 0.6rem; }
+.u-display-flex_gap-0p5rem_align-items-center:not(#u1):not(#u2):not(#u3) { display: flex; gap: 0.5rem; align-items: center; }
+.u-display-flex_gap-0p75rem_flex-wrap-wrap:not(#u1):not(#u2):not(#u3) { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.u-display-flex_gap-0p75rem_flex-wrap-wrap_margin-bottom-0p75rem:not(#u1):not(#u2):not(#u3) { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.u-display-flex_gap-1p5rem_margin-top-0p5rem_font-size-var-fs-base_color-var-text-secondary:not(#u1):not(#u2):not(#u3) { display: flex; gap: 1.5rem; margin-top: 0.5rem; font-size: var(--fs-base); color: var(--text-secondary); }
+.u-display-flex_justify-content-flex-end_margin-top-0p2rem:not(#u1):not(#u2):not(#u3) { display: flex; justify-content: flex-end; margin-top: 0.2rem; }
+.u-display-flex_justify-content-space-between_align-items-center_flex-wrap-wrap_gap-0p75rem:not(#u1):not(#u2):not(#u3) { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+.u-display-flex_justify-content-space-between_align-items-center_margin-bottom-0p75rem:not(#u1):not(#u2):not(#u3) { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.u-display-flex_justify-content-space-between_align-items-center_margin-bottom-0p85rem_flex-wrap-wrap_gap-0p5rem:not(#u1):not(#u2):not(#u3) { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; flex-wrap: wrap; gap: 0.5rem; }
+.u-display-flex_justify-content-space-between_align-items-center_width-100pct:not(#u1):not(#u2):not(#u3) { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.u-display-flex_justify-content-space-between_align-items-center_width-100pct_font-size-var-fs-md_color-var-text-secondary:not(#u1):not(#u2):not(#u3) { display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: var(--fs-md); color: var(--text-secondary); }
+.u-display-flex_justify-content-space-between_align-items-flex-start_gap-0p5rem_margin-bottom-0p5rem:not(#u1):not(#u2):not(#u3) { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem; }
+.u-display-none:not(#u1):not(#u2):not(#u3) { display: none; }
+.u-display-none_flex-direction-column_gap-0p35rem_padding-0p75rem-1rem_margin-bottom-12px:not(#u1):not(#u2):not(#u3) { display: none; flex-direction: column; gap: 0.35rem; padding: 0.75rem 1rem; margin-bottom: 12px; }
+.u-display-none_padding-0p75rem_border-radius-var-radius-sm_background-rgba-255-61-0-0p15_border-1px-solid-rgba-255-61-0-0p3_color-var-accent-red_font-size-var-fs-base_margin-bottom-1rem:not(#u1):not(#u2):not(#u3) { display: none; padding: 0.75rem; border-radius: var(--radius-sm); background: rgba(255,61,0,0.15); border: 1px solid rgba(255,61,0,0.3); color: var(--accent-red); font-size: var(--fs-base); margin-bottom: 1rem; }
+.u-flex-1:not(#u1):not(#u2):not(#u3) { flex: 1; }
+.u-flex-1_line-height-1p4:not(#u1):not(#u2):not(#u3) { flex: 1; line-height: 1.4; }
+.u-flex-1_min-height-400px_max-height-75vh_overflow-auto_display-flex_align-items-center_justify-content-center_background-rgba-0-0-0-0p45_border-radius-var-radius-sm_border-1px-solid-var-border-color_padding-0p5rem:not(#u1):not(#u2):not(#u3) { flex: 1; min-height: 400px; max-height: 75vh; overflow: auto; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.45); border-radius: var(--radius-sm); border: 1px solid var(--border-color); padding: 0.5rem; }
+.u-flex-1_min-width-220px_position-relative:not(#u1):not(#u2):not(#u3) { flex: 1; min-width: 220px; position: relative; }
+.u-flex-1_overflow-y-auto_border-1px-solid-var-border-color_border-radius-var-radius-sm_background-var-bg-glass-inset_padding-0p5rem:not(#u1):not(#u2):not(#u3) { flex: 1; overflow-y: auto; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-glass-inset); padding: 0.5rem; }
+.u-font-size-var-fs-sm_padding-0p15rem-0p45rem:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-sm); padding: 0.15rem 0.45rem; }
+.u-font-size-var-fs-sm:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-sm); }
+.u-font-size-var-fs-sm_color-var-text-muted_text-transform-uppercase_font-weight-600:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-sm); color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.u-font-size-var-fs-sm_opacity-0p75_font-weight-normal_margin-top-1px:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-sm); opacity: 0.75; font-weight: normal; margin-top: 1px; }
+.u-font-size-var-fs-md_color-var-text-muted_display-flex_align-items-center_gap-0p35rem:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-md); color: var(--text-muted); display: flex; align-items: center; gap: 0.35rem; }
+.u-font-size-var-fs-base_color-var-text-secondary_margin-bottom-0p75rem:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-base); color: var(--text-secondary); margin-bottom: 0.75rem; }
+.u-font-size-var-fs-base:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-base); }
+.u-font-size-var-fs-md_color-var-text-muted:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-md); color: var(--text-muted); }
+.u-font-size-var-fs-lg_font-weight-600_color-var-text-secondary:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-lg); font-weight: 600; color: var(--text-secondary); }
+.u-font-size-var-fs-xs_font-weight-800_letter-spacing-0p08em_text-transform-uppercase_color-var-text-secondary:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.u-font-size-var-fs-lg_font-weight-700_color-var-primary:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-lg); font-weight: 700; color: var(--primary); }
+.u-font-size-var-fs-lg_font-weight-700_color-var-text-primary:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-lg); font-weight: 700; color: var(--text-primary); }
+.u-font-size-var-fs-3xl_font-weight-800_margin-4px-0-0_color-var-text-primary:not(#u1):not(#u2):not(#u3) { font-size: var(--fs-3xl); font-weight: 800; margin: 4px 0 0; color: var(--text-primary); }
+.u-font-weight-700:not(#u1):not(#u2):not(#u3) { font-weight: 700; }
+.u-font-weight-700_color-var-primary:not(#u1):not(#u2):not(#u3) { font-weight: 700; color: var(--primary); }
+.u-font-weight-700_color-var-text-primary_margin-bottom-2px:not(#u1):not(#u2):not(#u3) { font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+.u-font-weight-700_margin-bottom-3px_border-bottom-1px-solid-rgba-255-255-255-0p1_padding-bottom-2px:not(#u1):not(#u2):not(#u3) { font-weight: 700; margin-bottom: 3px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2px; }
+.u-grid-column-1-1:not(#u1):not(#u2):not(#u3) { grid-column: 1 / -1; }
+.u-grid-template-columns-100px-1fr_margin-bottom-0p75rem:not(#u1):not(#u2):not(#u3) { grid-template-columns: 100px 1fr; margin-bottom: 0.75rem; }
+.u-grid-template-columns-1fr-1fr:not(#u1):not(#u2):not(#u3) { grid-template-columns: 1fr 1fr; }
+.u-grid-template-columns-1fr-1fr_margin-top-10px:not(#u1):not(#u2):not(#u3) { grid-template-columns: 1fr 1fr; margin-top: 10px; }
+.u-grid-template-columns-2fr-1fr_gap-0p75rem_margin-bottom-0p75rem:not(#u1):not(#u2):not(#u3) { grid-template-columns: 2fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+.u-height-330px_width-100pct_border-radius-var-radius-sm_border-1px-solid-var-border-color_overflow-hidden_position-relative:not(#u1):not(#u2):not(#u3) { height: 330px; width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border-color); overflow: hidden; position: relative; }
+.u-justify-content-space-between_flex-wrap-wrap_gap-0p75rem_margin-bottom-1p25rem:not(#u1):not(#u2):not(#u3) { justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+.u-margin-0:not(#u1):not(#u2):not(#u3) { margin: 0; }
+.u-margin-0-0-4px:not(#u1):not(#u2):not(#u3) { margin: 0 0 4px; }
+.u-margin-0p5rem-0-1rem:not(#u1):not(#u2):not(#u3) { margin: -0.5rem 0 1rem; }
+.u-margin-0p75rem-0-1p25rem-0_text-align-left:not(#u1):not(#u2):not(#u3) { margin: 0.75rem 0 1.25rem 0; text-align: left; }
+.u-margin-bottom-0p85rem:not(#u1):not(#u2):not(#u3) { margin-bottom: 0.85rem; }
+.u-margin-bottom-12px_border-radius-20px_overflow-hidden:not(#u1):not(#u2):not(#u3) { margin-bottom: 12px; border-radius: 20px; overflow: hidden; }
+.u-margin-bottom-1p25rem:not(#u1):not(#u2):not(#u3) { margin-bottom: 1.25rem; }
+.u-margin-bottom-1p25rem_padding-1p25rem_border-radius-var-radius-md:not(#u1):not(#u2):not(#u3) { margin-bottom: 1.25rem; padding: 1.25rem; border-radius: var(--radius-md); }
+.u-margin-bottom-6px:not(#u1):not(#u2):not(#u3) { margin-bottom: 6px; }
+.u-margin-top-10px:not(#u1):not(#u2):not(#u3) { margin-top: 10px; }
+.u-margin-top-12px:not(#u1):not(#u2):not(#u3) { margin-top: 12px; }
+.u-margin-top-16px:not(#u1):not(#u2):not(#u3) { margin-top: 16px; }
+.u-min-width-190px:not(#u1):not(#u2):not(#u3) { min-width: 190px; }
+.u-padding-0-4px-10px_margin-0:not(#u1):not(#u2):not(#u3) { padding: 0 4px 10px; margin: 0; }
+.u-padding-0p45rem-1rem_font-size-var-fs-base:not(#u1):not(#u2):not(#u3) { padding: 0.45rem 1rem; font-size: var(--fs-base); }
+.u-padding-0p6rem_color-var-accent-red_font-size-var-fs-md:not(#u1):not(#u2):not(#u3) { padding: 0.6rem; color: var(--accent-red); font-size: var(--fs-md); }
+.u-padding-0p6rem_color-var-text-muted_font-size-var-fs-md:not(#u1):not(#u2):not(#u3) { padding: 0.6rem; color: var(--text-muted); font-size: var(--fs-md); }
+.u-padding-1p25rem_border-radius-var-radius-md_margin-bottom-2rem:not(#u1):not(#u2):not(#u3) { padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 2rem; }
+.u-position-absolute_left-0p75rem_top-50pct_transform-translatey-50pct_color-var-text-muted_display-inline-flex:not(#u1):not(#u2):not(#u3) { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); display: inline-flex; }
+.u-position-relative:not(#u1):not(#u2):not(#u3) { position: relative; }
+.u-text-align-center_color-var-text-muted_padding-2rem:not(#u1):not(#u2):not(#u3) { text-align: center; color: var(--text-muted); padding: 2rem; }
+.u-text-align-center_color-var-text-muted_padding-2rem_font-size-var-fs-lg:not(#u1):not(#u2):not(#u3) { text-align: center; color: var(--text-muted); padding: 2rem; font-size: var(--fs-lg); }
+.u-text-align-center_padding-2p5rem-1rem_color-var-text-muted:not(#u1):not(#u2):not(#u3) { text-align: center; padding: 2.5rem 1rem; color: var(--text-muted); }
+.u-text-align-center_padding-2rem_color-var-text-muted:not(#u1):not(#u2):not(#u3) { text-align: center; padding: 2rem; color: var(--text-muted); }
+.u-text-align-left:not(#u1):not(#u2):not(#u3) { text-align: left; }
+.u-text-transform-uppercase:not(#u1):not(#u2):not(#u3) { text-transform: uppercase; }
+.u-width-0pct:not(#u1):not(#u2):not(#u3) { width: 0%; }
+.u-width-5p5rem:not(#u1):not(#u2):not(#u3) { width: 5.5rem; }
+.u-color-var-text-secondary_font-size-var-fs-md:not(#u1):not(#u2):not(#u3) { color: var(--text-secondary); font-size: var(--fs-md); }

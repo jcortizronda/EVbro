@@ -1,0 +1,26 @@
+/* EVbro — Refuels (Más → Repostajes): real consumption, cost per 100 km and list of refuels.
+   Reuses the Costes classes (period, main card, bars and rows). Standalone sheet: the load ORDER matters. */
+
+.rf-hero-hev { display: block; margin: 2px 0 6px; font-size: var(--fs-lg); font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.rf-hero-hev[hidden] { display: none; }
+.rf-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); }
+.rf-kpis small { display: block; font-size: var(--fs-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.rf-kpis strong { font-size: var(--fs-lg); font-variant-numeric: tabular-nums; }
+@media (min-width: 600px) { .rf-kpis { grid-template-columns: repeat(4, 1fr); } }
+
+.rf-totals { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-md); color: var(--text-secondary); margin-top: 10px; }
+.rf-totals strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+.rf-bar-stack { background: var(--bg-glass-inset); }
+.rf-bar-stack i { min-height: 2px; }
+
+.rf-tag { margin-left: 4px; }                             /* the common badge (components/badges.css) */
+.rf-tag-full { --tone: var(--accent-green); }
+.rf-cons { color: var(--text-primary); }
+
+.rf-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-base); cursor: pointer; }
+.rf-check input { width: 20px; height: 20px; accent-color: var(--accent-bright); }
+
+/* «Añadir repostaje» and «Importar» side by side; the import modal uses the charges' one (charge-manual.css: ci-*) */
+.rf-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rf-actions button { min-height: 44px; }

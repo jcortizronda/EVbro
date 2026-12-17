@@ -1,0 +1,21 @@
+  <div id="privacyNoticeModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card pn-card">
+      <h3 id="privacyNoticeTitle">Antes de seguir</h3>
+      <!-- A member account: whose account it is, what its manager sees and what is recorded of the car (legal audit P-3) -->
+      <div id="privacyNoticeShared" class="pn-shared" hidden>
+        <p class="pn-lead" id="privacyNoticeWhose" data-i18n-skip></p>
+        <ul class="pn-list">
+          <li><strong>Del coche se registra</strong> su posición y cada viaje (ruta, horas y velocidades), lo conduzca quien lo conduzca. Lo ven las cuentas que tienen acceso a ese coche.</li>
+          <li><strong>Quien te creó la cuenta ve</strong> tu usuario, cuándo entraste por última vez y qué coches usas, y las órdenes que mandes al coche llevan tu nombre. Puede cambiarte la contraseña, desactivar la cuenta o borrarla.</li>
+          <li><strong>Solo tuyo:</strong> tus sesiones y tus avisos. Puedes descargarlos en Ajustes → Cuenta → «Tus datos».</li>
+        </ul>
+      </div>
+      <p class="pn-lead" id="privacyNoticeFirst" hidden>Lee qué datos guarda este servidor, para qué, quién los ve y qué puedes pedir.</p>
+      <p class="pn-lead" id="privacyNoticeChanged" hidden>El aviso legal y de privacidad de este servidor ha cambiado desde la última vez que lo leíste.</p>
+      <p class="pn-link"><a href="/legal" target="_blank" rel="noopener">Aviso legal y privacidad</a> <span class="pn-version" id="privacyNoticeVersion" data-i18n-skip></span></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="LegalNotice.closeNotice()">Ahora no</button>
+        <button type="button" class="btn-primary" id="privacyNoticeOk" data-on-click="LegalNotice.acknowledge()">Entendido</button>
+      </div>
+    </div>
+  </div>

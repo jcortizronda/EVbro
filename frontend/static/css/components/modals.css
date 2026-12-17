@@ -1,0 +1,159 @@
+/* EVbro — Modals and dialogs.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ========================================================
+   MODAL OVERLAY & ADAPTIVE RESPONSIVE DIALOGS
+   ======================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  /* closed = not painted at all (visibility), not only transparent: every dialog lives in the page, and a closed one whose card
+     scrolls still got its own full-screen GPU layer; on phones with little graphics memory Chrome then left parts of the page
+     unpainted (black rectangles while scrolling, 25-11-2026). The visibility waits for the fade out. */
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0s linear 0.22s;
+  padding: 1.25rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transition: opacity 0.22s ease, visibility 0s;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 480px;            /* the one width of a window (confirmations 420, `.large` 900): there were ten (dialogs audit, step 3) */
+  max-height: calc(100vh - 2.5rem);
+  max-height: calc(100dvh - 2.5rem);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-deep);
+  margin: auto;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 600px) {
+  .modal-overlay {
+    padding: 0.6rem 0.4rem;
+    align-items: center;
+  }
+  .modal-card {
+    padding: 1.25rem 0.95rem;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+}
+
+[data-theme="light"] .modal-card {
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.183);
+}
+
+.modal-card::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* The large window (route map, document viewer, fuses): 900 px. Here and with no width of its own, so on a phone it fills the screen
+   like every other window; maintenance.css gave it `width: 95%`, which won over this sheet (dialogs audit P1.4) */
+.modal-card.large { max-width: 900px; }
+
+/* a title in a header row (logo or close button beside it) may shrink and wrap instead of pushing them out */
+.modal-card h3.mc-title-shrink { min-width: 0; overflow-wrap: anywhere; }
+
+.modal-card h3 {
+  font-size: var(--fs-2xl);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+}
+
+.pin-input {
+  width: 100%;
+  padding: 0.9rem;
+  border: 1px solid var(--border-color);
+  background: var(--surface-secondary);
+  border-radius: 16px;
+  color: var(--text-primary);
+  font-size: var(--fs-2xl);
+  text-align: center;
+  letter-spacing: 6px;
+  margin: 1.25rem 0;
+  outline: none;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.pin-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+/* App dialog (core/feedback.js): above every other modal and the action sheet */
+.app-dialog { z-index: 12000; }
+.app-dialog-card { max-width: 420px; padding: 1.4rem 1.4rem 1.1rem; }
+.app-dialog-card h3 { margin: 0 0 0.5rem; font-size: var(--fs-xl); }
+.app-dialog-card h3[hidden] { display: none; }
+.app-dialog-message { margin: 0; font-size: var(--fs-lg); line-height: 1.45; color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.app-dialog-input { margin-top: 0.9rem; width: 100%; box-sizing: border-box; }
+.app-dialog-input[hidden] { display: none; }
+.app-dialog-actions { margin-top: 1.1rem; }
+.app-dialog-actions button { min-height: 44px; min-width: 6.5rem; }
+.app-dialog-actions button[hidden] { display: none; }
+/* Same shape, size and type as .btn-primary, in red (dialogs audit §6: it inherited the body's font at 600, without a minimum height) */
+.btn-danger { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; white-space: nowrap;
+  background: var(--danger, #dc2626); color: #fff; border: 0; border-radius: var(--radius-pill);
+  font-family: inherit; font-size: var(--fs-base); font-weight: 700; letter-spacing: -0.015em; cursor: pointer; }
+/* A secondary action that undoes things (Restablecer) stands apart at the left of the footer, not next to the main one (§7) */
+.modal-actions .is-apart { margin-right: auto; }
+.modal-actions a.btn-secondary { text-decoration: none; }     /* a link that looks like a button (Descargar, in the viewer) */
+.modal-actions a[hidden] { display: none; }
+/* The viewer on a browser that cannot draw a PDF inside the page (Android): a line and the download, instead of a grey frame */
+.file-viewer-nopdf { display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: 22rem; padding: 1rem; text-align: center; }
+.file-viewer-nopdf p { margin: 0; line-height: 1.45; color: var(--text-primary); }
+.file-viewer-nopdf a.btn-primary { text-decoration: none; }
+.btn-danger:hover { filter: brightness(1.08); }
+[data-theme="dark"] .btn-danger { background: #d93025; }          /* white on the dark theme's red was 3.4:1 */
+
+/* The licence of what is proposed to the shared catalogue: only while the «Proponer al catálogo» button is there (modals/part.html) */
+.part-propose-note { display: none; margin: 8px 0 0; }
+.modal-card:has(#partPropose:not([hidden])) .part-propose-note { display: block; }

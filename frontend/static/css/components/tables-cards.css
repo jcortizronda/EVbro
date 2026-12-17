@@ -1,0 +1,41 @@
+/* EVbro — Tables turned into cards.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ───────── Tables → cards (at ALL widths) ─────────
+   The trips table has 16 columns (1,571 px) and its container is 680-900 px wide: it never fits, and scrolling
+   horizontally with the hidden scrollbar left the columns cut off without notice. Each row is a card with an
+   adaptive grid (2 columns on a phone, more on wide screens; small label above the value).
+   Full width: the first cell, long texts and the actions.
+   `ui.js` fills `data-label` from the <thead>. */
+table.data-table, table.data-table tbody, table.data-table tr, table.data-table td { display: block; width: 100%; }
+table.data-table thead {                    /* hidden from view, but available to screen readers */
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0, 0, 0, 0); border: 0;
+}
+table.data-table tr {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); column-gap: 0.8rem; row-gap: 0.1rem;
+  margin-bottom: 0.65rem; padding: 0.7rem 0.9rem;
+  background: var(--surface-secondary); border: 1px solid var(--border-color); border-radius: 14px;
+}
+table.data-table td {
+  display: block; min-width: 0; padding: 0.3rem 0; border: 0; text-align: left;
+  white-space: normal; overflow-wrap: anywhere; max-width: none;
+  color: var(--text-primary); font-weight: 600; font-size: var(--fs-base);
+}
+table.data-table td::before {
+  content: attr(data-label); display: block; margin-bottom: 0.1rem;
+  color: var(--text-muted); font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px;
+}
+table.data-table td:not([data-label])::before { display: none; }
+table.data-table td:empty { display: none; }
+table.data-table td:first-child,
+table.data-table td:last-child,
+table.data-table td[colspan],
+table.data-table td[data-label="Origen"],
+table.data-table td[data-label="Destino"],
+table.data-table td[data-label="Componente / Servicio"],
+table.data-table td[data-label="Taller / Profesional"],
+table.data-table td[data-label="Notas"] { grid-column: 1 / -1; }
+table.data-table td[colspan] { text-align: center; }
+table.data-table tr:hover td { background: transparent; }
+table.data-table tr:active { background: var(--bg-glass); }

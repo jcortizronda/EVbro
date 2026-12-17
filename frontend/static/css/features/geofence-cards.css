@@ -1,0 +1,87 @@
+/* EVbro — Geofences: touch cards.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ==========================================================
+   GEOFENCES NATIVE TOUCH CARDS SYSTEM
+   ========================================================== */
+.geofence-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.geofence-card-item {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+[data-theme="dark"] .geofence-card-item {
+  background: var(--surface);                    /* the theme's card colour, not a fixed #151518 (widgets audit M10) */
+  border-color: var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.geofence-card-item:hover {
+  border-color: var(--accent);
+}
+
+.geofence-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.geofence-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;            /* gives way to the badge: «PONTO DE CARREGAMENTO» pushed the card 2 px out at 360 px */
+}
+
+.geofence-card-name {
+  overflow-wrap: break-word;   /* only a word longer than the line is cut */
+  font-size: var(--fs-lg);
+  font-weight: 750;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.geofence-card-coords {
+  font-size: var(--fs-md);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.geofence-card-badge {                 /* the common badge (components/badges.css) */
+  flex-shrink: 0;
+  white-space: normal;
+  max-width: 46%;          /* a long label (Portuguese) goes to two lines instead of out of the card */
+  text-align: center;
+}
+
+.geofence-card-badge.charging { --tone: var(--accent-bright); }
+.geofence-card-badge.presence { --tone: var(--text-secondary); }
+
+/* Ver · Editar · Borrar: three common buttons in a row (widgets audit, f) */
+.geofence-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}

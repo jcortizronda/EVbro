@@ -1,0 +1,48 @@
+  <div id="editDriveModal" class="modal-overlay" data-outside="keep">
+    <div class="modal-card">
+      <h3>Corregir viaje</h3>
+      <input type="hidden" id="editDriveId" />
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="editStartAddr">Origen</label>
+          <input type="text" id="editStartAddr" class="form-control" />
+        </div>
+        <div class="form-group full">
+          <label for="editEndAddr">Destino</label>
+          <input type="text" id="editEndAddr" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="editDist">Distancia (km)</label>
+          <input type="number" id="editDist" step="0.1" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="editDurationMin">Duración (minutos)</label>
+          <input type="number" id="editDurationMin" step="0.5" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="editBatteryUsed">Batería usada (%)</label>
+          <input type="number" id="editBatteryUsed" step="0.5" class="form-control" />
+        </div>
+        <div class="form-group" data-petrol>
+          <label for="editFuelUsed">Gasolina usada (l)</label>
+          <input type="number" id="editFuelUsed" step="0.1" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="editSpeedAvg">Velocidad media (km/h)</label>
+          <input type="number" id="editSpeedAvg" step="1" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="editSpeedMax">Velocidad máxima (km/h)</label>
+          <input type="number" id="editSpeedMax" step="1" class="form-control" />
+        </div>
+        <div class="form-group full">
+          <label for="editNotes">Notas</label>
+          <textarea id="editNotes" class="form-control" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-on-click="closeEditDriveModal()">Cancelar</button>
+        <button type="button" class="btn-primary" data-on-click="saveEditedDrive()">Guardar</button>
+      </div>
+    </div>
+  </div>

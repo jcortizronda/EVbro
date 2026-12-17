@@ -1,0 +1,84 @@
+  <div id="accountModal" class="modal-overlay" data-outside="keep" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <div class="modal-card">
+      <div class="u-display-flex_justify-content-space-between_align-items-flex-start_gap-0p5rem_margin-bottom-0p5rem">
+        <div class="ebro-dialog-head">
+          <img class="ebro-logo" src="/static/icons/ebro-logo.png" alt="Ebro" width="90" height="20" data-brand-only="ebro" />
+          <h3 class="mc-title-shrink" id="accountModalTitle"><span data-brand-only="ebro">Conectar la cuenta de Ebro</span><span data-brand-only="other" hidden>Conectar la cuenta del coche</span></h3>
+        </div>
+      </div>
+
+      <!-- View 1: login form -->
+      <div id="accountLoginForm">
+        <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-bottom-1p25rem_line-height-1p5" data-brand-only="ebro">
+          El teléfono y la contraseña de tu cuenta de Ebro. La contraseña se guarda cifrada.
+          EVbro no es de Ebro ni de Chery: entra en su nube en tu nombre, sin acuerdo con ellas, y Ebro podría limitar o bloquear una cuenta que se usa así.
+        </p>
+        <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-bottom-1p25rem_line-height-1p5" data-brand-only="other" hidden>
+          Los datos con los que entras en la app de tu coche. La contraseña se guarda cifrada.
+          EVbro no es de la marca de tu coche: entra en su nube en tu nombre, sin acuerdo con ella, y la marca podría limitar o bloquear una cuenta que se usa así.
+        </p>
+
+        <!-- The brand of the car's cloud and what the account signs in with (account.js `accountFormChanged`): only shown when this
+             server offers more than one brand (GET /api/account/status `brands`); with one, the form is Ebro's as always -->
+        <div class="acc-brand-fields" id="accBrandFields" hidden>
+          <div class="form-group acc-field" id="accBrandRow">
+            <label for="accBrand">Marca del coche</label>
+            <select id="accBrand" class="form-control" data-on-change="accountFormChanged()"></select>
+          </div>
+          <div class="form-group acc-field" id="accLoginTypeRow" hidden>
+            <label for="accLoginType">Entrar con</label>
+            <select id="accLoginType" class="form-control" data-on-change="accountFormChanged()">
+              <option value="email">Correo electrónico</option>
+              <option value="phone">Teléfono</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group acc-field" id="accEmailRow" hidden>
+          <label for="accEmail">Correo electrónico</label>
+          <input type="email" id="accEmail" class="form-control" placeholder="nombre@ejemplo.com" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" />
+        </div>
+
+        <div class="form-grid u-grid-template-columns-100px-1fr_margin-bottom-0p75rem" id="accPhoneRow">
+          <div class="form-group">
+            <label for="accAreaCode">Prefijo</label>
+            <input type="text" id="accAreaCode" class="form-control" value="34" placeholder="34" autocomplete="tel-country-code" inputmode="numeric" />   <!-- your own number: the browser may fill it (accessibility audit B-2) -->
+          </div>
+          <div class="form-group">
+            <label for="accPhone">Teléfono móvil</label>
+            <input type="tel" id="accPhone" class="form-control" placeholder="600000000" autocomplete="tel-national" inputmode="tel" />
+          </div>
+        </div>
+
+        <div class="form-group u-margin-bottom-0p85rem">
+          <label for="accPassword">Contraseña</label>
+          <!-- `new-password`: the browser must not fill in (or offer to overwrite) the password of the EVbro account, saved for this
+               same site; with «Mostrar» the manager sees what is about to be sent -->
+          <div class="acc-password-row">
+            <input type="password" id="accPassword" class="form-control" placeholder="La de tu cuenta de Ebro" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" />
+            <button type="button" class="btn-secondary acc-password-show" id="accPasswordShow" aria-pressed="false" data-on-click="toggleEbroPassword()">Mostrar</button>
+          </div>
+          <small class="u-color-var-text-muted_font-size-var-fs-sm_margin-top-0p2rem" data-brand-only="ebro">No es el PIN del coche ni la contraseña de EVbro. Con cinco fallos, Ebro bloquea la cuenta 5 minutos.</small>
+          <small class="u-color-var-text-muted_font-size-var-fs-sm_margin-top-0p2rem" data-brand-only="other" hidden>No es el PIN del coche ni la contraseña de EVbro. Varios fallos seguidos pueden bloquear la cuenta unos minutos.</small>
+        </div>
+
+        <div class="form-group u-margin-bottom-1p25rem">
+          <label for="accPin">PIN del coche (opcional)</label>
+          <input type="password" id="accPin" class="form-control" maxlength="6" placeholder="6 dígitos" inputmode="numeric" autocomplete="off" />
+          <small class="u-color-var-text-muted_font-size-var-fs-sm_margin-top-0p2rem">
+            Con el PIN guardado, el clima o las luces no lo piden. Abrir el coche lo pide siempre.
+          </small>
+        </div>
+
+        <div class="u-display-none_padding-0p75rem_border-radius-var-radius-sm_background-rgba-255-61-0-0p15_border-1px-solid-rgba-255-61-0-0p3_color-var-accent-red_font-size-var-fs-base_margin-bottom-1rem" id="accLoginError"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-on-click="closeAccountModal()">Cancelar</button>
+          <button type="button" class="btn-primary" id="btnSubmitLogin" data-on-click="submitEbroLogin()">
+            <span id="btnLoginText">Conectar</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>

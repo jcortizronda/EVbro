@@ -1,0 +1,370 @@
+/* EVbro — Charging session details (history and charts).
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ========================================================
+   CHARGE DETAILS DASHBOARD 
+   ======================================================== */
+/* The widget's own card holds the content: this used to be a second card inside it, and the KPI cards a third (widgets audit A3) */
+.charge-dashboard-card {
+  position: relative;
+}
+
+.charge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.charge-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.charge-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.charge-title-row h3 {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.charge-location-text {
+  font-size: var(--fs-base);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.charge-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.charge-select-label {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.charge-select {             /* a `form-control` like every other field; only its width is its own */
+  min-width: 260px;
+  max-width: 380px;
+  text-overflow: ellipsis;   /* a long place ends in «…» instead of going under the arrow */
+}
+
+/* Main 2-column layout */
+.charge-main-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1.25fr;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.charge-temporal-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-glass-inset);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  min-width: 0;
+}
+
+.charge-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.panel-subtitle {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.charge-time-range {
+  font-size: var(--fs-base);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.charge-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  min-height: 260px;
+}
+
+.charge-canvas-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.charge-chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--border-color);
+  color: #ffffff;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 50;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+[data-theme="light"] .charge-chart-tooltip {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Legend */
+.charge-legend-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--fs-md);
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* the theme's colours, as the chart draws them (widgets audit M8) */
+.dot-soc { background-color: var(--accent-green); }
+.dot-power { background-color: var(--accent-amber); }
+.dot-range { background-color: var(--accent-violet); }
+/* a finger drags along the chart to read it; the page still scrolls up and down */
+#chargeDetailsCanvas, #chargeCurveCanvas { touch-action: pan-y; }
+
+.legend-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.legend-stats {
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-stats b {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Right panel: KPI grid + map */
+.charge-kpis-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+/* Two columns at every width: cost, energy and «battery and range» take the whole row; duration and average power share one */
+.charge-kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+/* «25 → 95 % · 20 → 76 km»: each interval stays whole, and the second goes under the first when both do not fit */
+.kpi-from-to { display: flex; flex-wrap: wrap; column-gap: 0.35em; }
+.kpi-from-to > span { white-space: nowrap; }
+.kpi-from-to-range[hidden] { display: none; }
+
+/* .charge-kpi-card is the common figure tile, inset (components/figure-tiles.css, widgets audit M4) */
+.kpi-span-2 {
+  grid-column: span 2;
+}
+
+.kpi-triplet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.triplet-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.triplet-lbl {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.triplet-val {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* a second, smaller figure under one of the three (the energy measured on the curve) */
+.triplet-sub { font-size: var(--fs-sm); color: var(--text-secondary); line-height: 1.3; }
+.triplet-sub[hidden] { display: none; }
+
+/* Leaflet mini map */
+.charge-minimap-container {
+  height: 155px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  position: relative;
+}
+
+#chargeMiniMap {
+  width: 100%;
+  height: 100%;
+}
+
+/* Lower curve: power vs battery % */
+.charge-curve-panel {
+  margin-top: 1.25rem;
+  background: var(--bg-glass-inset);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+}
+
+.curve-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.curve-hint {
+  font-size: var(--fs-md);
+  color: var(--text-muted);
+}
+
+.charge-curve-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  min-height: 180px;
+  margin-top: 0.5rem;
+}
+
+.charge-curve-canvas-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .charge-main-grid {
+    grid-template-columns: 1fr;
+  }
+  .charge-canvas-container {
+    height: 250px;
+  }
+}
+
+@media (max-width: 600px) {
+  .charge-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* The list of charges takes the whole width, with its name over it: beside «Sesión:» it had room for 22 characters */
+  .charge-header-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+  .charge-select {
+    width: 100%;
+    min-width: unset;
+    max-width: none;
+  }
+  /* Responsive Modal and Form Grid */
+  .modal-overlay {
+    padding: 0.75rem 0.5rem;
+  }
+  .modal-card {
+    padding: 1.25rem 1rem;
+    max-height: calc(100dvh - 1.5rem);
+    border-radius: var(--radius-md);
+  }
+  .form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem;
+  }
+  .form-group.full {
+    grid-column: span 1 !important;
+  }
+  .modal-actions {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+  .modal-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Charge cost and energy: manual editing and a note on what is estimated */
+.kpi-edit-btn { margin-top: 8px; align-self: flex-start; }      /* a `btn-secondary btn-sm`: it used to have its own blue outline */
+.kpi-edit-btn[hidden] { display: none; }
+.kpi-note { margin: 10px 0 0; font-size: var(--fs-sm); line-height: 1.4; color: var(--text-muted); }
+/* «Indicar kWh del contador»: the grid energy that makes the efficiency real */
+.kpi-meter-btn { margin-top: 8px; }
+/* Cost of a charge: total and price side by side, each one worked out from the other */
+.cc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cc-pair .vp-field { min-width: 0; margin: 0; }
+.cc-note { margin: 12px 0 0; padding: 8px 10px; border-radius: 10px; font-size: var(--fs-sm); line-height: 1.4; color: var(--text-secondary); background: var(--surface-secondary); border: 1px solid var(--border-color); }
+
+/* The accordion's chevron: the drawn one of the other folds, not a «▼» character (widgets audit A3) */
+.native-accordion-card .acc-chevron.fs-chev { font-size: 0; transform: rotate(45deg); }
+.native-accordion-card.open .acc-chevron.fs-chev { transform: rotate(-135deg); }
+
+/* A line of the charts' pop-up: ink, with the series' swatch (the texts used to be coloured, with a «●» character; widgets audit M8) */
+.charge-chart-tooltip .tip-line { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.charge-chart-tooltip .tip-line .legend-dot { flex: none; }
+.charge-chart-tooltip .tip-extra { font-size: var(--fs-sm); opacity: 0.8; }

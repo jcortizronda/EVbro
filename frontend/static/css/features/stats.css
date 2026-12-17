@@ -1,0 +1,35 @@
+/* EVbro — Statistics (features/stats.js): cards with one chart each.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+.st-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.st-card + .st-grid { margin-top: 12px; }                         /* «Resumen» does not stick to the first chart */
+#tabStats .year-teaser { margin-bottom: 12px; }                  /* «Tu año» and «Tu mes» do not stick to each other nor to what follows */
+@media (min-width: 900px) { .st-grid { grid-template-columns: 1fr 1fr; } }
+.st-card { padding: 14px 14px 10px; }
+.st-card .card-title { margin-bottom: 2px; }
+.st-card small.st-sub { display: block; margin-bottom: 8px; font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.35; }
+/* Salud de la batería: the latest measured capacity against the sheet's */
+.st-capacity { margin: 0 0 8px; font-size: var(--fs-base); font-weight: 600; color: var(--text-primary); }
+.st-capacity[hidden] { display: none; }
+.st-capacity-warn { display: block; margin-top: 4px; font-weight: 500; color: var(--warning); }   /* the sheet's capacity does not match */
+.st-card canvas { display: block; width: 100%; }
+/* eight figures: two columns on a phone, four from tablet width (auto-fit left «Cargas» alone on a second row) */
+.st-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-top: 10px; }
+@media (min-width: 600px) { .st-totals { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* each figure is the common figure tile, inset (components/figure-tiles.css, widgets audit M4); no capitals here: they turn «kWh»
+   into «KWH» and «€/km» labels are units */
+.st-card .st-totals > div > small { text-transform: none; letter-spacing: 0; }
+.st-hint { margin: 8px 0 0; font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.4; }
+
+/* Legend and «Ver los datos» of each chart (features/stats.js; accessibility audit of 27-11-2026, A5) */
+.st-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 2px; font-size: var(--fs-sm); color: var(--text-secondary); }
+.st-legend[hidden], .st-data[hidden] { display: none; }
+.st-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.st-legend i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.st-data { margin-top: 8px; font-size: var(--fs-md); }
+.st-data summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--accent-bright); font-weight: 600; }
+.st-data-scroll { overflow-x: auto; }
+.st-data table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.st-data th, .st-data td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
+.st-data th[scope="row"], .st-data thead th:first-child { text-align: left; font-weight: 600; white-space: normal; }
+.st-data thead th { color: var(--text-secondary); font-weight: 600; }

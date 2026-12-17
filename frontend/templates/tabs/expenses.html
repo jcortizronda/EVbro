@@ -1,0 +1,29 @@
+    <section id="tabExpenses" class="tab-content" data-needs-car>
+      <div class="native-app-container">
+        <div class="native-section-header">
+          <span class="section-tag">DINERO</span>
+          <h2 class="section-title">Gastos</h2>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-4px-0-0" data-petrol>Seguro, impuestos, garaje, peajes y otros pagos. El combustible y el taller se registran en sus propias secciones.</p>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-4px-0-0" data-ev-only>Seguro, impuestos, garaje, peajes y otros pagos. El taller se registra en su propia sección.</p>
+        </div>
+
+        <div class="glass ex-due-card" id="exDueCard" hidden>
+          <div class="card-title">Próximos vencimientos</div>
+          <div id="exDueList"></div>
+        </div>
+
+        <div class="glass ex-card">
+          <div class="costs-list-head">
+            <div class="card-title u-margin-0">Todos los gastos</div>
+            <button type="button" class="btn-primary" data-on-click="openExpenseModal()">Añadir gasto</button>
+          </div>
+          <div class="ex-filters">
+            <div id="exPeriod"></div>
+            <div class="ex-chips" id="exChips" role="group" aria-label="Categoría"></div>
+          </div>
+          <div class="ex-total"><span>Total</span><strong id="exTotal">--</strong></div>
+          <div id="exList"></div>
+        </div>
+
+      </div>
+    </section>

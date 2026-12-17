@@ -1,0 +1,85 @@
+/* EVbro — Live map on the home tab: expandable, «Centrar» and «Ir a».
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+.live-map-wrap { position: relative; height: 180px; }
+.live-map-wrap > #liveMap { height: 100%; width: 100%; cursor: zoom-in; }
+
+/* Floating buttons over the map (bottom-right corner; Leaflet's zoom sits top right) */
+.map-fabs {
+  position: absolute; right: 10px; bottom: 10px; z-index: 900;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+}
+/* Folded (180 px high) three buttons in a column reached Leaflet's zoom at the top: they go in a row there (03-12-2026, with
+   «Compartir la posición»); the expanded map keeps the column */
+.map-card:not(.map-expanded) .map-fabs { flex-direction: row; align-items: center; }
+.map-fab[hidden] { display: none; }
+.map-fab, .map-close-btn {
+  min-width: 44px; height: 44px; padding: 0 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: inherit; font-size: var(--fs-base); font-weight: 700; cursor: pointer;
+  color: var(--text-primary); background: var(--surface); border: 1px solid var(--border-color);
+  border-radius: 22px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  -webkit-tap-highlight-color: transparent;
+}
+.map-fab:disabled { opacity: 0.45; cursor: not-allowed; }
+.map-fab-go { color: #fff; background: var(--accent-bright); border-color: transparent; }
+.map-fab.is-off-center { border-color: var(--accent-bright); color: var(--accent-bright); animation: map-fab-pulse 1.6s ease-in-out infinite; }
+@keyframes map-fab-pulse { 50% { box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.22), 0 4px 14px rgba(0, 0, 0, 0.35); } }
+@media (prefers-reduced-motion: reduce) { .map-fab.is-off-center { animation: none; } }
+
+/* Close button (only with the map expanded) */
+.map-close-btn {
+  position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; z-index: 900;
+  width: 44px; padding: 0; border-radius: 50%;
+}
+.map-close-btn[hidden] { display: none; }
+
+/* EXPANDED map: full screen above the dock and the header, below the modals */
+.map-card.map-expanded {
+  position: fixed; inset: 0; z-index: 1500; margin: 0 !important;
+  width: 100%; height: 100%; max-height: none; border-radius: 0 !important; border: 0;
+  display: flex; flex-direction: column;
+}
+.map-card.map-expanded .live-map-wrap { flex: 1 1 auto; height: auto; min-height: 0; }
+.map-card.map-expanded .live-map-wrap > #liveMap { cursor: grab; }
+.map-card.map-expanded > .live-map-wrap + .map-overlay-info {
+  margin: 0; border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0;
+  padding: 0.8rem 1rem max(0.8rem, env(safe-area-inset-bottom));
+}
+.map-card.map-expanded .map-fabs { bottom: 14px; }
+body.map-open { overflow: hidden; }
+/* On a computer the map's block is sticky, and a sticky box is a stacking context of its own: the expanded map stayed UNDER the
+   header and the side menu, which covered its close and zoom buttons. With the map open, its block goes above them. */
+body.map-open .home-widget[data-widget="map"] { z-index: 1500; }
+
+/* Map pins of every map (home, route, geofences, charge detail): colours from the theme (widgets audit M10), not fixed cyan and
+   greens. The white ring keeps a pin visible on any tile; --pin is the meaning: the car is the accent, a charge is --charge,
+   the start and the end of a trip are green and red. */
+.map-dot { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 100%; border-radius: 50%;
+  border: 2px solid #fff; background: var(--pin, var(--accent)); color: var(--surface);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 1px 6px rgba(0, 0, 0, 0.35); }
+.map-dot.is-car { --pin: var(--accent); border-width: 3px; }
+.map-dot.is-charge { --pin: var(--charge); border-width: 3px; color: #fff; }
+.map-dot.is-start { --pin: var(--accent-green); }
+.map-dot.is-end { --pin: var(--accent-red); }
+.map-dot.is-drag { border-width: 3px; }
+/* Dark theme: the map tiles dimmed a little, so the map is not a bright block on a black page (widgets audit M13). Only the tiles,
+   not the pins or the route. Measured: OSM's street names (#333 on #f2efe9, 11:1) stay at about 9:1 (#202020 on #c8c6c0). */
+[data-theme="dark"] .leaflet-tile-pane { filter: brightness(0.8) contrast(1.1) saturate(0.85); }
+
+/* Leaflet's popups take the card colours of the theme (they were white in the dark theme) */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text-primary); box-shadow: var(--shadow-card); }
+.leaflet-container a.leaflet-popup-close-button { color: var(--text-secondary); }
+.map-popup { min-width: 170px; }
+.map-popup-title { font-weight: 700; font-size: var(--fs-lg); margin-bottom: 0.25rem; }
+.map-popup-sub { font-size: var(--fs-md); color: var(--text-secondary); margin-bottom: 0.4rem; }
+.map-popup .btn-sm { width: 100%; }
+
+/* «Pulsa Localizar coche»: under the map, only when the position is really missing (core/map.js, syncLocateHint) */
+.map-locate-hint { display: flex; align-items: center; gap: 10px; margin: -4px 0 12px; padding: 10px 12px; border-radius: var(--radius-md);
+  background: var(--bg-card, var(--surface)); border: 1px solid var(--border-color, rgba(127, 127, 127, 0.25)); font-size: var(--fs-sm);
+  color: var(--text-secondary); }
+.map-locate-hint[hidden] { display: none; }
+.map-locate-hint > span { flex: 1; min-width: 0; }
+.map-locate-hint > button { flex: none; padding: 0.45rem 0.8rem; }
+body:not(.can-control) .map-locate-hint > button { display: none; }

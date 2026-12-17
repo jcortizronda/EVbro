@@ -1,0 +1,96 @@
+/* EVbro — Mobile bottom navigation and PWA adaptation.
+   Standalone sheet: the load ORDER (templates/index.html) follows the original cascade; do not change it. */
+
+/* ========================================================
+   MOBILE BOTTOM NAVIGATION & PWA RESPONSIVENESS
+   ======================================================== */
+
+@media (max-width: 768px) {
+  .navbar-main {
+    padding: 0 0.75rem;
+    height: 56px;
+    gap: 0.4rem;
+  }
+
+  .vehicle-selector-wrapper {
+    padding: 0.2rem 0.35rem 0.2rem 0.45rem;
+  }
+
+  .vehicle-select {
+    max-width: 130px;
+    font-size: var(--fs-lg);   /* 16 px: below that the iPhone zooms in when the selector gets the focus (accessibility audit B1) */
+  }
+
+  .container {
+    padding: 0 0.75rem 5.5rem 0.75rem;
+  }
+
+  /* Fixed bottom navigation on phones */
+
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--text-secondary);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    background: transparent;
+    border: none;
+    padding: 4px 1px;
+    cursor: pointer;
+    flex: 1;
+    min-width: 0;
+    transition: var(--transition);
+  }
+
+  .mobile-nav-item span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .mobile-nav-item svg {
+    stroke-width: 2.2;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-item.active {
+    color: var(--primary);
+  }
+
+  .mobile-nav-item.active svg {
+    filter: drop-shadow(0 0 6px var(--primary-glow));
+  }
+
+  /* Filters bar wrapping */
+  .filters-bar {
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .action-btn-text {
+    display: none !important;
+  }
+  .btn-refresh {
+    padding: 0.45rem 0.65rem;
+  }
+  .btn-account .account-btn-label {
+    display: none !important;
+  }
+  .btn-account {
+    padding: 0.45rem 0.65rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .vehicle-select {
+    max-width: 110px;
+  }
+}

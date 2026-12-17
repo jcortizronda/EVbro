@@ -1,0 +1,11 @@
+  <div id="appDialog" class="modal-overlay app-dialog" data-outside="keep" role="alertdialog" aria-modal="true" aria-labelledby="appDialogTitle" aria-describedby="appDialogMessage">
+    <div class="modal-card app-dialog-card">
+      <h3 id="appDialogTitle"></h3>
+      <p id="appDialogMessage" class="app-dialog-message"></p>
+      <input type="text" id="appDialogInput" aria-labelledby="appDialogTitle appDialogMessage" class="form-control app-dialog-input" autocomplete="off" hidden />
+      <div class="modal-actions app-dialog-actions">
+        <button type="button" class="btn-secondary" id="appDialogCancel" data-on-click="appDialogAnswer(false)">Cancelar</button>
+        <button type="button" class="btn-primary" id="appDialogOk" data-on-click="appDialogAnswer(true)">Aceptar</button>
+      </div>
+    </div>
+  </div>
