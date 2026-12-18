@@ -92,9 +92,8 @@ services:
       - POLL_INTERVAL_CHARGING_MIN=${POLL_INTERVAL_CHARGING_MIN:-2}
       - POLL_INTERVAL_DRIVING_MIN=${POLL_INTERVAL_DRIVING_MIN:-1}
       - POLL_INTERVAL_DRIVING_IDLE_MIN=${POLL_INTERVAL_DRIVING_IDLE_MIN:-3}
-      # Live channel with the car (instant doors/lock/cable/engine events and command confirmations; owner account only).
-      # The cloud keeps one live client per account: leave it off while the official app is used on the same account.
-      - CAR_MQTT_ENABLED=${CAR_MQTT_ENABLED:-false}
+      # Live channel with the car (instant doors/lock/cable/engine events and command confirmations; owner account only). Always
+      # on: if another app takes the account (the cloud keeps one live client per account) it stops by itself until «Reconectar».
       - CAR_MQTT_HOST=${CAR_MQTT_HOST:-tspemqx-app-eu.ebroauto.com}
       - CAR_MQTT_PORT=${CAR_MQTT_PORT:-8083}
       # Asks the car for a fix when the cloud repeats the same position while driving

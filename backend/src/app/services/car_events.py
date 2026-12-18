@@ -95,6 +95,10 @@ FLAP_WINDOW_S = 300.0
 # certificates are not retried: they need someone to act.
 RETRY_DELAYS_S = (60, 300, 900, 1800)
 
+# The live channel is always on (owner's decision, 18-12-2026: without it no order is confirmed). Only the tests switch it off
+# (tests/conftest.py); no setting of the installation does.
+ENABLED = True
+
 # States shown on the web (stable key) and their explanation.
 CONFLICT_TEXT = "Parado: otra app usa la cuenta del coche. Cuando la cierres, toca «Reconectar»."
 
@@ -160,7 +164,7 @@ async def save_car_result(vin: Optional[str], seq: Any, text: str) -> Optional[s
         return None
 
 STATE_TEXT = {
-    "disabled": "Desactivado (CAR_MQTT_ENABLED=false)",
+    "disabled": "Desactivado",
     "no_account": "Sin cuenta del coche conectada",
     "no_certs": "La conexión directa con el coche no está preparada en este servidor",
     "connecting": "Conectando con el broker del coche…",
@@ -210,7 +214,7 @@ class CarEventService:
         if vins is not None:
             self._vins = list(vins)
         self._loop = asyncio.get_running_loop()
-        if not settings.CAR_MQTT_ENABLED:
+        if not ENABLED:
             self._set("disabled")
             return
         if self.stopped_by_conflict():
@@ -263,8 +267,8 @@ class CarEventService:
             await self._loop.run_in_executor(None, client.disconnect)
         self.connected_since = None
         if self.state not in ("disabled", "conflict"):
-            self._set("disabled" if not settings.CAR_MQTT_ENABLED else "no_account",
-                      "" if not settings.CAR_MQTT_ENABLED else "Cuenta desconectada.")
+            self._set("disabled" if not ENABLED else "no_account",
+                      "" if not ENABLED else "Cuenta desconectada.")
 
     async def restart(self, poller, vins: list[str] | None = None) -> None:
         """The manager's «Reconectar», «Sincronizar» or a new login: also lifts the stop left by another app."""
@@ -466,7 +470,7 @@ class CarEventService:
     def status(self) -> dict:
         now = time.time()
         return {
-            "enabled": settings.CAR_MQTT_ENABLED,
+            "enabled": ENABLED,
             "state": self.state,
             "detail": self.detail or STATE_TEXT.get(self.state, ""),
             "vin": self.vin,

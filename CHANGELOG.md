@@ -6,6 +6,17 @@ antes de actualizar, haz la copia de seguridad (`docs/instalacion.md`, apartado 
 Cada versión ordena sus cambios en estos apartados (solo los que tenga): **Cambios incompatibles** (lo que exige algún paso al
 actualizar), **Novedades**, **Mejoras**, **Correcciones** y **Seguridad**.
 
+## 2026.12.2 — 2026-12-18
+
+### Mejoras
+
+- **Canal en directo con el coche, siempre activado.** Antes venía desactivado y había que activarlo en `.env` con
+  `CAR_MQTT_ENABLED`. Esa opción desaparece y el canal funciona en todas las instalaciones. Gracias a él, el coche confirma cada
+  orden (abrir, cerrar, clima, ventanillas…) o dice por qué no ha podido, y los cambios de puertas, cierre, cable y motor se ven
+  al momento. Si ya lo tenías activado, no notarás ningún cambio. Si otra aplicación usa la misma cuenta en directo, como la
+  integración de Ebro para Home Assistant, EVbro le deja la conexión y se reconecta cuando pulses **Sincronizar** (en el aviso de
+  Inicio o en Ajustes → Cuenta) o **Reconectar** (en Ajustes → Conexiones → Canal del coche).
+
 ## 2026.12.1 — 2026-12-17
 
 Primera versión numerada. Sustituye a la 0.1.0. Para una instalación nueva basta con seguir `docs/instalacion.md` o ejecutar

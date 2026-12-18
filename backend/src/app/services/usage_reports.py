@@ -35,6 +35,12 @@ from app import __version__, build_commit
 from app.config import settings
 from app.timeutil import utcnow
 
+
+def _car_channel_on() -> bool:
+    from app.services import car_events  # imported here: car_events pulls in the poller's pieces
+    return bool(car_events.ENABLED)
+
+
 _LOGGER = logging.getLogger("app.telemetry")
 
 FORMAT = "evbro-telemetry/1"
@@ -370,7 +376,7 @@ async def _features(session: AsyncSession) -> Dict[str, bool]:
     )
     catalog = await session.get(CatalogRemote, 1)
     return {
-        "server_mqtt": bool(settings.MQTT_ENABLED), "car_mqtt": bool(settings.CAR_MQTT_ENABLED), "geocoding": bool(settings.NOMINATIM_ENABLED),
+        "server_mqtt": bool(settings.MQTT_ENABLED), "car_mqtt": _car_channel_on(), "geocoding": bool(settings.NOMINATIM_ENABLED),
         "account_mqtt": await _count(session, MqttLink) > 0, "traccar": await _count(session, TraccarLink) > 0,
         "web_push": await _count(session, PushSubscription) > 0,
         "telegram": await _count(session, NotificationConfig, NotificationConfig.telegram_enabled.is_(True)) > 0,

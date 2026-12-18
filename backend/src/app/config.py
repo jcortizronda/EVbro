@@ -138,10 +138,10 @@ class Settings(BaseSettings):
 
     # The CAR's MQTT channel (Chery push: doors, locks, cable, engine and command confirmations).
     # Not to be confused with MQTT_*, which PUBLISHES the telemetry to your own broker.
-    # It only works with the vehicle's OWNER account. Off by default: the clientId is the same
-    # one the Home Assistant integration uses, and two clients with the same clientId kick each
-    # other out. Turn it on only if that integration is not connected to the same account.
-    CAR_MQTT_ENABLED: bool = False
+    # It only works with the vehicle's OWNER account. Always on, with no setting to switch it off (owner's decision, 18-12-2026):
+    # without it no order is confirmed by the car. If another client takes the account (the Home Assistant integration uses the
+    # same clientId), services/car_events.py stops by itself and stays stopped. A CAR_MQTT_ENABLED left in an old .env or
+    # docker-compose.yml is ignored (extra="ignore").
     # EXPERIMENT (09-11-2026): some days the cloud repeats the same position for hours while the car drives (docs/trips.md,
     # «Posición congelada»). With this on, EVbro sends «Localizar coche (GPS)» itself when it sees it (same point for 3 min with the
     # odometer advancing, at most one every 5 min, with the stored PIN). On by default since it was seen working on 21-11-2026.
