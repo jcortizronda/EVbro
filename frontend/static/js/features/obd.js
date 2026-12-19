@@ -352,9 +352,27 @@
     return { notify: anyNotify, write: anyWrite };
   }
 
+  /** Why this browser may not reach the adaptor, in words that say what to do: {text, block} (`block`: it has no Bluetooth at all,
+   *  so «Conectar» stays off), or null. Samsung Internet (the browser of Samsung phones, and of the app installed from it) is
+   *  named: a user with it saw no list of adaptors (18-12-2026), and «Chrome» alone did not tell him that the browser he was in
+   *  was another one. Where it does offer Bluetooth, the advice is given and «Conectar» stays on. */
+  function browserProblem() {
+    const ua = navigator.userAgent || '';
+    const block = !navigator.bluetooth;
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+      return { block, text: t('En iPhone y iPad ningún navegador puede conectar con el adaptador. Utiliza un móvil Android o un ordenador con Chrome o Edge.') };
+    }
+    if (/SamsungBrowser/.test(ua)) {
+      return { block, text: t('Abre EVbro en Chrome para usar la lectura OBD: con el navegador de Samsung el adaptador no suele aparecer. Si instalaste EVbro en el móvil desde ese navegador, instálalo también desde Chrome.') };
+    }
+    if (block) return { block, text: t('Este navegador no admite Bluetooth. Utiliza Chrome o Edge en Android o en un ordenador.') };
+    return null;
+  }
+
   async function connect() {
-    if (!navigator.bluetooth) {
-      status(t('Este navegador no admite Bluetooth. Utiliza Chrome o Edge en Android o en un ordenador.'), 'bad');
+    const problem = browserProblem();
+    if (problem && problem.block) {
+      status(problem.text, 'bad');
       return;
     }
     try {
@@ -388,7 +406,8 @@
       status(t('Conectado. Pulsa «En directo» para iniciar la lectura continua.'), 'ok');
       await readRound(true);
     } catch (e) {
-      if (e && e.name === 'NotFoundError') status(t('No se ha seleccionado ningún adaptador.'));
+      // The browser's own list was closed, or it showed nothing to choose: say what makes an adaptor appear in it
+      if (e && e.name === 'NotFoundError') status(t('No se ha seleccionado ningún adaptador. Si no aparecía en la lista: tiene que ser de Bluetooth de bajo consumo (BLE), el coche tiene que estar en contacto, el Bluetooth y la ubicación del móvil activados y ninguna otra app conectada al adaptador.'));
       else status(t('No se pudo conectar con el adaptador. Comprueba que está conectado a la toma OBD y que no está vinculado a otro dispositivo.'), 'bad');
       logKeep = false;
       log(`error: ${e && e.name} ${e && e.message}`, true);
@@ -896,9 +915,10 @@
   /** The page is shown (core/navigation.js): the board as chosen, and a word when the browser has no Bluetooth. */
   function onShow() {
     wire();
-    if (!navigator.bluetooth) {
-      status(t('Este navegador no admite Bluetooth. Utiliza Chrome o Edge en Android o en un ordenador.'), 'bad');
-      const c = byId('obdConnect'); if (c) c.disabled = true;
+    const problem = browserProblem();
+    if (problem) {
+      status(problem.text, 'bad');
+      const c = byId('obdConnect'); if (c && problem.block) c.disabled = true;
     }
     buildBoard();
   }

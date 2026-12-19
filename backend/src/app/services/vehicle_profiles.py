@@ -35,6 +35,12 @@ SPECS: Dict[str, Dict[str, Any]] = {
     "TIGGO 7 PHEV": {"brand": "Chery", "battery_capacity_kwh": 18.4, "fuel_tank_liters": 60.0, "seats": 5, "electric_range_km": 90, "env_label": "0", "fuel_type": "phev"},
     "TIGGO 8 PHEV": {"brand": "Chery", "battery_capacity_kwh": 18.4, "fuel_tank_liters": 60.0, "seats": 7, "electric_range_km": 90, "env_label": "0", "fuel_type": "phev"},
     "TIGGO 9 PHEV": {"brand": "Chery", "battery_capacity_kwh": 34.46, "fuel_tank_liters": 70.0, "seats": 7, "electric_range_km": 140, "env_label": "0", "fuel_type": "phev"},
+    # Lepas (Chery group) as listed for Spain by Carwow (carwow.es/lepas, read on 18-12-2026): the plug-in L8 and L6, both the
+    # 1.5 TGDI 1DHT with an 18.4 kWh LFP battery and a 60 L tank, 5 seats. Carwow's pages disagree on the range (L8: 90 km in its
+    # spec sheet, 100 and 123 km elsewhere; L6: 92 km in its spec sheet, 90 km in its text): the spec sheet's is kept. The
+    # electric L6 EV (67.1 kWh) is announced but has no version listed yet, so it is not here.
+    "LEPAS L8 PHEV": {"brand": "Lepas", "battery_capacity_kwh": 18.4, "fuel_tank_liters": 60.0, "seats": 5, "electric_range_km": 90, "env_label": "0", "fuel_type": "phev"},
+    "LEPAS L6 PHEV": {"brand": "Lepas", "battery_capacity_kwh": 18.4, "fuel_tank_liters": 60.0, "seats": 5, "electric_range_km": 92, "env_label": "0", "fuel_type": "phev"},
 }
 # The owner's manual of each model: the PDF its maker publishes (Ebro: linked from ebroauto.com/posventa; Omoda and Jaecoo: from
 # omodajaecoo.es/clientes/manuales). EVbro only links to it: the document is the maker's, and its own copy is always the current
@@ -78,6 +84,12 @@ def normalize_model(model: Optional[str], brand: Optional[str] = None) -> Option
         return None
     make = " ".join(str(brand or "").lower().split())
     hybrid = bool(_HYBRID.search(text)) and not _PLUG_IN.search(text.replace("shs-h", ""))
+    if "lepas" in text or make == "lepas":
+        # Lepas: «LEPAS L8», «L6 PHEV»… Only the plug-in ones are known (the L8 is only sold as one); an electric L6 is not
+        lepas = re.search(r"(?<![a-z0-9])l\s*([68])(?![0-9])", text)
+        if not lepas or hybrid or _ELECTRIC.search(text):
+            return None
+        return f"LEPAS L{lepas.group(1)} PHEV"
     number = re.search(r"(?<![0-9])([5789])(?![0-9])", text)
     jaecoo = "jaecoo" in text or ("omoda" not in text and make == "jaecoo")
     omoda = "omoda" in text or ("jaecoo" not in text and make in ("omoda", "omoda · jaecoo"))

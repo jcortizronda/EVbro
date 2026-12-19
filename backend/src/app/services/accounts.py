@@ -267,14 +267,39 @@ def reset_send_sms(ctx, phone: str, area_code: str, module: str, token: str, sec
     return {"sent": True, "captcha_failed": False, "reason": None}
 
 
-def reset_pin_with_code(ctx, phone: str, area_code: str, code: str, new_pin: str) -> dict:
-    """Set a new PIN with the SMS code, then prove it with `checkPassword`. {"changed", "unconfirmed", "reason"}. BLOCKING."""
+def reset_scene(ctx) -> dict:
+    """The other brands: what Alibaba's captcha starts with (see `ebro_reset.captcha_scene`). BLOCKING."""
+    reset_open_session(ctx)
+    return ebro_reset.captcha_scene(ctx)
+
+
+def reset_send_code(ctx, module: str, verification: str, *, phone: str | None = None, area_code: str = "",
+                    email: str | None = None) -> dict:
+    """The other brands: with Alibaba's captcha solved, ask for the code by e-mail (an e-mail account) or by SMS.
+    {"sent": bool, "reason": text}. BLOCKING."""
+    reset_open_session(ctx)
+    if email:
+        answer = ebro_reset.send_mail_code(ctx, email, module, verification)
+    else:
+        answer = ebro_reset.send_sms_code(ctx, phone or "", area_code, module, verification)
+    _LOGGER.info("%s code by %s (%s) answered code=%s", ctx.brand, "e-mail" if email else "SMS", module, answer.get("code"))
+    if not ebro_reset.succeeded(answer):
+        return {"sent": False, "reason": ebro_reset.refusal(answer)}
+    return {"sent": True, "reason": None}
+
+
+def reset_pin_with_code(ctx, phone: str, area_code: str, code: str, new_pin: str, email: str | None = None) -> dict:
+    """Set a new PIN with the code (by SMS, or by e-mail for an e-mail account), then prove it with `checkPassword`.
+    {"changed", "unconfirmed", "reason"}. BLOCKING."""
     from app.core import taskid
 
     tuid = reset_open_session(ctx)
-    check, answer = ebro_reset.reset_pin(ctx, tuid, phone, area_code, code, new_pin)
-    _LOGGER.info("Ebro PIN reset of %s: smsCheck code=%s, retrievePassword code=%s", ctx.vin[-6:], check.get("code"),
-                 None if answer is None else answer.get("code"))
+    if email:
+        check, answer = ebro_reset.reset_pin_by_email(ctx, tuid, email, code, new_pin)
+    else:
+        check, answer = ebro_reset.reset_pin(ctx, tuid, phone, area_code, code, new_pin)
+    _LOGGER.info("PIN reset of %s: %s code=%s, retrievePassword code=%s", ctx.vin[-6:], "mailCheck" if email else "smsCheck",
+                 check.get("code"), None if answer is None else answer.get("code"))
     if answer is None:
         return {"changed": False, "unconfirmed": False, "reason": ebro_reset.refusal(check)}
     if not ebro_reset.succeeded(answer):
@@ -288,16 +313,23 @@ def reset_pin_with_code(ctx, phone: str, area_code: str, code: str, new_pin: str
     return {"changed": True, "unconfirmed": False, "reason": None}
 
 
-def reset_password_with_code(ctx, session_path: str, phone: str, area_code: str, code: str, new_password: str) -> dict:
-    """Set a new password with the SMS code, then sign in with it and keep the new session for every car of the account.
-    {"changed", "reason", "token_data"}. BLOCKING."""
+def reset_password_with_code(ctx, session_path: str, phone: str, area_code: str, code: str, new_password: str,
+                             email: str | None = None) -> dict:
+    """Set a new password with the code (by SMS, or by e-mail for an e-mail account), then sign in with it and keep the new
+    session for every car of the account. {"changed", "reason", "token_data"}. BLOCKING."""
     reset_open_session(ctx)
-    answer = ebro_reset.reset_password(ctx, phone, area_code, code, new_password)
-    _LOGGER.info("Ebro password reset answered code=%s", answer.get("code"))
+    if email:
+        answer = ebro_reset.reset_password_by_email(ctx, email, code, new_password)
+    else:
+        answer = ebro_reset.reset_password(ctx, phone, area_code, code, new_password)
+    _LOGGER.info("%s password reset answered code=%s", ctx.brand, answer.get("code"))
     if not ebro_reset.succeeded(answer):
         return {"changed": False, "reason": ebro_reset.refusal(answer), "token_data": None}
     try:
-        ok, token_data = cloud_brand.password_login(ctx.brand, phone, new_password, area_code)
+        if email:
+            ok, token_data = cloud_brand.password_login(ctx.brand, email, new_password, area_code, "email")
+        else:
+            ok, token_data = cloud_brand.password_login(ctx.brand, phone, new_password, area_code)
     except OSError as exc:                 # network or LoginUnavailable: the password IS changed, only the new session is missing
         ok, token_data = False, type(exc).__name__
     if not ok or not isinstance(token_data, dict):
@@ -323,7 +355,7 @@ async def ensure_account_env(account: EbroAccount) -> Optional[dict]:
     nothing either (None): building its context refuses it later, as it always has."""
     try:
         brand = cloud_brand.profile(account.brand)
-    except ValueError:                                   # unknown, or EXTRA_BRANDS_ENABLED off
+    except ValueError:                                   # an unknown brand
         return None
     if not brand.needs_default_env:
         return None

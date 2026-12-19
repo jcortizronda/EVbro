@@ -88,5 +88,9 @@
 .ebro-captcha-piece { position: absolute; top: 0; left: 0; height: 100%; width: auto; pointer-events: none; }
 .ebro-captcha-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: var(--text-muted); font-size: var(--fs-base); }
 .ebro-captcha-loading[hidden] { display: none; }
+/* The other brands: Alibaba's captcha, in a sandboxed frame of its own page (GET /captcha/aliyun) */
+.ebro-aliyun { position: relative; min-height: 320px; margin-bottom: 0.5rem; border-radius: var(--radius-md, 10px); overflow: hidden; }
+.ebro-aliyun-frame { display: block; width: 100%; height: 320px; border: 0; background: transparent; }
 .ebro-captcha-slider { display: block; width: 100%; max-width: 310px; margin: 0 auto 0.5rem; min-height: 44px; accent-color: var(--accent-bright, var(--primary)); }
 .ebro-reset-link { display: block; margin: 0 0 0.75rem; text-align: left; }
+.ebro-reset-link[hidden] { display: none; }

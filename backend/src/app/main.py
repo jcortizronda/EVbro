@@ -567,6 +567,33 @@ async def legal_page(request: Request):
     return page
 
 
+# ───────────────────────── Alibaba Cloud's captcha (core/ebro_reset.py, «v3») ─────────────────────────
+# The other brands' clouds want Alibaba's captcha solved before they send a reset code, and it only runs in the browser with
+# Alibaba's script. This page is the ONLY one allowed to load it, and it is SANDBOXED: the browser gives it an origin of its own, so
+# the script can neither read EVbro's cookies or storage nor call its API with the session. The reset window shows it in a frame
+# (`frame-ancestors 'self'`) and gets the proof back with `postMessage`. Nothing in it is about the user: it reads what the account's
+# cloud gave (`getSceneId`) from its own address. Static, so outside the API and its session.
+_ALIYUN = "https://*.alicdn.com https://*.aliyuncs.com https://*.aliyun.com"
+ALIYUN_CAPTCHA_CSP = (
+    "sandbox allow-scripts; "
+    "default-src 'none'; "
+    f"script-src 'self' {_ALIYUN}; "
+    f"style-src 'self' 'unsafe-inline' {_ALIYUN}; "
+    f"img-src 'self' data: blob: {_ALIYUN}; "
+    f"font-src data: {_ALIYUN}; "
+    f"connect-src data: {_ALIYUN}; "
+    f"frame-src {_ALIYUN}; "
+    "base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
+)
+
+
+@app.get("/captcha/aliyun", response_class=HTMLResponse, include_in_schema=False)
+async def aliyun_captcha_page():
+    html = Path(FRONTEND_DIR, "templates", "captcha-aliyun.html").read_text(encoding="utf-8")
+    return HTMLResponse(html, headers={"Content-Security-Policy": ALIYUN_CAPTCHA_CSP, "X-Frame-Options": "SAMEORIGIN",
+                                       "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow"})
+
+
 # ───────────────────────── shared position (services/share_links.py) ─────────────────────────
 # The only page outside the session besides /legal: the token in the address is the credential. It shows the car's position on a
 # map and when it was read, nothing else; `/pos` reads the database only (never the Ebro cloud). Unknown, cut and ended links all

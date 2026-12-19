@@ -43,7 +43,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && cu
 // The brands this server can connect an account with (GET /api/account/status `brands`; services/cloud_brand.py): only Ebro unless
 // the server enables the other brands of the same platform, and then the connection form shows a brand choice
 const EBRO_ONLY = [{ key: 'ebro', login_types: ['phone'], pin_length: 6 }];
-const BRAND_LABELS = { ebro: 'Ebro', omoda_jaecoo: 'Omoda · Jaecoo', chery: 'Chery' };     // brand names: never translated
+const BRAND_LABELS = { ebro: 'Ebro', omoda_jaecoo: 'Omoda · Jaecoo', chery: 'Chery', lepas: 'Lepas' };     // brand names: never translated
 let accountBrands = EBRO_ONLY;
 
 function chosenAccountBrand() {
@@ -347,10 +347,16 @@ function toggleEbroPasswordFields() {
   setEbroPasswordFieldsVisible(document.getElementById('ebroPwdNew').type === 'password');
 }
 
+/** «¿No la recuerdas?» only for an account that can reset with a code (the server says how, or that it cannot: `reset`). */
+function showEbroResetLink(modalId) {
+  const link = document.querySelector(`#${modalId} .ebro-reset-link`);
+  if (link) link.hidden = !!currentAccountInfo && 'reset' in currentAccountInfo && !currentAccountInfo.reset;
+}
 function openEbroPasswordModal() {
   EBRO_PASSWORD_FIELDS.forEach((id) => { const f = document.getElementById(id); if (f) f.value = ''; });
   setEbroPasswordFieldsVisible(false);
   showEbroPasswordError('');
+  showEbroResetLink('ebroPasswordModal');
   document.getElementById('ebroPasswordModal').classList.add('open');
   document.getElementById('ebroPwdCurrent').focus();
 }
@@ -426,6 +432,7 @@ function openEbroPinModal() {
   EBRO_PIN_FIELDS.forEach((id) => { const f = document.getElementById(id); if (f) f.value = ''; });
   setEbroPinFieldsVisible(false);
   showEbroPinError('');
+  showEbroResetLink('ebroPinModal');
   const cars = (currentAccountInfo && currentAccountInfo.vehicles) || [];
   const car = ebroPinCar();
   const carLine = document.getElementById('ebroPinCar');
@@ -479,14 +486,21 @@ async function submitEbroPin() {
 }
 
 
-// ───────────────────────── Resetting the Ebro password or PIN with a code by SMS ─────────────────────────
-// The cloud only sends the SMS after a puzzle: the piece is slid along the background and `x` is measured on the cloud's 310 px wide
-// image, whatever width it is shown at (core/ebro_reset.py).
+// ───────────────────────── Resetting the password or PIN of the car's account with a code ─────────────────────────
+// Ebro: the cloud only sends the SMS after its own puzzle: the piece is slid along the background and `x` is measured on the cloud's
+// 310 px wide image, whatever width it is shown at (core/ebro_reset.py). The other brands: Alibaba Cloud's captcha, run in a
+// sandboxed page of its own (GET /captcha/aliyun) that hands its proof back with postMessage; the code then comes by SMS, or by
+// e-mail to an account that signs in with one. Which of them the account uses comes from the server (`reset` in the status).
 window.EbroReset = (function () {
   let purpose = 'pin';
   let width = 310;            // the width `x` is measured on (the server says it)
   let busy = false;
   let resendTimer = null;     // the countdown to «Pedir otro SMS»: a minute, as the official app
+  let kind = 'puzzle';        // 'puzzle' (Ebro), 'aliyun_sms' or 'aliyun_email'
+  let frame = null;           // the captcha page's frame, while it is shown
+
+  const aliyun = () => kind !== 'puzzle';
+  const byEmail = () => kind === 'aliyun_email';
 
   function stopCountdown() { if (resendTimer) { clearInterval(resendTimer); resendTimer = null; } }
   function countdown(seconds) {
@@ -495,7 +509,8 @@ window.EbroReset = (function () {
     let left = Math.max(0, Math.round(seconds || 0));
     const paint = () => {
       btn.disabled = left > 0;
-      btn.textContent = left > 0 ? t('Pedir otro SMS ({p0} s)', {p0: left}) : t('Pedir otro SMS');
+      if (byEmail()) btn.textContent = left > 0 ? t('Pedir otro código ({p0} s)', {p0: left}) : t('Pedir otro código');
+      else btn.textContent = left > 0 ? t('Pedir otro SMS ({p0} s)', {p0: left}) : t('Pedir otro SMS');
     };
     paint();
     if (left > 0) resendTimer = setInterval(() => { left -= 1; paint(); if (left <= 0) stopCountdown(); }, 1000);
@@ -525,7 +540,81 @@ window.EbroReset = (function () {
     byId('ebroCaptchaPiece').style.left = `${(travel * value) / 1000}px`;
   }
 
+  function dropFrame() {
+    if (frame) { frame.remove(); frame = null; }
+  }
+  /** Alibaba's captcha: what it starts with comes from the account's cloud, through EVbro; the page that runs it has no access to
+   * EVbro (its own sandboxed origin). */
+  async function newAliyunCaptcha(keepError) {
+    if (!keepError) error('');
+    dropFrame();
+    byId('ebroAliyunLoading').hidden = false;
+    try {
+      const res = await fetch('/api/account/ebro-reset/scene', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ purpose }) });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 429) {
+        byId('ebroAliyunLoading').hidden = true;
+        error(typeof data.detail === 'string' ? data.detail : t('Espera un poco antes de pedir otro código.'));
+        return;
+      }
+      if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : res.status);
+      const query = new URLSearchParams({ sceneId: data.scene_id || '', prefix: data.prefix || '', encryptedSceneId: data.encrypted_scene_id || '',
+                                          region: data.region || 'sgp', lang: (document.documentElement.lang || 'es').slice(0, 2) });
+      frame = document.createElement('iframe');
+      frame.className = 'ebro-aliyun-frame';
+      frame.title = t('Captcha');
+      frame.setAttribute('sandbox', 'allow-scripts');
+      frame.setAttribute('referrerpolicy', 'no-referrer');
+      frame.src = `/captcha/aliyun?${query}`;
+      byId('ebroAliyunBox').appendChild(frame);
+    } catch (e) {
+      byId('ebroAliyunLoading').hidden = true;
+      error(t('No se pudo cargar el captcha: {p0}', {p0: e.message || e}));
+    }
+  }
+  /** What the captcha page says. Only its own frame is listened to. */
+  function onFrameMessage(event) {
+    if (!frame || event.source !== frame.contentWindow) return;
+    const data = event.data || {};
+    if (data.source !== 'evbro-aliyun-captcha') return;
+    if (data.type === 'ready') byId('ebroAliyunLoading').hidden = true;
+    else if (data.type === 'success' && typeof data.proof === 'string' && data.proof) sendCode(data.proof);
+    else if (data.type === 'fail') error(t('No se ha resuelto el captcha. Inténtalo otra vez.'));
+    else if (data.type === 'error') { byId('ebroAliyunLoading').hidden = true; error(t('No se pudo cargar el captcha: {p0}', {p0: t('Alibaba Cloud no responde')})); }
+  }
+  window.addEventListener('message', onFrameMessage);
+
+  async function sendCode(proof) {
+    if (busy) return;
+    busy = true;
+    error('');
+    try {
+      const res = await fetch('/api/account/ebro-reset/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verification: proof }) });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 409) {                                   // the captcha expired: a new one
+        error(typeof data.detail === 'string' ? data.detail : t('El captcha ha caducado: pide otro.'));
+        busy = false;
+        await newAliyunCaptcha(true);
+        return;
+      }
+      if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : res.status);
+      dropFrame();
+      byId('ebroResetSent').textContent = data.channel === 'email'
+        ? t('Código enviado por correo a {p0}.', {p0: data.email || t('tu correo')})
+        : t('Código enviado por SMS a {p0}.', {p0: data.phone || t('tu teléfono')});
+      step(true);
+      countdown(data.resend_in || 60);
+      byId('ebroResetCode').focus();
+    } catch (e) {
+      error(e.message || String(e));
+      await newAliyunCaptcha(true);                               // each captcha is good for one try
+    } finally {
+      busy = false;
+    }
+  }
+
   async function newCaptcha(keepError) {
+    if (aliyun()) return newAliyunCaptcha(keepError);
     if (!keepError) error('');
     byId('ebroCaptchaSlider').value = 0;
     byId('ebroCaptchaSlider').disabled = true;
@@ -591,9 +680,18 @@ window.EbroReset = (function () {
   }
   function toggleShow() { setShow(byId('ebroResetNew').type === 'password'); }
 
-  function open(kind) {
-    purpose = kind === 'password' ? 'password' : 'pin';
+  function open(what) {
+    purpose = what === 'password' ? 'password' : 'pin';
     const pin = purpose === 'pin';
+    const reset = currentAccountInfo && currentAccountInfo.reset;
+    kind = reset === 'aliyun_sms' || reset === 'aliyun_email' ? reset : 'puzzle';
+    document.querySelectorAll('#ebroResetModal [data-reset-only]').forEach((el) => {
+      el.hidden = (el.dataset.resetOnly === 'puzzle') === aliyun();
+    });
+    byId('ebroResetAliyunIntro').textContent = byEmail()
+      ? t('Resuelve el captcha y la nube de tu coche te enviará un código por correo.')
+      : t('Resuelve el captcha y la nube de tu coche te enviará un código por SMS.');
+    byId('ebroResetCodeLabel').textContent = byEmail() ? t('Código del correo') : t('Código del SMS');
     byId('ebroResetTitle').textContent = pin ? t('Restablecer el PIN de la cuenta') : t('Restablecer la contraseña de la cuenta');
     byId('ebroResetNewLabel').textContent = pin ? t('PIN nuevo') : t('Contraseña nueva');
     byId('ebroResetRepeatLabel').textContent = pin ? t('Repite el PIN nuevo') : t('Repite la contraseña nueva');
@@ -614,6 +712,7 @@ window.EbroReset = (function () {
 
   function close() {
     stopCountdown();
+    dropFrame();
     byId('ebroResetModal').classList.remove('open');
     ['ebroResetCode', 'ebroResetNew', 'ebroResetRepeat'].forEach((id) => { byId(id).value = ''; });     // never left behind
     setShow(false);
@@ -626,7 +725,9 @@ window.EbroReset = (function () {
     const pin = purpose === 'pin';
     // what is missing or wrong, under its own field (accessibility audit A3b); the box keeps Ebro's answers
     error('');
-    if (!/^[0-9]{4,8}$/.test(code)) return fieldError('ebroResetCode', t('Escribe el código que te ha llegado por SMS.'));
+    if (!/^[0-9]{4,8}$/.test(code)) {
+      return fieldError('ebroResetCode', byEmail() ? t('Escribe el código que te ha llegado por correo.') : t('Escribe el código que te ha llegado por SMS.'));
+    }
     if (pin ? !/^[0-9]{6}$/.test(fresh) : !ebroPasswordFormatOk(fresh)) {
       return fieldError('ebroResetNew', pin ? t('El PIN nuevo tiene que tener 6 dígitos.') : t('La contraseña nueva debe tener de 8 a 16 caracteres, con letras, números y algún carácter especial.'));
     }

@@ -290,11 +290,27 @@ Para volver atrás: `docker compose down`, borra `evbro_evbro_postgres_data`, c�
 | Al arrancar: `failed to read .env: line N: unexpected character "@" in variable name` | En la línea N del `.env` el correo no está detrás de su `=`: ha quedado solo en una línea, o falta el `=`. Tiene que ser una sola línea, `LEGAL_CONTACT=tu@example.com` (apartado 4). El mismo mensaje con otro carácter (`"|"`, un espacio…) es lo mismo: una línea que no empieza por `NOMBRE=` |
 | `evbro` se reinicia sin parar y el registro habla de la base de datos o de la contraseña | `POSTGRES_PASSWORD` lleva símbolos (`@`, `#`, `/`…): solo letras y números. Si la base de datos ya se creó con otra, vuelve a poner aquella, o empieza de cero (última fila) |
 | `docker compose pull` dice `manifest unknown`, `not found` o `no matching manifest` | La versión de `EVBRO_TAG` en `.env` no existe (las que hay están en `CHANGELOG.md`; quita la línea para volver a `latest`), o el sistema del ordenador es de 32 bits (el mensaje dice `linux/arm/v7` o `linux/arm/v6`; `dpkg --print-architecture` dice `armhf`): EVbro necesita uno de 64 bits (apartado 1) |
+| El mapa sale en gris (solo se ve el coche) y la consola del navegador muestra direcciones de mapa como `…/{z/2028/1498.png}` | Pasa con algunas versiones antiguas de Docker Compose, como la del Container Manager de Synology, y un `docker-compose.yml` anterior al 19-12-2026. Borra las dos líneas `MAP_TILE_URL=…` y `MAP_TILE_FALLBACK_URL=…` de `docker-compose.yml` (o cámbialo por el nuevo, apartado 11) y haz `docker compose up -d`. Después, en el navegador, borra los datos del sitio para que cargue la página nueva |
 | La página no abre | `docker compose ps` (¿están los dos contenedores?) y `docker compose logs --tail 50 app` |
 | «No se pudo iniciar sesión» al conectar la cuenta de Ebro | El teléfono va **sin prefijo** y el prefijo aparte (34 para España). La contraseña es la de la app oficial; quien entra siempre con un código por SMS puede que su cuenta de Ebro no tenga contraseña: hay que ponerle una antes de conectarla. Si la app oficial pidió verificación por SMS hace poco, espera unos minutos |
 | Los datos no se actualizan | EVbro consulta la nube cada hora con el coche aparcado y cada minuto en marcha; no despierta el coche. **Ajustes → Conexiones → Canal del coche** debe decir «Escuchando»; si dice que está parado porque otra app usa la cuenta, cierra la otra app y pulsa **Reconectar**. Si la app oficial está abierta en el móvil, la nube solo mantiene una conexión en directo: la última que entra |
 | No llegan los avisos al móvil | Hace falta HTTPS (apartado 7) y haberlos activado en ese dispositivo (apartado 8) |
 | Perdí la clave `ENCRYPTION_KEY` | `rotate-key.sh` (apartado 10) no sirve aquí: necesita la clave vieja. Pon una nueva en `.env`, arranca y vuelve a conectar la cuenta de Ebro en Ajustes → Cuenta. Lo que estaba cifrado con la clave vieja no se recupera: la cuenta de Ebro, las contraseñas de las conexiones (MQTT, Traccar, Telegram…) y los **documentos, facturas y fotos** subidos, que habrá que volver a subir. Viajes, cargas, gastos y el resto del historial siguen ahí |
 | Quiero empezar de cero | `docker compose down -v` borra **todo** (base de datos y ficheros). Sin `-v` solo para los contenedores |
+
+## 13. Conectar Home Assistant (opcional)
+
+EVbro puede enviar tus coches a Home Assistant por MQTT: aparecen solos, con sus sensores (batería, autonomía, puertas, cierre, carga…) y botones para mandarles órdenes. No hace falta tocar `.env`: cada gestor lo conecta desde la app.
+
+1. **En Home Assistant, un servidor MQTT.** Lo más sencillo es el complemento **Mosquitto broker** (Ajustes → Complementos → Tienda de complementos → «Mosquitto broker» → Instalar → Iniciar). Si tu Home Assistant no tiene complementos (por ejemplo, instalado con Docker), sirve cualquier servidor MQTT, como Mosquitto en su propio contenedor. Después, en **Ajustes → Dispositivos y servicios**, añade la integración **MQTT** si no aparece sola.
+2. **Un usuario para EVbro.** Con el complemento Mosquitto vale un usuario de Home Assistant: Ajustes → Personas → Usuarios → Añadir usuario (por ejemplo `evbro`, con su contraseña).
+3. **En EVbro:** **Más → Ajustes y cuenta → Conexiones → Home Assistant (MQTT)**. Rellena **Broker** (la IP de Home Assistant, por ejemplo `192.168.1.10`), **Puerto** (`1883`), **Usuario** y **Contraseña** del paso 2. Deja marcados **Descubrimiento de Home Assistant** y **Activo**, pulsa **Probar conexión** y luego **Guardar**.
+4. **En Home Assistant:** en Ajustes → Dispositivos y servicios → MQTT aparece un dispositivo por coche.
+
+A tener en cuenta:
+- **Abrir el coche desde Home Assistant** viene apagado. Se activa en esa misma pantalla, con **Permitir que Home Assistant abra el coche**, y te pide el PIN.
+- **Si usabas la integración de Ebro para Home Assistant**, quítala antes: las entidades tienen los mismos nombres y saldrían repetidas (con «_2»). Además, las dos usan la única conexión en directo que la nube permite por cuenta; si otra app se la queda, EVbro se para y vuelve con **Reconectar** (Ajustes → Conexiones → Canal del coche).
+- **Home Assistant en la misma red de casa** funciona tal cual. Si en `.env` pusiste `ALLOW_PRIVATE_LINKS=false`, solo se admiten direcciones públicas.
+- **Para todo el servidor**, sin pasar por la app, están las líneas `MQTT_…` del bloque opcional de `.env.example`.
 
 Qué guarda el servidor y quién lo ve: la página `/legal` de tu instalación.

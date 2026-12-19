@@ -170,11 +170,19 @@ readings_note() {
 # A docker-compose.yml from 0.1.0 (or any before 30-11-2026) has no tmpfs for the live Ebro sessions, nor the options added since
 # (NOMINATIM_CONTACT, UPDATE_CHECK…). The new image runs on it (upgrade rehearsed on 01-12-2026: the sessions go to /dev/shm, memory
 # as well, and the app's log says so), so this is a note, not a stop; the guide says to replace the file (docs/instalacion.md, 11).
+# One from before 19-12-2026 has «{z}» inside a «${MAP_TILE_URL:-…}» default, which an older Docker Compose (Synology's Container
+# Manager) cuts at the first «}»: the map turns grey there. The same note covers it.
 compose_note() {
-    grep -q '/run/evbro/sessions' docker-compose.yml && return 0
-    say ""
-    say "Nota: tu docker-compose.yml es de una versión anterior: le faltan la carpeta en memoria para la sesión de la cuenta de Ebro"
-    say "y opciones nuevas (como NOMINATIM_CONTACT). EVbro funciona con él, pero conviene cambiarlo por el nuevo; tu .env no se toca:"
+    if grep -q '/run/evbro/sessions' docker-compose.yml; then
+        grep -q 'MAP_TILE_URL:-https' docker-compose.yml || return 0
+        say ""
+        say "Nota: tu docker-compose.yml es de una versión anterior. Con algunas versiones de Docker (como la de Synology) el mapa"
+        say "se queda en gris por cómo escribe la dirección de los mapas. Conviene cambiarlo por el nuevo; tu .env no se toca:"
+    else
+        say ""
+        say "Nota: tu docker-compose.yml es de una versión anterior: le faltan la carpeta en memoria para la sesión de la cuenta de Ebro"
+        say "y opciones nuevas (como NOMINATIM_CONTACT). EVbro funciona con él, pero conviene cambiarlo por el nuevo; tu .env no se toca:"
+    fi
     say "  cp docker-compose.yml docker-compose.yml.anterior"
     say "  curl -fsSLO https://raw.githubusercontent.com/jcortizronda/EVbro/main/deploy/docker-compose.yml"
     say "  docker compose up -d"

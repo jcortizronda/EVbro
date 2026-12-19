@@ -253,7 +253,7 @@ document.querySelector('.tabs[role="tablist"]')?.addEventListener('keydown', (e)
   tab.focus();
   tab.click();
 });
-const tabLoaders = { audit: () => loadAudit(), managers: () => loadExitSurveys() };     // tab → what to load when it is opened
+const tabLoaders = { audit: () => loadAudit(), managers: () => { loadExitSurveys(); loadBrakes(); } };     // tab → what to load when it is opened
 const allLoaders = [];                                                                   // extensions: more to load with loadAll()
 
 function showTab(name) {
@@ -282,7 +282,7 @@ function addTab(name, label, order, html, { onShow = null, onLoad = null } = {})
   return pane;
 }
 
-async function loadAll() { await Promise.all([loadManagers(), loadExitSurveys(), loadServer(), loadCatalogSource(), loadCatalog(), loadAudit(), loadTelemetry(), ...allLoaders.map((f) => f())]); }
+async function loadAll() { await Promise.all([loadManagers(), loadExitSurveys(), loadBrakes(), loadServer(), loadCatalogSource(), loadCatalog(), loadAudit(), loadTelemetry(), ...allLoaders.map((f) => f())]); }
 
 // ───────────────────────── managers ─────────────────────────
 async function loadManagers() {
@@ -406,6 +406,23 @@ const EXIT_REASONS = {
   just_testing: 'Solo estaba probando',
   other: 'Otro motivo',
 };
+// ───────────────────────── Bloqueos de entrada (the app's sign-in limits) ─────────────────────────
+async function loadBrakes() {
+  let data;
+  try { data = await api('/api/admin/sign-in-brakes'); } catch (e) { return; }
+  $('brakesStatus').textContent = data.braked
+    ? t('Ahora esperan {p0} (conexiones o usuarios).', {p0: data.braked})
+    : t('Ahora no hay nadie esperando.');
+  $('btnClearBrakes').disabled = !data.braked;
+}
+$('btnClearBrakes').addEventListener('click', async () => {
+  try {
+    const data = await api('/api/admin/sign-in-brakes/clear', 'POST');
+    toast(t('Bloqueos quitados: {p0}. Ya pueden volver a intentarlo.', {p0: data.cleared}));
+  } catch (e) { toast(e.message, true); }
+  loadBrakes();
+});
+
 async function loadExitSurveys() {
   let data;
   try { data = await api('/api/admin/exit-surveys'); } catch (e) { return; }
@@ -702,7 +719,7 @@ document.addEventListener('admin:catalog', () => loadCatalog());      // connect
 
 // ───────────────────────── Action log ─────────────────────────
 // What each action is called in the log (extensions add theirs)
-const AUDIT_LABELS = { login: 'Entrada en la consola', 'manager.create': 'Gestor creado', 'manager.delete': 'Espacio de gestor borrado', 'user.update': 'Cuenta modificada',
+const AUDIT_LABELS = { login: 'Entrada en la consola', 'manager.create': 'Gestor creado', 'manager.delete': 'Espacio de gestor borrado', 'user.update': 'Cuenta modificada', 'signin.brakes.clear': 'Bloqueos de entrada quitados',
   'telemetry.enabled': 'Informes activados', 'telemetry.disabled': 'Informes desactivados', 'telemetry.send': 'Informe enviado', 'telemetry.new_id': 'Informes: identificador nuevo',
   'catalog.source': 'Catálogo: origen cambiado', 'catalog.sync': 'Catálogo: sincronizado', 'catalog.connect': 'Catálogo: conectado al del proyecto',
   'catalog.approve': 'Catálogo: aprobada', 'catalog.create': 'Catálogo: añadida', 'catalog.reject': 'Catálogo: rechazada', 'catalog.edit': 'Catálogo: editada' };

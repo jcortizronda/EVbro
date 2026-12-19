@@ -723,5 +723,14 @@
  "El coche avisa de que su batería de 12 V está baja. Ponlo en marcha un rato para que se recargue.": "O carro avisa que a bateria de 12 V está fraca. Ligue-o durante algum tempo para que recarregue.",
  "Personas o animales: {p0}": "Pessoas ou animais: {p0}",
  "El coche avisa de que se han quedado personas o animales dentro. Compruébalo cuanto antes.": "O carro avisa que ficaram pessoas ou animais no interior. Verifique o quanto antes.",
- "La nube lo registró hace {p0} min.": "A nuvem registou-o há {p0} min."
+ "La nube lo registró hace {p0} min.": "A nuvem registou-o há {p0} min.",
+ "Esta cuenta no se puede restablecer con un código desde EVbro.": "Esta conta não pode ser reposta com um código a partir do EVbro.",
+ "La nube del coche no ha dado el captcha. Inténtalo de nuevo en unos minutos.": "A nuvem do carro não forneceu o captcha. Tente novamente dentro de alguns minutos.",
+ "La nube del coche no ha enviado el código y no ha dicho por qué.": "A nuvem do carro não enviou o código e não disse porquê.",
+ "La nube del coche no ha enviado el código: {p0}": "A nuvem do carro não enviou o código: {p0}",
+ "La nube del coche no ha restablecido el PIN y no ha dicho por qué.": "A nuvem do carro não repôs o PIN e não disse porquê.",
+ "La nube del coche no ha restablecido el PIN: {p0}": "A nuvem do carro não repôs o PIN: {p0}",
+ "La nube del coche no ha restablecido la contraseña y no ha dicho por qué.": "A nuvem do carro não repôs a palavra-passe e não disse porquê.",
+ "La nube del coche no ha restablecido la contraseña: {p0}": "A nuvem do carro não repôs a palavra-passe: {p0}",
+ "La nube del coche respondió sin error, pero todavía no acepta el PIN nuevo. Prueba en unos minutos una orden con el PIN nuevo; EVbro no ha cambiado el PIN guardado.": "A nuvem do carro respondeu sem erro, mas ainda não aceita o novo PIN. Dentro de alguns minutos, experimente uma ordem com o novo PIN; o EVbro não alterou o PIN guardado."
 }

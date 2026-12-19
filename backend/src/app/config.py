@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 from typing import Optional
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -31,9 +32,9 @@ class Settings(BaseSettings):
     EBRO_BFF_HOST: str = "https://legend.ebroauto.com/api"
     EBRO_TSP_HOST: str = "https://tspconsole-eu.ebroauto.com"
     EBRO_CHANNEL_ID: str = "4"
-    # Other brands of the same Chery platform (Omoda/Jaecoo, Chery: core/brands.py). Off: every account is an Ebro one, and the
-    # three settings above stay the Ebro overrides. Nothing can choose another brand yet (phase 1; docs/ebro-protocol.md).
-    EXTRA_BRANDS_ENABLED: bool = False
+    # The other brands of the same Chery platform (Omoda/Jaecoo, Chery, Lepas: core/brands.py) are always offered; the three
+    # settings above only change Ebro's. (EXTRA_BRANDS_ENABLED, which kept them off, went away on 19-12-2026: an old .env line
+    # is ignored.)
 
     # smart polling intervals (in minutes; 0 = do not poll)
     POLL_INTERVAL_PARKED_MIN: int = 60
@@ -165,12 +166,25 @@ class Settings(BaseSettings):
     NOMINATIM_CONTACT: str = ""
     # The whole User-Agent, to replace the one EVbro builds («EVbro/<version> (+<source>; <contact>)»). Empty = built.
     NOMINATIM_USER_AGENT: str = ""
-    # Map tiles, as a Leaflet template ({z}/{x}/{y}, optionally {s}). The second one is tried when a tile of the first fails
-    # (empty = none). OpenStreetMap's own servers are meant for light use: a busy or paid server should bring its own provider.
-    # MAP_ATTRIBUTION: the credit shown on the maps when the tiles are not OpenStreetMap's (plain text).
+    # Map tiles, as a Leaflet template ({z}/{x}/{y}, optionally {s}). The second one is tried when a tile of the first fails.
+    # Read from the environment, empty means the default below and «none» turns the fallback off (the compose file passes them
+    # empty: an older Docker Compose, like Synology's, cuts a «${VAR:-default}» at the first «}» of «{z}»). Once loaded, an
+    # empty fallback means there is none. OpenStreetMap's own servers are meant for light use: a busy or paid server should
+    # bring its own provider. MAP_ATTRIBUTION: the credit shown on the maps when the tiles are not OpenStreetMap's (plain text).
     MAP_TILE_URL: str = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
     MAP_TILE_FALLBACK_URL: str = "https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
     MAP_ATTRIBUTION: str = ""
+
+    @field_validator("MAP_TILE_URL", "MAP_TILE_FALLBACK_URL", mode="before")
+    @classmethod
+    def _map_tiles_default_when_empty(cls, value, info):
+        text = str(value or "").strip()
+        if not text:
+            return cls.model_fields[info.field_name].default
+        if info.field_name == "MAP_TILE_FALLBACK_URL" and text.lower() == "none":
+            return ""
+        return text
+
     LEGAL_OPERATOR: str = ""               # who runs this server (name shown in /legal); empty = "el administrador de este servidor"
     LEGAL_CONTACT: str = ""                # how to reach them for data requests (e-mail); shown in /legal
     # Where the source code of what runs here can be read (/legal and Ajustes → Sistema). Whoever runs a MODIFIED EVbro may point

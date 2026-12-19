@@ -96,6 +96,16 @@ class LoginThrottle:
     def reset(self, key: str) -> None:
         self._fails.pop(key, None)
 
+    def braked(self) -> int:
+        """How many keys (addresses, names) have to wait right now."""
+        return sum(1 for key in list(self._fails) if self.retry_after(key) > 0)
+
+    def clear(self) -> int:
+        """Forgets every attempt (the admin console's «Quitar bloqueos de entrada») and says how many keys had to wait."""
+        braked = self.braked()
+        self._fails.clear()
+        return braked
+
 
 class AccountBrake(LoginThrottle):
     """A soft brake per account name for failed sign-ins spread over many addresses (security audit of 27-11-2026, E2): the

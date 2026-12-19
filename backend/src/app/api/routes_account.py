@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import functools
 import hmac
 import logging
 import re
@@ -49,10 +50,12 @@ from app.services.accounts import (
     reset_captcha,
     reset_password_with_code,
     reset_pin_with_code,
+    reset_scene,
+    reset_send_code,
     reset_send_sms,
 )
 from app.services.car_events import CarEventHub
-from app.services.cloud_brand import BrandNotEnabled, DefaultEnvError
+from app.services.cloud_brand import DefaultEnvError
 from app.services.cloud_pool import CLOUD_EXECUTOR
 from app.services.command_policy import pin_throttle, pin_throttle_key
 from app.services.ebro_sessions import account_session_path, remove_account_session, remove_car_session
@@ -72,8 +75,8 @@ class EbroLoginRequest(BaseModel):
     password: str = Field(max_length=128)
     pin: Optional[str] = Field(default=None, max_length=32)
     area_code: str = Field(default="34", max_length=5)
-    # The brand of the car's cloud (core/brands.py) and what the account signs in with. Only "ebro" by phone while
-    # EXTRA_BRANDS_ENABLED is off (services/cloud_brand.py); the brands offered are in `GET /status` (`brands`).
+    # The brand of the car's cloud (core/brands.py) and what the account signs in with; the brands offered, and how each signs
+    # in, are in `GET /status` (`brands`; services/cloud_brand.py).
     brand: str = Field(default="ebro", max_length=32)
     login_type: Literal["phone", "email"] = "phone"
     email: Optional[str] = Field(default=None, max_length=254)
@@ -96,6 +99,20 @@ def mask_email(email: str) -> str:
     return f"{user[:1]}***@{domain}" if user and domain else "***"
 
 
+def _reset_kind(account: EbroAccount) -> Optional[str]:
+    """How this account resets its password or PIN with a code (core/ebro_reset.py): "puzzle" (Ebro: the cloud's slide puzzle, then
+    an SMS), "aliyun_sms" / "aliyun_email" (the other brands: Alibaba's captcha, then the code by SMS or by e-mail), or None."""
+    try:
+        flow = brands.get(account.brand).reset_flow
+    except KeyError:
+        return None
+    if flow == "v2":
+        return "puzzle" if account.login_type == "phone" else None
+    if flow == "v3":
+        return "aliyun_email" if account.login_type == "email" else "aliyun_sms"
+    return None
+
+
 def _account_login_label(account: EbroAccount) -> dict:
     """What the account card shows of what the account signs in with, masked."""
     if account.login_type == "email":
@@ -112,8 +129,7 @@ async def get_account_status(session: AsyncSession = Depends(get_db), user: AppU
     v_stmt = select(Vehicle).where(Vehicle.owner_id == user.id, Vehicle.is_manual == False)
     vehicles = (await session.execute(v_stmt)).scalars().all()
 
-    # The brands an account can be connected with here (services/cloud_brand.py): only Ebro while EXTRA_BRANDS_ENABLED is off,
-    # and then the connection form shows no brand choice
+    # The brands an account can be connected with here (services/cloud_brand.py), for the connection form's brand choice
     brands_offered = cloud_brand.offered()
     if account:
         return {
@@ -124,6 +140,7 @@ async def get_account_status(session: AsyncSession = Depends(get_db), user: AppU
             **_account_login_label(account),
             "brand": account.brand,
             "login_type": account.login_type,
+            "reset": _reset_kind(account),
             "brands": brands_offered,
             "area_code": account.area_code,
             "has_pin": bool(account.pin) or bool(settings.EBRO_PIN),
@@ -275,15 +292,13 @@ async def login_ebro_account(req: EbroLoginRequest, session: AsyncSession = Depe
 
 def _login_brand(req: EbroLoginRequest):
     """The brand the account is being connected with, refused with a 422 the manager can read when this server does not offer it
-    (EXTRA_BRANDS_ENABLED off, an unknown brand, or one without a known password login) or not by e-mail."""
+    (an unknown brand, or one without a known password login) or not by e-mail."""
     try:
         return cloud_brand.check_login(req.brand, req.login_type)
     except BrandIncomplete as e:
         raise HTTPException(status_code=422, detail=_("Esa marca no se puede conectar todavía en este servidor.")) from e
-    except BrandNotEnabled as e:
-        raise HTTPException(status_code=422, detail=_("Esa marca no se puede conectar todavía en este servidor.")) from e
     except ValueError as e:
-        if req.brand in brands.BRANDS:                       # a known, enabled brand that does not sign in that way
+        if req.brand in brands.BRANDS:                       # a known brand that does not sign in that way
             raise HTTPException(status_code=422, detail=_("Esa cuenta no permite entrar con correo electrónico: usa el teléfono.")) from e
         raise HTTPException(status_code=422, detail=_("Esa marca no se puede conectar todavía en este servidor.")) from e
 
@@ -704,14 +719,14 @@ ebro_sms_gap = LoginThrottle(max_failures=1, window_s=SMS_RESEND_S)   # and a mi
 ebro_code_throttle = LoginThrottle(max_failures=3, window_s=600)      # wrong SMS codes per account
 
 
-async def _reset_account(session: AsyncSession, user: AppUser) -> EbroAccount:
+async def _reset_account(session: AsyncSession, user: AppUser, kinds: tuple = ("puzzle", "aliyun_sms", "aliyun_email")) -> EbroAccount:
+    """The account to reset, if it resets in one of `kinds` (`_reset_kind`): Ebro's puzzle and SMS, or the other brands' Alibaba
+    captcha and their code by SMS or e-mail."""
     account = await active_account(session, user.id)
     if not account:
         raise HTTPException(status_code=404, detail="No hay ninguna cuenta del coche conectada.")
-    # Ebro's SMS routes (core/ebro_reset.py): the Omoda/Jaecoo app sends its SMS through another version of the route, and an
-    # account that signs in by e-mail has no phone to send it to
-    if account.brand != "ebro" or account.login_type != "phone":
-        raise HTTPException(status_code=409, detail=_("Esta cuenta no se puede restablecer con un SMS desde EVbro."))
+    if _reset_kind(account) not in kinds:
+        raise HTTPException(status_code=409, detail=_("Esta cuenta no se puede restablecer con un código desde EVbro."))
     return account
 
 
@@ -745,7 +760,7 @@ class ResetCaptchaIn(BaseModel):
 @router.post("/ebro-reset/captcha", dependencies=[Depends(waits_for_ebro)])
 async def reset_captcha_route(req: ResetCaptchaIn, session: AsyncSession = Depends(get_db), user: AppUser = Depends(auth.require_auth)):
     """A puzzle from the Ebro cloud: the background, the piece and the width `x` is measured on."""
-    account = await _reset_account(session, user)
+    account = await _reset_account(session, user, ("puzzle",))
     _check_sms_allowed(f"sms:{account.id}")
     ctx = _reset_ctx(account, user)
     try:
@@ -768,7 +783,7 @@ class ResetSmsIn(RequestModel):
 @router.post("/ebro-reset/sms", dependencies=[Depends(waits_for_ebro)])
 async def reset_sms_route(req: ResetSmsIn, session: AsyncSession = Depends(get_db), user: AppUser = Depends(auth.require_auth)):
     """Where the piece was left: if it fits, Ebro sends the code by SMS to the account's phone. Each puzzle is good for one try."""
-    account = await _reset_account(session, user)
+    account = await _reset_account(session, user, ("puzzle",))
     pending = _pending_captcha.pop(user.id, None)
     if not pending or time.monotonic() - pending["at"] > CAPTCHA_MAX_AGE_S:
         raise HTTPException(status_code=409, detail=_("El captcha ha caducado: pide otro."))
@@ -794,6 +809,69 @@ async def reset_sms_route(req: ResetSmsIn, session: AsyncSession = Depends(get_d
     return {"status": "ok", "phone": mask_phone(account.phone), "resend_in": SMS_RESEND_S}
 
 
+@router.post("/ebro-reset/scene", dependencies=[Depends(waits_for_ebro)])
+async def reset_scene_route(req: ResetCaptchaIn, session: AsyncSession = Depends(get_db), user: AppUser = Depends(auth.require_auth)):
+    """The other brands: what Alibaba's captcha starts with, from the account's cloud (`getSceneId`). The browser solves it in the
+    captcha page (`/captcha/aliyun`) and sends the proof to `/ebro-reset/send`. Never tried against those clouds."""
+    account = await _reset_account(session, user, ("aliyun_sms", "aliyun_email"))
+    _check_sms_allowed(f"sms:{account.id}")
+    ctx = _reset_ctx(account, user)
+    try:
+        async with VehiclePoller.get_instance().session_cloud_lock(ctx.token_path):
+            scene = await asyncio.get_running_loop().run_in_executor(CLOUD_EXECUTOR, reset_scene, ctx)
+    except RuntimeError as e:
+        raise ebro_errors.no_session(e) from e
+    except Exception as e:
+        raise _network(e, "scene") from e
+    if not scene:
+        raise HTTPException(status_code=424, detail=_("La nube del coche no ha dado el captcha. Inténtalo de nuevo en unos minutos."))
+    _pending_captcha[user.id] = {"purpose": req.purpose, "at": time.monotonic(), "aliyun": True}
+    return {"scene_id": scene["scene_id"], "prefix": scene["prefix"], "encrypted_scene_id": scene["encrypted_scene_id"],
+            "region": ebro_reset.CAPTCHA_REGION}
+
+
+class ResetSendIn(RequestModel):
+    # Alibaba's `captchaVerifyParam`, passed on as it is (a JSON text of a few hundred characters)
+    verification: str = Field(min_length=1, max_length=8192)
+
+
+@router.post("/ebro-reset/send", dependencies=[Depends(waits_for_ebro)])
+async def reset_send_route(req: ResetSendIn, session: AsyncSession = Depends(get_db), user: AppUser = Depends(auth.require_auth)):
+    """The other brands: with Alibaba's captcha solved, the cloud sends the code by SMS, or by e-mail to an account that signs in
+    with one. Each captcha is good for one try. Never tried against those clouds."""
+    account = await _reset_account(session, user, ("aliyun_sms", "aliyun_email"))
+    pending = _pending_captcha.pop(user.id, None)
+    if not pending or not pending.get("aliyun") or time.monotonic() - pending["at"] > CAPTCHA_MAX_AGE_S:
+        raise HTTPException(status_code=409, detail=_("El captcha ha caducado: pide otro."))
+    key = f"sms:{account.id}"
+    _check_sms_allowed(key)
+    ctx = _reset_ctx(account, user)
+    by_email = account.login_type == "email"
+    module = ebro_reset.MODULE_PIN if pending["purpose"] == "pin" else ebro_reset.password_module(ctx)
+    try:
+        async with VehiclePoller.get_instance().session_cloud_lock(ctx.token_path):
+            outcome = await asyncio.get_running_loop().run_in_executor(
+                CLOUD_EXECUTOR, functools.partial(reset_send_code, ctx, module, req.verification, phone=account.phone,
+                                                  area_code=account.area_code or "", email=account.email if by_email else None))
+    except RuntimeError as e:
+        raise ebro_errors.no_session(e) from e
+    except Exception as e:
+        raise _network(e, "send") from e
+    ebro_sms_throttle.record_failure(key)                    # every code asked for counts
+    ebro_sms_gap.record_failure(key)
+    if not outcome["sent"]:
+        raise HTTPException(status_code=424, detail=_("La nube del coche no ha enviado el código: {p0}", p0=outcome["reason"]) if outcome["reason"]
+                            else _("La nube del coche no ha enviado el código y no ha dicho por qué."))
+    if by_email:
+        return {"status": "ok", "channel": "email", "email": mask_email(account.email or ""), "resend_in": SMS_RESEND_S}
+    return {"status": "ok", "channel": "sms", "phone": mask_phone(account.phone or ""), "resend_in": SMS_RESEND_S}
+
+
+def _by_email(fn, account: EbroAccount):
+    """`fn` as it is for an account that signs in by phone; for one that signs in by e-mail, with its e-mail (the code went there)."""
+    return functools.partial(fn, email=account.email) if account.login_type == "email" else fn
+
+
 class ResetPinIn(BaseModel):
     vin: str = Field(max_length=32)
     code: str = Field(min_length=4, max_length=8)
@@ -817,8 +895,8 @@ async def reset_pin_route(req: ResetPinIn, request: Request, session: AsyncSessi
     ctx = poller.context(car.vin)
     try:
         async with poller.cloud_lock(car.vin):
-            outcome = await asyncio.get_running_loop().run_in_executor(CLOUD_EXECUTOR, reset_pin_with_code, ctx, account.phone,
-                                                                       account.area_code or "34", code, new)
+            outcome = await asyncio.get_running_loop().run_in_executor(CLOUD_EXECUTOR, _by_email(reset_pin_with_code, account), ctx,
+                                                                       account.phone, account.area_code or "34", code, new)
     except RuntimeError as e:
         raise ebro_errors.no_session(e) from e
     except Exception as e:
@@ -827,6 +905,11 @@ async def reset_pin_route(req: ResetPinIn, request: Request, session: AsyncSessi
     if not outcome["changed"]:
         ebro_code_throttle.record_failure(key)
         await poller.audit_command(car.vin, "restablecer_pin_ebro", None, False, None, outcome["reason"], ip)
+        if account.brand != "ebro":
+            if outcome["unconfirmed"]:
+                raise HTTPException(status_code=424, detail=_("La nube del coche respondió sin error, pero todavía no acepta el PIN nuevo. Prueba en unos minutos una orden con el PIN nuevo; EVbro no ha cambiado el PIN guardado."))
+            raise HTTPException(status_code=424, detail=_("La nube del coche no ha restablecido el PIN: {p0}", p0=outcome["reason"]) if outcome["reason"]
+                                else _("La nube del coche no ha restablecido el PIN y no ha dicho por qué."))
         if outcome["unconfirmed"]:
             raise HTTPException(status_code=424, detail=_("Ebro respondió sin error, pero todavía no acepta el PIN nuevo. Prueba en unos minutos una orden con el PIN nuevo; EVbro no ha cambiado el PIN guardado."))
         raise HTTPException(status_code=424, detail=_("Ebro no ha restablecido el PIN: {p0}", p0=outcome["reason"]) if outcome["reason"]
@@ -854,15 +937,18 @@ async def reset_password_route(req: ResetPasswordIn, session: AsyncSession = Dep
     path = account_session_path(account.id)
     try:
         async with VehiclePoller.get_instance().session_cloud_lock(path):
-            outcome = await asyncio.get_running_loop().run_in_executor(CLOUD_EXECUTOR, reset_password_with_code, _reset_ctx(account, user), path,
-                                                                       account.phone, account.area_code or "34", req.code.strip(),
-                                                                       req.new_password)
+            outcome = await asyncio.get_running_loop().run_in_executor(CLOUD_EXECUTOR, _by_email(reset_password_with_code, account),
+                                                                       _reset_ctx(account, user), path, account.phone,
+                                                                       account.area_code or "34", req.code.strip(), req.new_password)
     except RuntimeError as e:
         raise ebro_errors.no_session(e) from e
     except Exception as e:
         raise _network(e, "password") from e
     if not outcome["changed"]:
         ebro_code_throttle.record_failure(key)
+        if account.brand != "ebro":
+            raise HTTPException(status_code=424, detail=_("La nube del coche no ha restablecido la contraseña: {p0}", p0=outcome["reason"]) if outcome["reason"]
+                                else _("La nube del coche no ha restablecido la contraseña y no ha dicho por qué."))
         raise HTTPException(status_code=424, detail=_("Ebro no ha restablecido la contraseña: {p0}", p0=outcome["reason"]) if outcome["reason"]
                             else _("Ebro no ha restablecido la contraseña y no ha dicho por qué."))
     ebro_code_throttle.reset(key)

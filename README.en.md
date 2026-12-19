@@ -4,7 +4,7 @@
 
 <h1 align="center">EVbro</h1>
 <p align="center"><strong>Your car's companion.</strong><br>
-Your Ebro, Omoda, Jaecoo or Chery on your phone: live data, remote control, trips, charges, maintenance and costs. On your own server, no subscriptions.</p>
+Your Ebro, Omoda, Jaecoo, Chery or Lepas on your phone: live data, remote control, trips, charges, maintenance and costs. On your own server, no subscriptions.</p>
 
 <p align="center"><strong>Project website:</strong> <a href="https://evbro.app">evbro.app</a> (in Spanish): screenshots, features and how to try the demo.</p>
 
@@ -33,7 +33,7 @@ Your Ebro, Omoda, Jaecoo or Chery on your phone: live data, remote control, trip
 
 ## What it is
 
-EVbro is a **self-hosted** application for **Ebro** cars (S700, S800, S900 PHEV…) and for the **Omoda**, **Jaecoo** and **Chery** cars of the same European platform. It talks to each brand's cloud with the same protocol as its official app and gathers in one place what that app does not keep: the car's full history, its maintenance, what it costs and the alerts that matter to you. It installs on a home computer with Docker, is used from the phone like an app, and the data never leaves your server.
+EVbro is a **self-hosted** application for **Ebro** cars (S700, S800, S900 PHEV…) and for the **Omoda**, **Jaecoo**, **Chery** and **Lepas** cars of the same European platform. It talks to each brand's cloud with the same protocol as its official app and gathers in one place what that app does not keep: the car's full history, its maintenance, what it costs and the alerts that matter to you. It installs on a home computer with Docker, is used from the phone like an app, and the data never leaves your server.
 
 ## Screenshots
 
@@ -59,7 +59,7 @@ EVbro is a **self-hosted** application for **Ebro** cars (S700, S800, S900 PHEV�
 
 ## Status
 
-- **Works with** the Ebro S900, S800 and S700, and with the Omoda, Jaecoo and Chery cars of Chery's European platform, which
+- **Works with** the Ebro S900, S800 and S700, and with the Omoda, Jaecoo, Chery and Lepas cars of Chery's European platform, which
   connect with the account of their brand's app. Cars of all three Ebro models use it every day.
 - **Depends on each brand's cloud**, which has no public API: if it changes, something may stop working until EVbro adapts.
 - **Help:** open an [issue](https://github.com/jcortizronda/EVbro/issues/new/choose) (Spanish or English). A security flaw goes through [SECURITY.md](SECURITY.md).
@@ -95,5 +95,5 @@ If EVbro is useful to you, you can support its development:
 ## Licence
 
 [Elastic License 2.0](LICENSE): you may install it and use it on your server; offering it to others as a service needs the author's
-permission. EVbro is not affiliated with Ebro, Chery, Omoda or Jaecoo.
+permission. EVbro is not affiliated with Ebro, Chery, Omoda, Jaecoo or Lepas.
 What EVbro ships that belongs to others (Leaflet, the Python packages…), with its licence: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

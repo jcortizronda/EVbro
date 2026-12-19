@@ -4,8 +4,8 @@ Every place that builds a `CoreCtx`, logs in or opens the car's MQTT channel tak
 account (`ebro_accounts.brand`). For Ebro the server's settings still win over the registry, as before brands existed:
 `EBRO_BFF_HOST`, `EBRO_TSP_HOST`, `EBRO_CHANNEL_ID`, `CAR_MQTT_HOST` and the `TSP_APP_ID` environment variable.
 
-Any other brand is refused while `EXTRA_BRANDS_ENABLED` is off (the default): no account can use one (phases 1 and 2 of opening
-EVbro to Omoda/Jaecoo and Chery; docs/ebro-protocol.md, «Marcas de la plataforma legend»).
+Every brand of the registry is offered on every server (19-12-2026, owner's decision: until then the others waited behind an
+`EXTRA_BRANDS_ENABLED` switch, off by default; docs/ebro-protocol.md, «Marcas de la plataforma legend»).
 
 A brand whose record leaves the channel and the country to the cloud (Chery: `Brand.needs_default_env`) gets them from its
 `defaultEnv` when the account is connected (`read_default_env`), as its app does; they are kept with the account
@@ -25,17 +25,11 @@ from app.core.context import CoreCtx
 from app.core.default_env import DefaultEnvError
 
 
-class BrandNotEnabled(ValueError):
-    """A brand other than Ebro while `EXTRA_BRANDS_ENABLED` is off."""
-
-
 def check(key: str | None) -> str:
-    """The brand's key, refused when it is unknown (ValueError) or not enabled on this server (BrandNotEnabled). Empty = Ebro."""
+    """The brand's key, refused when it is unknown (ValueError). Empty = Ebro."""
     key = key or DEFAULT_BRAND
     if key not in brands.BRANDS:
         raise ValueError(f"unknown brand {key!r}")
-    if key != DEFAULT_BRAND and not settings.EXTRA_BRANDS_ENABLED:
-        raise BrandNotEnabled(f"brand {key!r} is not enabled on this server")
     return key
 
 
@@ -51,9 +45,9 @@ def profile(key: str | None = None) -> Brand:
 
 
 def offered() -> list[dict]:
-    """The brands an account can be connected with on this server, for the connection form: only Ebro while EXTRA_BRANDS_ENABLED
-    is off; with it on, also every brand whose password login and constants are known."""
-    keys = [DEFAULT_BRAND] + ([k for k in brands.BRANDS if k != DEFAULT_BRAND] if settings.EXTRA_BRANDS_ENABLED else [])
+    """The brands an account can be connected with, for the connection form: Ebro first, then every brand whose password login
+    and constants are known."""
+    keys = [DEFAULT_BRAND] + [k for k in brands.BRANDS if k != DEFAULT_BRAND]
     out = []
     for key in keys:
         brand = profile(key)

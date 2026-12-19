@@ -1,0 +1,4 @@
+/* EVbro — the page of Alibaba's captcha (static/captcha/aliyun-captcha.js), shown in a frame of the reset window */
+html, body { margin: 0; padding: 0; background: transparent; font-family: system-ui, sans-serif; }
+body { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+#captcha-button { width: 1px; height: 1px; overflow: hidden; }

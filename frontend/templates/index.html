@@ -415,7 +415,7 @@
         </label>
         <label class="auth-field">
           <span>Contraseña</span>
-          <input type="password" id="authPassword" autocomplete="current-password" />
+          <input type="password" id="authPassword" data-reveal autocomplete="current-password" />
         </label>
         <div id="authError" class="auth-error" role="alert" hidden></div>
         <button type="submit" id="authSubmit" class="btn-primary">Entrar</button>
@@ -443,11 +443,11 @@
       <form id="authResetForm" class="auth-alt" novalidate hidden>
         <label class="auth-field">
           <span>Contraseña nueva</span>
-          <input type="password" id="authResetNew" autocomplete="new-password" />
+          <input type="password" id="authResetNew" data-reveal autocomplete="new-password" />
         </label>
         <label class="auth-field">
           <span>Repite la contraseña nueva</span>
-          <input type="password" id="authResetNew2" autocomplete="new-password" />
+          <input type="password" id="authResetNew2" data-reveal autocomplete="new-password" />
         </label>
         <div id="authResetError" class="auth-error" role="alert" hidden></div>
         <button type="submit" id="authResetSubmit" class="btn-primary">Cambiar la contraseña</button>
@@ -485,6 +485,7 @@
   <script src="/static/js/core/auth.js?v={{ asset_version }}"></script>
   <script src="/static/js/core/state.js?v={{ asset_version }}"></script>
   <script src="/static/js/core/icons.js?v={{ asset_version }}"></script>
+  <script src="/static/js/core/reveal.js?v={{ asset_version }}"></script>
   <script src="/static/js/core/feedback.js?v={{ asset_version }}"></script>
   <script src="/static/js/core/modals.js?v={{ asset_version }}"></script>
   <script src="/static/js/core/offline.js?v={{ asset_version }}"></script>

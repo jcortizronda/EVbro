@@ -12,6 +12,7 @@
   width: auto;
   flex-shrink: 0;
 }
+.ebro-logo[hidden] { display: none; }
 :root:not([data-theme="light"]) .ebro-logo {
   filter: invert(1);
 }

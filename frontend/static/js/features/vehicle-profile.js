@@ -79,7 +79,7 @@ function vpBrandValue() {
   return sel.value === VP_BRAND_OTHER ? byId('vpBrandOther').value.trim() : sel.value;
 }
 
-/** The S700/S800/S900 list is EBRO's (closed); Omoda, Jaecoo and Chery have theirs plus «Otro modelo…»; any other brand types it. */
+/** The S700/S800/S900 list is EBRO's (closed); Omoda, Jaecoo, Chery and Lepas have theirs plus «Otro modelo…»; any other brand types it. */
 function vpIsEbroBrand() { return vpBrandValue().toLowerCase() === 'ebro'; }
 
 const VP_EBRO_MODELS = ['S700 PHEV', 'S800 PHEV', 'S900 PHEV'];
@@ -147,6 +147,9 @@ const VP_PAINTS = {
   'TIGGO 7 PHEV': ['Arctic White', 'Ocean Blue', 'Storm Grey', 'Lunar Silver', 'Slate Grey', 'Midnight Black', 'Chery Red + Black Roof', 'Arctic White + Black Roof'],
   'TIGGO 8 PHEV': ['Arctic White', 'Reef Blue', 'Forest Green', 'Midnight Black', 'Fossil Grey'],
   'TIGGO 9 PHEV': ['Arctic White Mist', 'Forest Green', 'Eclipse Black', 'Nightfall Ice Grey', 'Slate Grey'],
+  // Lepas: as Carwow lists them for Spain (carwow.es/lepas, read on 18-12-2026)
+  'LEPAS L8 PHEV': ['Blanco Glaciar', 'Negro Onyx', 'Verde Oceánico', 'Violeta Boreal', 'Gris Lunar (mate)'],
+  'LEPAS L6 PHEV': ['Blanco Glaciar', 'Gris Antracita', 'Naranja Ámbar', 'Negro Onyx', 'Plata Mica'],
 };
 const VP_PAINT_OTHER = '__other';
 const vpPaintKey = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();

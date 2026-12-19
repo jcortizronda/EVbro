@@ -290,11 +290,27 @@ To go back: `docker compose down`, delete `evbro_evbro_postgres_data`, copy `evb
 | On starting: `failed to read .env: line N: unexpected character "@" in variable name` | On line N of `.env` the e-mail is not after its `=`: it was left alone on a line, or the `=` is missing. It must be a single line, `LEGAL_CONTACT=you@example.com` (section 4). The same message with another character (`"|"`, a space…) means the same: a line that does not start with `NAME=` |
 | `evbro` keeps restarting and the log speaks of the database or the password | `POSTGRES_PASSWORD` has symbols (`@`, `#`, `/`…): letters and digits only. If the database was already created with another one, put that one back, or start from scratch (last row) |
 | `docker compose pull` says `manifest unknown`, `not found` or `no matching manifest` | The version in `EVBRO_TAG` in `.env` does not exist (the available ones are in `CHANGELOG.md`; remove the line to go back to `latest`), or the computer's system is 32-bit (the message says `linux/arm/v7` or `linux/arm/v6`; `dpkg --print-architecture` says `armhf`): EVbro needs a 64-bit one (section 1) |
+| The map is grey (only the car shows) and the browser console shows map addresses like `…/{z/2028/1498.png}` | It happens with some old versions of Docker Compose, such as the one in Synology's Container Manager, and a `docker-compose.yml` from before 19-12-2026. Delete the two lines `MAP_TILE_URL=…` and `MAP_TILE_FALLBACK_URL=…` from `docker-compose.yml` (or replace it with the new one, section 11) and run `docker compose up -d`. Then clear the site's data in the browser so it loads the new page |
 | The page does not open | `docker compose ps` (are both containers there?) and `docker compose logs --tail 50 app` |
 | "Could not sign in" when connecting the Ebro account | The phone goes **without the country code**, which goes in its own field (34 for Spain). The password is the one of the official app; someone who always signs in with a code by SMS may have no password on their Ebro account: it needs one before connecting it. If the official app asked for SMS verification recently, wait a few minutes |
 | Data does not refresh | EVbro queries the cloud every hour with the car parked and every minute while driving; it does not wake the car. **Settings → Connections → Car channel** must say "Listening"; if it says it stopped because another app uses the account, close the other app and press **Reconnect**. If the official app is open on the phone, the cloud keeps only one live connection: the last one in |
 | No alerts on the phone | HTTPS is needed (section 7) and they must be enabled on that device (section 8) |
 | I lost `ENCRYPTION_KEY` | `rotate-key.sh` (section 10) is no use here: it needs the old key. Put a new one in `.env`, start, and connect the Ebro account again in Settings → Account. What was encrypted with the old key cannot be recovered: the Ebro account, the connection passwords (MQTT, Traccar, Telegram…) and the uploaded **documents, invoices and photos**, which have to be uploaded again. Trips, charges, expenses and the rest of the history stay |
 | I want to start over | `docker compose down -v` deletes **everything** (database and files). Without `-v` it only stops the containers |
+
+## 13. Connect Home Assistant (optional)
+
+EVbro can send your cars to Home Assistant over MQTT: they show up on their own, with their sensors (battery, range, doors, lock, charging…) and buttons to send them orders. No need to touch `.env`: each manager connects it from the app.
+
+1. **In Home Assistant, an MQTT server.** The simplest is the **Mosquitto broker** add-on (Settings → Add-ons → Add-on store → "Mosquitto broker" → Install → Start). If your Home Assistant has no add-ons (installed with Docker, for example), any MQTT server will do, such as Mosquitto in its own container. Then, in **Settings → Devices & services**, add the **MQTT** integration if it does not appear on its own.
+2. **A user for EVbro.** With the Mosquitto add-on, a Home Assistant user will do: Settings → People → Users → Add user (for example `evbro`, with its password).
+3. **In EVbro:** **More → Settings and account → Connections → Home Assistant (MQTT)**. Fill in **Broker** (Home Assistant's IP, for example `192.168.1.10`), **Port** (`1883`), **Username** and **Password** from step 2. Leave **Home Assistant discovery** and **Enabled** ticked, press **Test connection** and then **Save**.
+4. **In Home Assistant:** Settings → Devices & services → MQTT shows one device per car.
+
+Worth knowing:
+- **Opening the car from Home Assistant** comes off. It is turned on in that same screen, with **Let Home Assistant open the car**, and it asks for the PIN.
+- **If you used the Ebro integration for Home Assistant**, remove it first: the entities have the same names and would show up twice (with "_2"). Besides, both use the single live connection the cloud allows per account; if another app takes it, EVbro stops and comes back with **Reconnect** (Settings → Connections → Car channel).
+- **Home Assistant on the same home network** works as it is. If you set `ALLOW_PRIVATE_LINKS=false` in `.env`, only public addresses are accepted.
+- **For the whole server**, without the app, there are the `MQTT_…` lines in the optional block of `.env.example`.
 
 What the server stores and who sees it: the `/legal` page of your installation.

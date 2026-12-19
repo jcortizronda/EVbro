@@ -77,6 +77,29 @@ async def _user_out(db: AsyncSession, u: AppUser) -> dict:
             "created_at": u.created_at.isoformat() if u.created_at else None, "last_login": u.last_login.isoformat() if u.last_login else None}
 
 
+def _sign_in_limiters() -> tuple:
+    """The limits on signing in to the app (api/routes_auth.py and the fingerprint's, api/routes_passkey_login.py). Not the console's
+    own: an administrator locked out of the console cannot reach this button anyway."""
+    from app.api import routes_auth, routes_passkey_login
+    return (routes_auth.ip_throttle, routes_auth.pair_throttle, routes_auth.account_brake, routes_passkey_login.options_throttle)
+
+
+@router.get("/sign-in-brakes")
+async def sign_in_brakes():
+    """How many addresses or usernames have to wait before trying to sign in to the app again (Gestores → «Quitar bloqueos de
+    entrada»). They live in memory: a restart also clears them."""
+    return {"braked": sum(limiter.braked() for limiter in _sign_in_limiters())}
+
+
+@router.post("/sign-in-brakes/clear")
+async def clear_sign_in_brakes(request: Request, admin: AppUser = Depends(auth.require_admin), db: AsyncSession = Depends(get_db)):
+    """Lets everybody try to sign in again at once (18-12-2026: a user who typed his phone instead of his username was held 15
+    minutes, and the only way out was restarting the server). The next failures count again from zero."""
+    cleared = sum(limiter.clear() for limiter in _sign_in_limiters())
+    await admin_audit.log(db, admin, "signin.brakes.clear", "", f"{cleared}", request=request)
+    return {"cleared": cleared}
+
+
 @router.get("/audit")
 async def audit_log(limit: int = 200, db: AsyncSession = Depends(get_db)):
     """What the administrators did in the console, newest first."""

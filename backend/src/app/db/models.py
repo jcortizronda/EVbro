@@ -1008,7 +1008,7 @@ class EbroAccount(Base):
     last_login = Column(DateTime, default=utcnow)
     created_at = Column(DateTime, default=utcnow)
     # The brand of the Chery platform the account belongs to (core/brands.py): which cloud, tenant and signing secrets its cars use
-    # (services/cloud_brand.py). Every account is "ebro" until other brands are enabled (EXTRA_BRANDS_ENABLED; migration 0063)
+    # (services/cloud_brand.py). Accounts made before 07-12-2026 are "ebro" (migration 0063)
     brand = Column(String(32), nullable=False, default="ebro", server_default="ebro")
     # What the account signs in to its cloud with (migration 0064): "phone" (every Ebro account: `phone` + `area_code`) or "email"
     # (brands whose app also signs in by e-mail, core/brands.py `login_types`). An e-mail account keeps `phone` empty, its

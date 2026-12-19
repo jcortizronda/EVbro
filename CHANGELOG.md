@@ -6,6 +6,39 @@ antes de actualizar, haz la copia de seguridad (`docs/instalacion.md`, apartado 
 Cada versión ordena sus cambios en estos apartados (solo los que tenga): **Cambios incompatibles** (lo que exige algún paso al
 actualizar), **Novedades**, **Mejoras**, **Correcciones** y **Seguridad**.
 
+## 2026.12.3 — 2026-12-19
+
+### Novedades
+
+- **Todas las marcas, siempre disponibles:** al conectar la cuenta del coche se puede elegir Ebro, Omoda · Jaecoo, Chery o Lepas
+  sin configurar nada. La opción `EXTRA_BRANDS_ENABLED` desaparece; si la tenías en `.env`, puedes quitarla (se ignora).
+- **Coches Lepas** (L6 y L8 PHEV), como el resto de marcas de la plataforma.
+- **Restablecer la contraseña o el PIN de la cuenta del coche en Omoda, Jaecoo, Chery y Lepas**, como ya se podía en Ebro: desde
+  «¿No la recuerdas?» en los diálogos de cambiarlos. Estas marcas piden resolver un captcha de Alibaba Cloud, que se muestra
+  aislado del resto de la aplicación, y envían el código por SMS o, si la cuenta entra con correo, por correo.
+
+### Mejoras
+
+- **Ver la contraseña mientras se escribe** en todos los formularios que la piden (entrar, recuperar y cambiar la contraseña,
+  correo, cuentas asociadas, borrar la cuenta y la cuenta del coche). Se vuelve a ocultar al enviar o cerrar.
+- **Consola → Gestores → «Bloqueos de entrada»:** muestra cuántas entradas están frenadas por intentos fallidos y permite quitar
+  esos bloqueos sin reiniciar el servidor. Queda anotado en el registro de la consola.
+- **Lectura OBD:** con el navegador de Samsung indica que se abra EVbro en Chrome, en iPhone explica que ningún navegador puede
+  usar Bluetooth, y si el adaptador no aparece en la lista explica qué necesita para aparecer.
+- **`deploy/.env.example` ordenado en tres bloques** (obligatorio, recomendado para acceder desde fuera de casa y opcional);
+  `instalar.sh` lo rellena igual.
+- **Guía de instalación:** nuevo apartado 13, cómo conectar Home Assistant.
+- **Aviso legal (versión 2026-12-18):** habla de todas las marcas, no solo de Ebro, e indica cuándo interviene el captcha de
+  Alibaba Cloud. Cada cuenta lo verá y aceptará una vez en su siguiente inicio de sesión.
+
+### Correcciones
+
+- **Mapa en gris con versiones antiguas de Docker Compose**, como la del Container Manager de Synology: la dirección de los mapas
+  llegaba mal formada al contenedor. El `docker-compose.yml` nuevo lo evita. Quien ya tenga instalado EVbro debe sustituir su
+  `docker-compose.yml` por el de esta versión (`actualizar.sh` avisa y da las órdenes); `.env` no se toca. Si dejaste
+  `MAP_TILE_FALLBACK_URL` vacía para quitar el servidor de mapas de respaldo, ahora se escribe `MAP_TILE_FALLBACK_URL=none`.
+  Gracias al usuario que lo reportó.
+
 ## 2026.12.2 — 2026-12-18
 
 ### Mejoras

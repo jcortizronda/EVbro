@@ -723,5 +723,14 @@
  "El coche avisa de que su batería de 12 V está baja. Ponlo en marcha un rato para que se recargue.": "The car reports that its 12 V battery is low. Switch it on for a while so it recharges.",
  "Personas o animales: {p0}": "People or pets: {p0}",
  "El coche avisa de que se han quedado personas o animales dentro. Compruébalo cuanto antes.": "The car reports that people or pets have been left inside. Check it as soon as possible.",
- "La nube lo registró hace {p0} min.": "The cloud recorded it {p0} min ago."
+ "La nube lo registró hace {p0} min.": "The cloud recorded it {p0} min ago.",
+ "Esta cuenta no se puede restablecer con un código desde EVbro.": "This account cannot be reset with a code from EVbro.",
+ "La nube del coche no ha dado el captcha. Inténtalo de nuevo en unos minutos.": "The car's cloud has not given the captcha. Try again in a few minutes.",
+ "La nube del coche no ha enviado el código y no ha dicho por qué.": "The car's cloud has not sent the code and has not said why.",
+ "La nube del coche no ha enviado el código: {p0}": "The car's cloud has not sent the code: {p0}",
+ "La nube del coche no ha restablecido el PIN y no ha dicho por qué.": "The car's cloud has not reset the PIN and has not said why.",
+ "La nube del coche no ha restablecido el PIN: {p0}": "The car's cloud has not reset the PIN: {p0}",
+ "La nube del coche no ha restablecido la contraseña y no ha dicho por qué.": "The car's cloud has not reset the password and has not said why.",
+ "La nube del coche no ha restablecido la contraseña: {p0}": "The car's cloud has not reset the password: {p0}",
+ "La nube del coche respondió sin error, pero todavía no acepta el PIN nuevo. Prueba en unos minutos una orden con el PIN nuevo; EVbro no ha cambiado el PIN guardado.": "The car's cloud answered without an error, but it does not accept the new PIN yet. In a few minutes, try an order with the new PIN; EVbro has not changed the stored PIN."
 }

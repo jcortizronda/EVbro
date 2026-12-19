@@ -36,6 +36,8 @@ def fallback_brand(account_brand: Optional[str], model: Optional[str] = None) ->
     tell them apart («JAECOO 7 SHS»); without them, «Omoda» (the brand of that app)."""
     if account_brand == "chery":
         return "Chery"
+    if account_brand == "lepas":
+        return "Lepas"
     if account_brand == "omoda_jaecoo":
         return "Jaecoo" if "jaecoo" in str(model or "").lower() else "Omoda"
     return "Ebro"

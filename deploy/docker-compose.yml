@@ -69,8 +69,8 @@ services:
       - DEFAULT_MEMBER_LIMIT=${DEFAULT_MEMBER_LIMIT:-5}
       - DEFAULT_STORAGE_MB=${DEFAULT_STORAGE_MB:-50}
       - ALLOW_PRIVATE_WEBHOOKS=${ALLOW_PRIVATE_WEBHOOKS:-false}
-      - MAP_TILE_URL=${MAP_TILE_URL:-https://tile.openstreetmap.org/{z}/{x}/{y}.png}        # where the map tiles come from
-      - MAP_TILE_FALLBACK_URL=${MAP_TILE_FALLBACK_URL-https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png}
+      - MAP_TILE_URL=${MAP_TILE_URL:-}                  # where the map tiles come from (empty = OpenStreetMap)
+      - MAP_TILE_FALLBACK_URL=${MAP_TILE_FALLBACK_URL:-}  # tried when a tile fails (empty = OpenStreetMap France; none = no fallback)
       - MAP_ATTRIBUTION=${MAP_ATTRIBUTION:-}
       - NOMINATIM_URL=${NOMINATIM_URL:-https://nominatim.openstreetmap.org}                  # addresses of trips, charges and zones
       - NOMINATIM_ENABLED=${NOMINATIM_ENABLED:-true}            # false: no address is asked for (they stay empty)
@@ -105,7 +105,7 @@ services:
       - FUEL_PRICE_HISTORY=${FUEL_PRICE_HISTORY:-true}
       - CHARGE_STATIONS_ENABLED=${CHARGE_STATIONS_ENABLED:-true}
       # Optional: publish the cars to your own MQTT broker (Home Assistant discovers them). Every manager can also connect
-      # their own broker from Settings → Account without touching this.
+      # their own broker from Ajustes → Conexiones without touching this.
       - MQTT_ENABLED=${MQTT_ENABLED:-false}
       - MQTT_HOST=${MQTT_HOST:-mosquitto}
       - MQTT_PORT=${MQTT_PORT:-1883}

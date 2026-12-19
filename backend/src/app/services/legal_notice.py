@@ -54,8 +54,12 @@ LEGAL_TEXTS: Dict[str, str] = {
     # «Quién lo ve»: what the administrator does not see of a car, said item by item (an extension may add what its console shows).
     # Its digest was taken again without the foot (see `text_digest`) on 17-12-2026, when the licence changed: same text otherwise
     "2026-12-14": "344338550940205a35134407a95ee29a718cdf75e966209911838f933d1a2a34",
+    # The whole text speaks of every brand (Ebro, Omoda, Jaecoo, Chery, Lepas): the car's account (phone or e-mail), the maker's
+    # cloud, no agreement with any maker; and «Quién más recibe algo» adds Alibaba Cloud's captcha, used when a car of the other
+    # brands resets its account's password or PIN (core/ebro_reset.py, «v3»)
+    "2026-12-18": "ef5a42a2b75a44a2a954563dc6101af91738834c79902513892b0315bf7cd221",
 }
-LEGAL_VERSION = "2026-12-14"
+LEGAL_VERSION = "2026-12-18"
 LEGAL_SOURCE = pathlib.Path(frontend_dir()) / "templates" / "legal" / "es.html"
 
 

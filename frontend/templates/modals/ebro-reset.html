@@ -2,40 +2,52 @@
     <div class="modal-card">
       <div class="u-display-flex_justify-content-space-between_align-items-flex-start_gap-0p5rem_margin-bottom-0p5rem">
         <div class="ebro-dialog-head">
-          <img class="ebro-logo" src="/static/icons/ebro-logo.png" alt="Ebro" width="90" height="20" />
+          <img class="ebro-logo" src="/static/icons/ebro-logo.png" alt="Ebro" width="90" height="20" data-reset-only="puzzle" />
           <h3 class="mc-title-shrink" id="ebroResetTitle">Restablecer el PIN de la cuenta</h3>
         </div>
       </div>
       <!-- next to the maker's logo: whose window this is not (legal audit L-1) -->
-      <p class="vp-hint u-margin-0">EVbro no es de Ebro ni de Chery.</p>
+      <p class="vp-hint u-margin-0" data-reset-only="puzzle">EVbro no es de Ebro ni de Chery.</p>
       <!-- Step 1: the puzzle -->
       <div id="ebroResetStepCaptcha">
-        <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-bottom-1p25rem_line-height-1p5">Desliza la pieza hasta su hueco y Ebro te enviará un código por SMS.</p>
-        <div class="ebro-captcha" id="ebroCaptcha">
-          <img class="ebro-captcha-bg" id="ebroCaptchaBg" alt="" />
-          <img class="ebro-captcha-piece" id="ebroCaptchaPiece" alt="" />
-          <p class="ebro-captcha-loading" id="ebroCaptchaLoading">Cargando…</p>
+        <!-- Ebro: the cloud's slide puzzle, then an SMS -->
+        <div data-reset-only="puzzle">
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-bottom-1p25rem_line-height-1p5">Desliza la pieza hasta su hueco y Ebro te enviará un código por SMS.</p>
+          <div class="ebro-captcha" id="ebroCaptcha">
+            <img class="ebro-captcha-bg" id="ebroCaptchaBg" alt="" />
+            <img class="ebro-captcha-piece" id="ebroCaptchaPiece" alt="" />
+            <p class="ebro-captcha-loading" id="ebroCaptchaLoading">Cargando…</p>
+          </div>
+          <input type="range" class="ebro-captcha-slider" id="ebroCaptchaSlider" min="0" max="1000" step="1" value="0" aria-label="Mover la pieza" data-on-input="EbroReset.move(this.value)" data-on-change="EbroReset.release()" />
+          <button type="button" class="link-btn" data-on-click="EbroReset.newCaptcha()">Otra imagen</button>
         </div>
-        <input type="range" class="ebro-captcha-slider" id="ebroCaptchaSlider" min="0" max="1000" step="1" value="0" aria-label="Mover la pieza" data-on-input="EbroReset.move(this.value)" data-on-change="EbroReset.release()" />
-        <button type="button" class="link-btn" data-on-click="EbroReset.newCaptcha()">Otra imagen</button>
+        <!-- The other brands: Alibaba Cloud's captcha, in its own sandboxed page (GET /captcha/aliyun), then the code by SMS or e-mail -->
+        <div data-reset-only="aliyun" hidden>
+          <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-bottom-1p25rem_line-height-1p5" id="ebroResetAliyunIntro"></p>
+          <div class="ebro-aliyun" id="ebroAliyunBox">
+            <p class="ebro-captcha-loading" id="ebroAliyunLoading">Cargando…</p>
+          </div>
+          <p class="vp-hint" id="ebroAliyunNote">El captcha es de Alibaba Cloud, el servicio que usa la nube de tu coche: tu navegador habla con Alibaba solo mientras lo resuelves.</p>
+          <button type="button" class="link-btn" data-on-click="EbroReset.newCaptcha()">Otro captcha</button>
+        </div>
       </div>
       <!-- Step 2: the SMS code and the new value -->
       <div id="ebroResetStepCode" hidden>
         <p class="u-color-var-text-secondary_font-size-var-fs-base_margin-bottom-1p25rem_line-height-1p5" id="ebroResetSent"></p>
         <button type="button" class="link-btn ebro-reset-resend" id="ebroResetResend" data-on-click="EbroReset.resend()" disabled>Pedir otro SMS</button>
         <div class="form-group u-margin-bottom-0p85rem">
-          <label for="ebroResetCode">Código del SMS</label>
+          <label for="ebroResetCode" id="ebroResetCodeLabel">Código del SMS</label>
           <input type="text" id="ebroResetCode" class="form-control" maxlength="8" inputmode="numeric" autocomplete="one-time-code" />
         </div>
         <div class="form-group u-margin-bottom-0p85rem">
           <label for="ebroResetNew" id="ebroResetNewLabel">PIN nuevo</label>
-          <input type="password" id="ebroResetNew" class="form-control" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" />
+          <input type="password" id="ebroResetNew" data-reveal class="form-control" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" />
           <small class="u-color-var-text-muted_font-size-var-fs-sm_margin-top-0p2rem" id="ebroResetHint"></small>
         </div>
         <div class="form-group u-margin-bottom-0p85rem">
           <label for="ebroResetRepeat" id="ebroResetRepeatLabel">Repite el PIN nuevo</label>
           <div class="acc-password-row">
-            <input type="password" id="ebroResetRepeat" class="form-control" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" />
+            <input type="password" id="ebroResetRepeat" data-reveal class="form-control" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" />
             <button type="button" class="btn-secondary acc-password-show" id="ebroResetShow" aria-pressed="false" data-on-click="EbroReset.toggleShow()">Mostrar</button>
           </div>
         </div>

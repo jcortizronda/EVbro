@@ -85,6 +85,12 @@
           </tr></thead><tbody></tbody></table></div>
           <p class="empty" id="emptyManagers" hidden>Todavía no hay gestores. Crea uno con «Crear gestor».</p>
         </div>
+        <!-- The app's sign-in limits (api/routes_auth.py): they live in memory; this lets everybody try again without a restart -->
+        <div class="card">
+          <h2>Bloqueos de entrada</h2>
+          <p class="hint">Tras varios intentos fallidos, la app hace esperar hasta 15 minutos antes de dejar probar otra vez desde esa conexión o con ese usuario. Si alguien se ha equivocado y ya sabe cómo entrar, quítale la espera aquí. También se quitan al reiniciar el servidor.</p>
+          <div class="row-between"><span id="brakesStatus" role="status"></span><button type="button" id="btnClearBrakes" disabled>Quitar bloqueos de entrada</button></div>
+        </div>
         <div class="card">
           <h2>Por qué se borran las cuentas</h2>
           <p class="hint">Lo que contestan, si quieren, los gestores que borran su propia cuenta desde la app. Es lo único que queda de la cuenta, con su nombre de usuario.</p>
